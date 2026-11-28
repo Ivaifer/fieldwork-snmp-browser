@@ -5,10 +5,13 @@ from importlib.metadata import distribution
 from pathlib import Path
 import struct
 import sys
+import shutil
 from tempfile import NamedTemporaryFile
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from fieldwork import __version__
 RELEASE = ROOT / "release"
 DOCS = ("LICENSE", "README.md", "BUILD.md", "TESTING.md", "THIRD-PARTY.md", "LIMITATIONS.md")
 
@@ -21,7 +24,12 @@ def tree(directory):
 def package_notices():
     notices = [(Path(sys.base_prefix) / "LICENSE.txt", Path("legal/packages/CPython/LICENSE.txt"))]
     for requirement in (ROOT / "requirements-lock.txt").read_text("utf-8").splitlines():
-        name, version = requirement.split("==")
+        if requirement.endswith(".whl"):
+            from packaging.utils import parse_wheel_filename
+            name,version,_,_=parse_wheel_filename(Path(requirement).name)
+            version=str(version)
+        else:
+            name, version = requirement.split("==")
         package = distribution(name)
         if package.version != version:
             raise ValueError(f"Expected {requirement}, found {package.version}")
@@ -79,26 +87,32 @@ def main():
     common.extend(package_notices())
     program = [(executable, Path(executable.name))]
     program.extend((p, p.relative_to(bundle)) for p in tree(bundle / "_internal"))
-    binary_zip = RELEASE / "Fieldwork-windows-x64.zip"
+    binary_zip = RELEASE / f"Fieldwork-{__version__}-windows-x64.zip"
     publish(binary_zip, "Fieldwork", [*program, *common])
     source = [(ROOT / name, Path(name)) for name in
               ("run.py", "Fieldwork.spec", "build.ps1", "requirements-lock.txt", ".gitignore", ".gitattributes")]
-    for folder in ("fieldwork", "assets", "tests", "tools"):
+    for folder in ("fieldwork", "assets", "tests", "tools", "vendor"):
         source.extend((p, p.relative_to(ROOT)) for p in tree(ROOT / folder))
     qt_source_dir = RELEASE / "qt-sources"
     if not qt_source_dir.is_dir():
         qt_source_dir = ROOT / "qt-sources"
     qt_inputs = sorted(qt_source_dir.glob("*.tar.*"))
     source.extend((p, Path("qt-sources") / p.name) for p in qt_inputs)
-    source_zip = RELEASE / "Fieldwork-source.zip"
+    source_zip = RELEASE / f"Fieldwork-{__version__}-source.zip"
     publish(source_zip, "Fieldwork-source", [*source, *common])
+    verification_zip = RELEASE / f"Fieldwork-{__version__}-verification.zip"
+    verification = [(p,p.relative_to(ROOT)) for p in tree(ROOT / f"docs/verification/v{__version__}")]
+    verification.append((ROOT / "docs/REMEDIATION_SPEC.md",Path("docs/REMEDIATION_SPEC.md")))
+    verification.append((ROOT / "assets/build-info.json",Path("build-info.json")))
+    publish(verification_zip,"Fieldwork-verification",verification)
+    shutil.copyfile(ROOT / "assets/build-info.json",RELEASE / "build-info.json")
     checksums = []
-    for path in [binary_zip, source_zip, *qt_inputs]:
+    for path in [binary_zip, source_zip, verification_zip, RELEASE / "build-info.json", *qt_inputs]:
         with path.open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
         relative = path.name if path.parent == RELEASE else "qt-sources/" + path.name
         checksums.append(f"{digest}  {relative}")
-    (RELEASE / "SHA256SUMS.txt").write_text("\n".join(checksums) + "\n", "utf-8", newline="\n")
+    (RELEASE / f"SHA256SUMS-{__version__}.txt").write_text("\n".join(checksums) + "\n", "utf-8", newline="\n")
 
 
 if __name__ == "__main__":

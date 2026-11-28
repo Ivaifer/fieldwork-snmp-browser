@@ -1,0 +1,500 @@
+testByUntagged (tests.codec.ber.test_decoder.AnyDecoderTestCase.testByUntagged) ... ok
+testByUntaggedIndefMode (tests.codec.ber.test_decoder.AnyDecoderTestCase.testByUntaggedIndefMode) ... ok
+testByUntaggedSubst (tests.codec.ber.test_decoder.AnyDecoderTestCase.testByUntaggedSubst) ... ok
+testByUntaggedSubstV04 (tests.codec.ber.test_decoder.AnyDecoderTestCase.testByUntaggedSubstV04) ... ok
+testManyIndefiniteLengthComponents (tests.codec.ber.test_decoder.AnyDecoderTestCase.testManyIndefiniteLengthComponents) ... ok
+testTaggedEx (tests.codec.ber.test_decoder.AnyDecoderTestCase.testTaggedEx) ... ok
+testTaggedExIndefMode (tests.codec.ber.test_decoder.AnyDecoderTestCase.testTaggedExIndefMode) ... ok
+testTaggedExSubst (tests.codec.ber.test_decoder.AnyDecoderTestCase.testTaggedExSubst) ... ok
+testTaggedExSubstV04 (tests.codec.ber.test_decoder.AnyDecoderTestCase.testTaggedExSubstV04) ... ok
+testTaggedIm (tests.codec.ber.test_decoder.AnyDecoderTestCase.testTaggedIm) ... ok
+testTaggedImIndefMode (tests.codec.ber.test_decoder.AnyDecoderTestCase.testTaggedImIndefMode) ... ok
+testDecoder (tests.codec.ber.test_decoder.BMPStringDecoderTestCase.testDecoder) ... ok
+testInvalidFileContent (tests.codec.ber.test_decoder.BinaryFileTestCase.testInvalidFileContent) ... ok
+testMoreObjects (tests.codec.ber.test_decoder.BinaryFileTestCase.testMoreObjects) ... ok
+testOneObject (tests.codec.ber.test_decoder.BinaryFileTestCase.testOneObject) ... ok
+testChunkedWithIntermediatePadding (tests.codec.ber.test_decoder.BitStringDecoderTestCase.testChunkedWithIntermediatePadding) ... ok
+testDefMode (tests.codec.ber.test_decoder.BitStringDecoderTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_decoder.BitStringDecoderTestCase.testDefModeChunked) ... ok
+testDefModeChunkedSubst (tests.codec.ber.test_decoder.BitStringDecoderTestCase.testDefModeChunkedSubst) ... ok
+testDefModeChunkedSubstV04 (tests.codec.ber.test_decoder.BitStringDecoderTestCase.testDefModeChunkedSubstV04) ... ok
+testIndefMode (tests.codec.ber.test_decoder.BitStringDecoderTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_decoder.BitStringDecoderTestCase.testIndefModeChunked) ... ok
+testIndefModeChunkedSubst (tests.codec.ber.test_decoder.BitStringDecoderTestCase.testIndefModeChunkedSubst) ... ok
+testIndefModeChunkedSubstV04 (tests.codec.ber.test_decoder.BitStringDecoderTestCase.testIndefModeChunkedSubstV04) ... ok
+testManyDefModeFragments (tests.codec.ber.test_decoder.BitStringDecoderTestCase.testManyDefModeFragments) ... ok
+testTypeChecking (tests.codec.ber.test_decoder.BitStringDecoderTestCase.testTypeChecking) ... ok
+testExtraTrue (tests.codec.ber.test_decoder.BooleanDecoderTestCase.testExtraTrue) ... ok
+testFalse (tests.codec.ber.test_decoder.BooleanDecoderTestCase.testFalse) ... ok
+testTagFormat (tests.codec.ber.test_decoder.BooleanDecoderTestCase.testTagFormat) ... ok
+testTrue (tests.codec.ber.test_decoder.BooleanDecoderTestCase.testTrue) ... ok
+testTrueNeg (tests.codec.ber.test_decoder.BooleanDecoderTestCase.testTrueNeg) ... ok
+testRead (tests.codec.ber.test_decoder.BytesIOTestCase.testRead) ... ok
+testBySpec (tests.codec.ber.test_decoder.ChoiceDecoderTestCase.testBySpec) ... ok
+testExplicitTag (tests.codec.ber.test_decoder.ChoiceDecoderTestCase.testExplicitTag) ... ok
+testExplicitTagUndefLength (tests.codec.ber.test_decoder.ChoiceDecoderTestCase.testExplicitTagUndefLength) ... ok
+testUndefLength (tests.codec.ber.test_decoder.ChoiceDecoderTestCase.testUndefLength) ... ok
+testWithoutSpec (tests.codec.ber.test_decoder.ChoiceDecoderTestCase.testWithoutSpec) ... ok
+testGzip (tests.codec.ber.test_decoder.CompressedFilesTestCase.testGzip) ... ok
+testZipfile (tests.codec.ber.test_decoder.CompressedFilesTestCase.testZipfile) ... ok
+testZipfileMany (tests.codec.ber.test_decoder.CompressedFilesTestCase.testZipfileMany) ... ok
+testCache (tests.codec.ber.test_decoder.DecoderCacheTestCase.testCache) ... ok
+testDefiniteNoEoo (tests.codec.ber.test_decoder.EndOfOctetsTestCase.testDefiniteNoEoo) ... ok
+testExpectedEoo (tests.codec.ber.test_decoder.EndOfOctetsTestCase.testExpectedEoo) ... ok
+testIndefiniteEoo (tests.codec.ber.test_decoder.EndOfOctetsTestCase.testIndefiniteEoo) ... ok
+testNoConstructedEoo (tests.codec.ber.test_decoder.EndOfOctetsTestCase.testNoConstructedEoo) ... ok
+testNoEooData (tests.codec.ber.test_decoder.EndOfOctetsTestCase.testNoEooData) ... ok
+testNoLongFormEoo (tests.codec.ber.test_decoder.EndOfOctetsTestCase.testNoLongFormEoo) ... ok
+testUnexpectedEoo (tests.codec.ber.test_decoder.EndOfOctetsTestCase.testUnexpectedEoo) ... ok
+testErrorCondition (tests.codec.ber.test_decoder.ErrorOnDecodingTestCase.testErrorCondition) ... ok
+testRawDump (tests.codec.ber.test_decoder.ErrorOnDecodingTestCase.testRawDump) ... ok
+testDefMode (tests.codec.ber.test_decoder.ExpTaggedOctetStringDecoderTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_decoder.ExpTaggedOctetStringDecoderTestCase.testDefModeChunked) ... ok
+testDefModeSubst (tests.codec.ber.test_decoder.ExpTaggedOctetStringDecoderTestCase.testDefModeSubst) ... ok
+testDefModeSubstV04 (tests.codec.ber.test_decoder.ExpTaggedOctetStringDecoderTestCase.testDefModeSubstV04) ... ok
+testIndefMode (tests.codec.ber.test_decoder.ExpTaggedOctetStringDecoderTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_decoder.ExpTaggedOctetStringDecoderTestCase.testIndefModeChunked) ... ok
+testIndefModeSubst (tests.codec.ber.test_decoder.ExpTaggedOctetStringDecoderTestCase.testIndefModeSubst) ... ok
+testIndefModeSubstV04 (tests.codec.ber.test_decoder.ExpTaggedOctetStringDecoderTestCase.testIndefModeSubstV04) ... ok
+testWithSchema (tests.codec.ber.test_decoder.ExpTaggedSequenceOfDecoderTestCase.testWithSchema) ... ok
+testWithoutSchema (tests.codec.ber.test_decoder.ExpTaggedSequenceOfDecoderTestCase.testWithoutSchema) ... ok
+testMinusOne (tests.codec.ber.test_decoder.IntegerDecoderTestCase.testMinusOne) ... ok
+testNegInt (tests.codec.ber.test_decoder.IntegerDecoderTestCase.testNegInt) ... ok
+testNegLong (tests.codec.ber.test_decoder.IntegerDecoderTestCase.testNegLong) ... ok
+testPosInt (tests.codec.ber.test_decoder.IntegerDecoderTestCase.testPosInt) ... ok
+testPosLong (tests.codec.ber.test_decoder.IntegerDecoderTestCase.testPosLong) ... ok
+testSpec (tests.codec.ber.test_decoder.IntegerDecoderTestCase.testSpec) ... ok
+testTagFormat (tests.codec.ber.test_decoder.IntegerDecoderTestCase.testTagFormat) ... ok
+testZero (tests.codec.ber.test_decoder.IntegerDecoderTestCase.testZero) ... ok
+testZeroLong (tests.codec.ber.test_decoder.IntegerDecoderTestCase.testZeroLong) ... ok
+testExcessiveLongTag (tests.codec.ber.test_decoder.LargeTagDecoderTestCase.testExcessiveLongTag) ... ok
+testLargeTag (tests.codec.ber.test_decoder.LargeTagDecoderTestCase.testLargeTag) ... ok
+testLongTag (tests.codec.ber.test_decoder.LargeTagDecoderTestCase.testLongTag) ... ok
+testTagsEquivalence (tests.codec.ber.test_decoder.LargeTagDecoderTestCase.testTagsEquivalence) ... ok
+testVeryLongTagRoundTrip (tests.codec.ber.test_decoder.LargeTagDecoderTestCase.testVeryLongTagRoundTrip) ... ok
+testErrorMessageContainsLimit (tests.codec.ber.test_decoder.LengthFieldLimitTestCase.testErrorMessageContainsLimit)
+Error message must indicate the length field size limit. ... ok
+testMaxAllowedLengthFieldWorks (tests.codec.ber.test_decoder.LengthFieldLimitTestCase.testMaxAllowedLengthFieldWorks)
+8-byte length field (the maximum allowed) must be accepted. ... ok
+testNoOverflowError (tests.codec.ber.test_decoder.LengthFieldLimitTestCase.testNoOverflowError)
+Must raise PyAsn1Error, not OverflowError. ... ok
+testNormalLengthFieldWorks (tests.codec.ber.test_decoder.LengthFieldLimitTestCase.testNormalLengthFieldWorks)
+Standard short-form and long-form lengths must still work. ... ok
+testOversizedLengthField (tests.codec.ber.test_decoder.LengthFieldLimitTestCase.testOversizedLengthField)
+Length field exceeding MAX_LENGTH_OCTETS must raise PyAsn1Error. ... ok
+testDefiniteLenNesting (tests.codec.ber.test_decoder.NestingDepthLimitTestCase.testDefiniteLenNesting)
+Deeply nested definite-length SEQUENCEs must raise PyAsn1Error. ... ok
+testErrorMessageContainsLimit (tests.codec.ber.test_decoder.NestingDepthLimitTestCase.testErrorMessageContainsLimit)
+Error message must indicate the nesting depth limit. ... ok
+testIndefLenSequenceNesting (tests.codec.ber.test_decoder.NestingDepthLimitTestCase.testIndefLenSequenceNesting)
+Deeply nested indefinite-length SEQUENCEs must raise PyAsn1Error. ... ok
+testIndefLenSetNesting (tests.codec.ber.test_decoder.NestingDepthLimitTestCase.testIndefLenSetNesting)
+Deeply nested indefinite-length SETs must raise PyAsn1Error. ... ok
+testMixedNesting (tests.codec.ber.test_decoder.NestingDepthLimitTestCase.testMixedNesting)
+Mixed SEQUENCE and SET nesting must be caught. ... ok
+testNestingUnderLimitWorks (tests.codec.ber.test_decoder.NestingDepthLimitTestCase.testNestingUnderLimitWorks)
+Nesting within the limit must decode successfully. ... ok
+testNoRecursionError (tests.codec.ber.test_decoder.NestingDepthLimitTestCase.testNoRecursionError)
+Must raise PyAsn1Error, not RecursionError. ... ok
+testSiblingsDontIncreaseDepth (tests.codec.ber.test_decoder.NestingDepthLimitTestCase.testSiblingsDontIncreaseDepth)
+Sibling elements at the same level must not inflate depth count. ... ok
+testWithSchema (tests.codec.ber.test_decoder.NestingDepthLimitTestCase.testWithSchema)
+Deeply nested structures must be caught even with schema. ... ok
+testPartialDecodeWithCustomSubstrateFun (tests.codec.ber.test_decoder.NonStreamingCompatibilityTestCase.testPartialDecodeWithCustomSubstrateFun) ... ok
+testPartialDecodeWithDefaultSubstrateFun (tests.codec.ber.test_decoder.NonStreamingCompatibilityTestCase.testPartialDecodeWithDefaultSubstrateFun) ... ok
+testPropagateUserException (tests.codec.ber.test_decoder.NonStreamingCompatibilityTestCase.testPropagateUserException) ... ok
+testAny (tests.codec.ber.test_decoder.NonStringDecoderTestCase.testAny) ... ok
+testOctetString (tests.codec.ber.test_decoder.NonStringDecoderTestCase.testOctetString) ... ok
+testNull (tests.codec.ber.test_decoder.NullDecoderTestCase.testNull) ... ok
+testTagFormat (tests.codec.ber.test_decoder.NullDecoderTestCase.testTagFormat) ... ok
+testEdge1 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testEdge1) ... ok
+testEdge2 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testEdge2) ... ok
+testEdge3 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testEdge3) ... ok
+testEdge4 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testEdge4) ... ok
+testEdge5 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testEdge5) ... ok
+testEdge6 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testEdge6) ... ok
+testEdge7 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testEdge7) ... ok
+testEdge8 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testEdge8) ... ok
+testEdge9 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testEdge9) ... ok
+testExcessiveContinuationInSecondArc (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testExcessiveContinuationInSecondArc)
+Test that limit applies to subsequent arcs, not just the first. ... ok
+testExcessiveContinuationOctets (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testExcessiveContinuationOctets)
+Test that OID arcs with excessive continuation octets are rejected. ... ok
+testExcessiveContinuationWithMaxBytes (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testExcessiveContinuationWithMaxBytes)
+Test with 0xFF continuation bytes (maximum value, not just 0x81). ... ok
+testIndefiniteLength (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testIndefiniteLength) ... ok
+testLarge1 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testLarge1) ... ok
+testLarge2 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testLarge2) ... ok
+testLeading0x80Case1 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testLeading0x80Case1) ... ok
+testLeading0x80Case2 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testLeading0x80Case2) ... ok
+testLeading0x80Case3 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testLeading0x80Case3) ... ok
+testLeading0x80Case4 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testLeading0x80Case4) ... ok
+testManySingleByteArcs (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testManySingleByteArcs) ... ok
+testMaxAllowedContinuationOctets (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testMaxAllowedContinuationOctets)
+Test that OID arcs at the maximum continuation octets limit work. ... ok
+testMultipleArcsAtLimit (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testMultipleArcsAtLimit)
+Test multiple arcs each at the continuation limit work correctly. ... ok
+testNonLeading0x80 (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testNonLeading0x80) ... ok
+testOne (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testOne) ... ok
+testOneOverContinuationLimit (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testOneOverContinuationLimit)
+Test boundary: 21 continuation octets (one over limit) is rejected. ... ok
+testReservedLength (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testReservedLength) ... ok
+testTagFormat (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testTagFormat) ... ok
+testZeroLength (tests.codec.ber.test_decoder.ObjectIdentifierDecoderTestCase.testZeroLength) ... ok
+testDefMode (tests.codec.ber.test_decoder.OctetStringDecoderTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_decoder.OctetStringDecoderTestCase.testDefModeChunked) ... ok
+testDefModeChunkedSubst (tests.codec.ber.test_decoder.OctetStringDecoderTestCase.testDefModeChunkedSubst) ... ok
+testDefModeChunkedSubstV04 (tests.codec.ber.test_decoder.OctetStringDecoderTestCase.testDefModeChunkedSubstV04) ... ok
+testIndefMode (tests.codec.ber.test_decoder.OctetStringDecoderTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_decoder.OctetStringDecoderTestCase.testIndefModeChunked) ... ok
+testIndefModeChunkedSubst (tests.codec.ber.test_decoder.OctetStringDecoderTestCase.testIndefModeChunkedSubst) ... ok
+testIndefModeChunkedSubstV04 (tests.codec.ber.test_decoder.OctetStringDecoderTestCase.testIndefModeChunkedSubstV04) ... ok
+testManyFragments (tests.codec.ber.test_decoder.OctetStringDecoderTestCase.testManyFragments) ... ok
+testNestedDefModeChunked (tests.codec.ber.test_decoder.OctetStringDecoderTestCase.testNestedDefModeChunked) ... ok
+testNestedIndefModeChunked (tests.codec.ber.test_decoder.OctetStringDecoderTestCase.testNestedIndefModeChunked) ... ok
+testBin1 (tests.codec.ber.test_decoder.RealDecoderTestCase.testBin1) ... ok
+testBin2 (tests.codec.ber.test_decoder.RealDecoderTestCase.testBin2) ... ok
+testBin3 (tests.codec.ber.test_decoder.RealDecoderTestCase.testBin3) ... ok
+testBin4 (tests.codec.ber.test_decoder.RealDecoderTestCase.testBin4) ... ok
+testBin5 (tests.codec.ber.test_decoder.RealDecoderTestCase.testBin5) ... ok
+testBin6 (tests.codec.ber.test_decoder.RealDecoderTestCase.testBin6) ... ok
+testBin7 (tests.codec.ber.test_decoder.RealDecoderTestCase.testBin7) ... ok
+testChar (tests.codec.ber.test_decoder.RealDecoderTestCase.testChar) ... ok
+testEmpty (tests.codec.ber.test_decoder.RealDecoderTestCase.testEmpty) ... ok
+testLargeBinaryPrettyPrintOverflow (tests.codec.ber.test_decoder.RealDecoderTestCase.testLargeBinaryPrettyPrintOverflow) ... ok
+testLargeBinaryRoundTrip (tests.codec.ber.test_decoder.RealDecoderTestCase.testLargeBinaryRoundTrip) ... ok
+testLongBinaryMantissa (tests.codec.ber.test_decoder.RealDecoderTestCase.testLongBinaryMantissa) ... ok
+testLongFormBinaryRealExponentLength (tests.codec.ber.test_decoder.RealDecoderTestCase.testLongFormBinaryRealExponentLength) ... ok
+testMinusInf (tests.codec.ber.test_decoder.RealDecoderTestCase.testMinusInf) ... ok
+testPlusInf (tests.codec.ber.test_decoder.RealDecoderTestCase.testPlusInf) ... ok
+testShortEncoding (tests.codec.ber.test_decoder.RealDecoderTestCase.testShortEncoding) ... ok
+testTagFormat (tests.codec.ber.test_decoder.RealDecoderTestCase.testTagFormat) ... ok
+testExcessiveContinuationInSecondArc (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testExcessiveContinuationInSecondArc)
+Test that limit applies to subsequent arcs, not just the first. ... ok
+testExcessiveContinuationOctets (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testExcessiveContinuationOctets)
+Test that RELATIVE-OID arcs with excessive continuation octets are rejected. ... ok
+testExcessiveContinuationWithMaxBytes (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testExcessiveContinuationWithMaxBytes)
+Test with 0xFF continuation bytes (maximum value, not just 0x81). ... ok
+testIndefiniteLength (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testIndefiniteLength) ... ok
+testLarge (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testLarge) ... ok
+testLeading0x80 (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testLeading0x80) ... ok
+testManySingleByteArcs (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testManySingleByteArcs) ... ok
+testMaxAllowedContinuationOctets (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testMaxAllowedContinuationOctets)
+Test that RELATIVE-OID arcs at the maximum continuation octets limit work. ... ok
+testMultipleArcsAtLimit (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testMultipleArcsAtLimit)
+Test multiple arcs each at the continuation limit work correctly. ... ok
+testNonLeading0x80 (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testNonLeading0x80) ... ok
+testOne (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testOne) ... ok
+testOneOverContinuationLimit (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testOneOverContinuationLimit)
+Test boundary: 21 continuation octets (one over limit) is rejected. ... ok
+testReservedLength (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testReservedLength) ... ok
+testTagFormat (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testTagFormat) ... ok
+testThree (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testThree) ... ok
+testTwo (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testTwo) ... ok
+testZeroLength (tests.codec.ber.test_decoder.RelativeOIDDecoderTestCase.testZeroLength) ... ok
+testPartialReadingFromNonBlockingStream (tests.codec.ber.test_decoder.RestartableDecoderTestCase.testPartialReadingFromNonBlockingStream) ... ok
+testTagFormat (tests.codec.ber.test_decoder.SequenceDecoderTestCase.testTagFormat) ... ok
+testWithOptionalAndDefaultedDefMode (tests.codec.ber.test_decoder.SequenceDecoderTestCase.testWithOptionalAndDefaultedDefMode) ... ok
+testWithOptionalAndDefaultedDefModeChunked (tests.codec.ber.test_decoder.SequenceDecoderTestCase.testWithOptionalAndDefaultedDefModeChunked) ... ok
+testWithOptionalAndDefaultedDefModeSubst (tests.codec.ber.test_decoder.SequenceDecoderTestCase.testWithOptionalAndDefaultedDefModeSubst) ... ok
+testWithOptionalAndDefaultedDefModeSubstV04 (tests.codec.ber.test_decoder.SequenceDecoderTestCase.testWithOptionalAndDefaultedDefModeSubstV04) ... ok
+testWithOptionalAndDefaultedIndefMode (tests.codec.ber.test_decoder.SequenceDecoderTestCase.testWithOptionalAndDefaultedIndefMode) ... ok
+testWithOptionalAndDefaultedIndefModeChunked (tests.codec.ber.test_decoder.SequenceDecoderTestCase.testWithOptionalAndDefaultedIndefModeChunked) ... ok
+testWithOptionalAndDefaultedIndefModeSubst (tests.codec.ber.test_decoder.SequenceDecoderTestCase.testWithOptionalAndDefaultedIndefModeSubst) ... ok
+testWithOptionalAndDefaultedIndefModeSubstV04 (tests.codec.ber.test_decoder.SequenceDecoderTestCase.testWithOptionalAndDefaultedIndefModeSubstV04) ... ok
+testDecodeOpenTypesChoiceOne (tests.codec.ber.test_decoder.SequenceDecoderWithExplicitlyTaggedOpenTypesTestCase.testDecodeOpenTypesChoiceOne) ... ok
+testDecodeOpenTypesUnknownId (tests.codec.ber.test_decoder.SequenceDecoderWithExplicitlyTaggedOpenTypesTestCase.testDecodeOpenTypesUnknownId) ... ok
+testDecodeOpenTypesChoiceOne (tests.codec.ber.test_decoder.SequenceDecoderWithExplicitlyTaggedSetOfOpenTypesTestCase.testDecodeOpenTypesChoiceOne) ... ok
+testDecodeOpenTypesUnknownId (tests.codec.ber.test_decoder.SequenceDecoderWithExplicitlyTaggedSetOfOpenTypesTestCase.testDecodeOpenTypesUnknownId) ... ok
+testDecodeOpenTypesChoiceOne (tests.codec.ber.test_decoder.SequenceDecoderWithImplicitlyTaggedOpenTypesTestCase.testDecodeOpenTypesChoiceOne) ... ok
+testDecodeOpenTypesUnknownId (tests.codec.ber.test_decoder.SequenceDecoderWithImplicitlyTaggedOpenTypesTestCase.testDecodeOpenTypesUnknownId) ... ok
+testDecodeOpenTypesChoiceOne (tests.codec.ber.test_decoder.SequenceDecoderWithImplicitlyTaggedSetOfOpenTypesTestCase.testDecodeOpenTypesChoiceOne) ... ok
+testDecodeOpenTypesUnknownId (tests.codec.ber.test_decoder.SequenceDecoderWithImplicitlyTaggedSetOfOpenTypesTestCase.testDecodeOpenTypesUnknownId) ... ok
+testDefMode (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testDefModeChunked) ... ok
+testIndefMode (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testIndefModeChunked) ... ok
+testWithDefaultedDefMode (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testWithDefaultedDefMode) ... ok
+testWithDefaultedDefModeChunked (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testWithDefaultedDefModeChunked) ... ok
+testWithDefaultedIndefMode (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testWithDefaultedIndefMode) ... ok
+testWithDefaultedIndefModeChunked (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testWithDefaultedIndefModeChunked) ... ok
+testWithOptionaIndefMode (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testWithOptionaIndefMode) ... ok
+testWithOptionalAndDefaultedDefMode (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testWithOptionalAndDefaultedDefMode) ... ok
+testWithOptionalAndDefaultedDefModeChunked (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testWithOptionalAndDefaultedDefModeChunked) ... ok
+testWithOptionalAndDefaultedIndefMode (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testWithOptionalAndDefaultedIndefMode) ... ok
+testWithOptionalAndDefaultedIndefModeChunked (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testWithOptionalAndDefaultedIndefModeChunked) ... ok
+testWithOptionalDefMode (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testWithOptionalDefMode) ... ok
+testWithOptionalDefModeChunked (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testWithOptionalDefModeChunked) ... ok
+testWithOptionalIndefModeChunked (tests.codec.ber.test_decoder.SequenceDecoderWithSchemaTestCase.testWithOptionalIndefModeChunked) ... ok
+testDecodeOpenTypesChoiceOne (tests.codec.ber.test_decoder.SequenceDecoderWithUnaggedSetOfOpenTypesTestCase.testDecodeOpenTypesChoiceOne) ... ok
+testDecodeOpenTypesChoiceTwo (tests.codec.ber.test_decoder.SequenceDecoderWithUnaggedSetOfOpenTypesTestCase.testDecodeOpenTypesChoiceTwo) ... ok
+testDecodeOpenTypesUnknownId (tests.codec.ber.test_decoder.SequenceDecoderWithUnaggedSetOfOpenTypesTestCase.testDecodeOpenTypesUnknownId) ... ok
+testDecodeOpenTypesUnknownType (tests.codec.ber.test_decoder.SequenceDecoderWithUnaggedSetOfOpenTypesTestCase.testDecodeOpenTypesUnknownType) ... ok
+testDontDecodeOpenTypesChoiceOne (tests.codec.ber.test_decoder.SequenceDecoderWithUnaggedSetOfOpenTypesTestCase.testDontDecodeOpenTypesChoiceOne) ... ok
+testDontDecodeOpenTypesChoiceTwo (tests.codec.ber.test_decoder.SequenceDecoderWithUnaggedSetOfOpenTypesTestCase.testDontDecodeOpenTypesChoiceTwo) ... ok
+testDecodeOpenTypesChoiceOne (tests.codec.ber.test_decoder.SequenceDecoderWithUntaggedOpenTypesTestCase.testDecodeOpenTypesChoiceOne) ... ok
+testDecodeOpenTypesChoiceTwo (tests.codec.ber.test_decoder.SequenceDecoderWithUntaggedOpenTypesTestCase.testDecodeOpenTypesChoiceTwo) ... ok
+testDecodeOpenTypesUnknownId (tests.codec.ber.test_decoder.SequenceDecoderWithUntaggedOpenTypesTestCase.testDecodeOpenTypesUnknownId) ... ok
+testDecodeOpenTypesUnknownType (tests.codec.ber.test_decoder.SequenceDecoderWithUntaggedOpenTypesTestCase.testDecodeOpenTypesUnknownType) ... ok
+testDontDecodeOpenTypesChoiceOne (tests.codec.ber.test_decoder.SequenceDecoderWithUntaggedOpenTypesTestCase.testDontDecodeOpenTypesChoiceOne) ... ok
+testDontDecodeOpenTypesChoiceTwo (tests.codec.ber.test_decoder.SequenceDecoderWithUntaggedOpenTypesTestCase.testDontDecodeOpenTypesChoiceTwo) ... ok
+testDefMode (tests.codec.ber.test_decoder.SequenceOfDecoderTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_decoder.SequenceOfDecoderTestCase.testDefModeChunked) ... ok
+testIndefMode (tests.codec.ber.test_decoder.SequenceOfDecoderTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_decoder.SequenceOfDecoderTestCase.testIndefModeChunked) ... ok
+testSchemalessDecoder (tests.codec.ber.test_decoder.SequenceOfDecoderTestCase.testSchemalessDecoder) ... ok
+testDefMode (tests.codec.ber.test_decoder.SequenceOfDecoderWithSchemaTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_decoder.SequenceOfDecoderWithSchemaTestCase.testDefModeChunked) ... ok
+testIndefMode (tests.codec.ber.test_decoder.SequenceOfDecoderWithSchemaTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_decoder.SequenceOfDecoderWithSchemaTestCase.testIndefModeChunked) ... ok
+testDefModeNoComponent (tests.codec.ber.test_decoder.SequenceOfWithExpTaggedOctetStringDecoder.testDefModeNoComponent) ... ok
+testDefModeSchema (tests.codec.ber.test_decoder.SequenceOfWithExpTaggedOctetStringDecoder.testDefModeSchema) ... ok
+testDefModeSchemaless (tests.codec.ber.test_decoder.SequenceOfWithExpTaggedOctetStringDecoder.testDefModeSchemaless) ... ok
+testIndefModeNoComponent (tests.codec.ber.test_decoder.SequenceOfWithExpTaggedOctetStringDecoder.testIndefModeNoComponent) ... ok
+testIndefModeSchema (tests.codec.ber.test_decoder.SequenceOfWithExpTaggedOctetStringDecoder.testIndefModeSchema) ... ok
+testIndefModeSchemaless (tests.codec.ber.test_decoder.SequenceOfWithExpTaggedOctetStringDecoder.testIndefModeSchemaless) ... ok
+testDefModeNoComponent (tests.codec.ber.test_decoder.SequenceWithExpTaggedOctetStringDecoder.testDefModeNoComponent) ... ok
+testDefModeSchema (tests.codec.ber.test_decoder.SequenceWithExpTaggedOctetStringDecoder.testDefModeSchema) ... ok
+testDefModeSchemaless (tests.codec.ber.test_decoder.SequenceWithExpTaggedOctetStringDecoder.testDefModeSchemaless) ... ok
+testIndefModeNoComponent (tests.codec.ber.test_decoder.SequenceWithExpTaggedOctetStringDecoder.testIndefModeNoComponent) ... ok
+testIndefModeSchema (tests.codec.ber.test_decoder.SequenceWithExpTaggedOctetStringDecoder.testIndefModeSchema) ... ok
+testIndefModeSchemaless (tests.codec.ber.test_decoder.SequenceWithExpTaggedOctetStringDecoder.testIndefModeSchemaless) ... ok
+testTagFormat (tests.codec.ber.test_decoder.SetDecoderTestCase.testTagFormat) ... ok
+testWithOptionalAndDefaultedDefMode (tests.codec.ber.test_decoder.SetDecoderTestCase.testWithOptionalAndDefaultedDefMode) ... ok
+testWithOptionalAndDefaultedDefModeChunked (tests.codec.ber.test_decoder.SetDecoderTestCase.testWithOptionalAndDefaultedDefModeChunked) ... ok
+testWithOptionalAndDefaultedDefModeSubst (tests.codec.ber.test_decoder.SetDecoderTestCase.testWithOptionalAndDefaultedDefModeSubst) ... ok
+testWithOptionalAndDefaultedDefModeSubstV04 (tests.codec.ber.test_decoder.SetDecoderTestCase.testWithOptionalAndDefaultedDefModeSubstV04) ... ok
+testWithOptionalAndDefaultedIndefMode (tests.codec.ber.test_decoder.SetDecoderTestCase.testWithOptionalAndDefaultedIndefMode) ... ok
+testWithOptionalAndDefaultedIndefModeChunked (tests.codec.ber.test_decoder.SetDecoderTestCase.testWithOptionalAndDefaultedIndefModeChunked) ... ok
+testWithOptionalAndDefaultedIndefModeSubst (tests.codec.ber.test_decoder.SetDecoderTestCase.testWithOptionalAndDefaultedIndefModeSubst) ... ok
+testWithOptionalAndDefaultedIndefModeSubstV04 (tests.codec.ber.test_decoder.SetDecoderTestCase.testWithOptionalAndDefaultedIndefModeSubstV04) ... ok
+testDefMode (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testDefModeChunked) ... ok
+testIndefMode (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testIndefModeChunked) ... ok
+testWithDefaultedDefMode (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testWithDefaultedDefMode) ... ok
+testWithDefaultedDefModeChunked (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testWithDefaultedDefModeChunked) ... ok
+testWithDefaultedIndefMode (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testWithDefaultedIndefMode) ... ok
+testWithDefaultedIndefModeChunked (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testWithDefaultedIndefModeChunked) ... ok
+testWithOptionalAndDefaultedDefMode (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testWithOptionalAndDefaultedDefMode) ... ok
+testWithOptionalAndDefaultedDefModeChunked (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testWithOptionalAndDefaultedDefModeChunked) ... ok
+testWithOptionalAndDefaultedDefModeReordered (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testWithOptionalAndDefaultedDefModeReordered) ... ok
+testWithOptionalAndDefaultedIndefMode (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testWithOptionalAndDefaultedIndefMode) ... ok
+testWithOptionalAndDefaultedIndefModeChunked (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testWithOptionalAndDefaultedIndefModeChunked) ... ok
+testWithOptionalAndDefaultedIndefModeReordered (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testWithOptionalAndDefaultedIndefModeReordered) ... ok
+testWithOptionalDefMode (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testWithOptionalDefMode) ... ok
+testWithOptionalDefModeChunked (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testWithOptionalDefModeChunked) ... ok
+testWithOptionalIndefMode (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testWithOptionalIndefMode) ... ok
+testWithOptionalIndefModeChunked (tests.codec.ber.test_decoder.SetDecoderWithSchemaTestCase.testWithOptionalIndefModeChunked) ... ok
+testDefMode (tests.codec.ber.test_decoder.SetOfDecoderTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_decoder.SetOfDecoderTestCase.testDefModeChunked) ... ok
+testIndefMode (tests.codec.ber.test_decoder.SetOfDecoderTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_decoder.SetOfDecoderTestCase.testIndefModeChunked) ... ok
+testSchemalessDecoder (tests.codec.ber.test_decoder.SetOfDecoderTestCase.testSchemalessDecoder) ... ok
+testDefMode (tests.codec.ber.test_decoder.SetOfDecoderWithSchemaTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_decoder.SetOfDecoderWithSchemaTestCase.testDefModeChunked) ... ok
+testIndefMode (tests.codec.ber.test_decoder.SetOfDecoderWithSchemaTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_decoder.SetOfDecoderWithSchemaTestCase.testIndefModeChunked) ... ok
+testDecoder (tests.codec.ber.test_decoder.UTF8StringDecoderTestCase.testDecoder) ... ok
+testFail (tests.codec.ber.test_decoder.UnicodeTestCase.testFail) ... ok
+testDecoder (tests.codec.ber.test_decoder.UniversalStringDecoderTestCase.testDecoder) ... ok
+testTaggedEx (tests.codec.ber.test_encoder.AnyEncoderTestCase.testTaggedEx) ... ok
+testTaggedIm (tests.codec.ber.test_encoder.AnyEncoderTestCase.testTaggedIm) ... ok
+testUntagged (tests.codec.ber.test_encoder.AnyEncoderTestCase.testUntagged) ... ok
+testTaggedEx (tests.codec.ber.test_encoder.AnyEncoderWithSchemaTestCase.testTaggedEx) ... ok
+testTaggedIm (tests.codec.ber.test_encoder.AnyEncoderWithSchemaTestCase.testTaggedIm) ... ok
+testUntagged (tests.codec.ber.test_encoder.AnyEncoderWithSchemaTestCase.testUntagged) ... ok
+testEncoding (tests.codec.ber.test_encoder.BMPStringEncoderTestCase.testEncoding) ... ok
+testEncoding (tests.codec.ber.test_encoder.BMPStringEncoderWithSchemaTestCase.testEncoding) ... ok
+testDefMode (tests.codec.ber.test_encoder.BitStringEncoderTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.BitStringEncoderTestCase.testDefModeChunked) ... ok
+testEmptyValue (tests.codec.ber.test_encoder.BitStringEncoderTestCase.testEmptyValue) ... ok
+testIndefMode (tests.codec.ber.test_encoder.BitStringEncoderTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.BitStringEncoderTestCase.testIndefModeChunked) ... ok
+testDefMode (tests.codec.ber.test_encoder.BitStringEncoderWithSchemaTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.BitStringEncoderWithSchemaTestCase.testDefModeChunked) ... ok
+testEmptyValue (tests.codec.ber.test_encoder.BitStringEncoderWithSchemaTestCase.testEmptyValue) ... ok
+testIndefMode (tests.codec.ber.test_encoder.BitStringEncoderWithSchemaTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.BitStringEncoderWithSchemaTestCase.testIndefModeChunked) ... ok
+testFalse (tests.codec.ber.test_encoder.BooleanEncoderTestCase.testFalse) ... ok
+testTrue (tests.codec.ber.test_encoder.BooleanEncoderTestCase.testTrue) ... ok
+testFalse (tests.codec.ber.test_encoder.BooleanEncoderWithSchemaTestCase.testFalse) ... ok
+testTrue (tests.codec.ber.test_encoder.BooleanEncoderWithSchemaTestCase.testTrue) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.ChoiceEncoderTestCase.testDefModeChunked) ... ok
+testDefModeOptionOne (tests.codec.ber.test_encoder.ChoiceEncoderTestCase.testDefModeOptionOne) ... ok
+testDefModeOptionTwo (tests.codec.ber.test_encoder.ChoiceEncoderTestCase.testDefModeOptionTwo) ... ok
+testEmpty (tests.codec.ber.test_encoder.ChoiceEncoderTestCase.testEmpty) ... ok
+testIndefMode (tests.codec.ber.test_encoder.ChoiceEncoderTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.ChoiceEncoderTestCase.testIndefModeChunked) ... ok
+testEmpty (tests.codec.ber.test_encoder.ChoiceEncoderWithComponentsSchemaTestCase.testEmpty) ... ok
+testFilled (tests.codec.ber.test_encoder.ChoiceEncoderWithComponentsSchemaTestCase.testFilled) ... ok
+testTagged (tests.codec.ber.test_encoder.ChoiceEncoderWithComponentsSchemaTestCase.testTagged) ... ok
+testTaggedUndefLength (tests.codec.ber.test_encoder.ChoiceEncoderWithComponentsSchemaTestCase.testTaggedUndefLength) ... ok
+testUndefLength (tests.codec.ber.test_encoder.ChoiceEncoderWithComponentsSchemaTestCase.testUndefLength) ... ok
+testFilled (tests.codec.ber.test_encoder.ChoiceEncoderWithSchemaTestCase.testFilled) ... ok
+testDefMode (tests.codec.ber.test_encoder.ExpTaggedOctetStringEncoderTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.ExpTaggedOctetStringEncoderTestCase.testDefModeChunked) ... ok
+testIndefMode (tests.codec.ber.test_encoder.ExpTaggedOctetStringEncoderTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.ExpTaggedOctetStringEncoderTestCase.testIndefModeChunked) ... ok
+testDefMode (tests.codec.ber.test_encoder.ExpTaggedSequenceComponentEncoderTestCase.testDefMode) ... ok
+testIndefMode (tests.codec.ber.test_encoder.ExpTaggedSequenceComponentEncoderTestCase.testIndefMode) ... ok
+testDefMode (tests.codec.ber.test_encoder.ExpTaggedSequenceEncoderTestCase.testDefMode) ... ok
+testIndefMode (tests.codec.ber.test_encoder.ExpTaggedSequenceEncoderTestCase.testIndefMode) ... ok
+testCompactZero (tests.codec.ber.test_encoder.IntegerEncoderTestCase.testCompactZero) ... ok
+testMinusOne (tests.codec.ber.test_encoder.IntegerEncoderTestCase.testMinusOne) ... ok
+testNegInt (tests.codec.ber.test_encoder.IntegerEncoderTestCase.testNegInt) ... ok
+testNegLong (tests.codec.ber.test_encoder.IntegerEncoderTestCase.testNegLong) ... ok
+testPosInt (tests.codec.ber.test_encoder.IntegerEncoderTestCase.testPosInt) ... ok
+testPosLong (tests.codec.ber.test_encoder.IntegerEncoderTestCase.testPosLong) ... ok
+testZero (tests.codec.ber.test_encoder.IntegerEncoderTestCase.testZero) ... ok
+testNegInt (tests.codec.ber.test_encoder.IntegerEncoderWithSchemaTestCase.testNegInt) ... ok
+testPosInt (tests.codec.ber.test_encoder.IntegerEncoderWithSchemaTestCase.testPosInt) ... ok
+testPosLong (tests.codec.ber.test_encoder.IntegerEncoderWithSchemaTestCase.testPosLong) ... ok
+testZero (tests.codec.ber.test_encoder.IntegerEncoderWithSchemaTestCase.testZero) ... ok
+testEncoder (tests.codec.ber.test_encoder.LargeTagEncoderTestCase.testEncoder) ... ok
+testNull (tests.codec.ber.test_encoder.NullEncoderTestCase.testNull) ... ok
+testNull (tests.codec.ber.test_encoder.NullEncoderWithSchemaTestCase.testNull) ... ok
+testEdge1 (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testEdge1) ... ok
+testEdge2 (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testEdge2) ... ok
+testEdge3 (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testEdge3) ... ok
+testEdge4 (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testEdge4) ... ok
+testEdge5 (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testEdge5) ... ok
+testEdge6 (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testEdge6) ... ok
+testEdge7 (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testEdge7) ... ok
+testEdge8 (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testEdge8) ... ok
+testEdge9 (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testEdge9) ... ok
+testEdgeA (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testEdgeA) ... ok
+testImpossible1 (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testImpossible1) ... ok
+testImpossible2 (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testImpossible2) ... ok
+testImpossible3 (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testImpossible3) ... ok
+testImpossible4 (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testImpossible4) ... ok
+testLarge1 (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testLarge1) ... ok
+testLarge2 (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testLarge2) ... ok
+testManySingleByteArcs (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testManySingleByteArcs) ... ok
+testOne (tests.codec.ber.test_encoder.ObjectIdentifierEncoderTestCase.testOne) ... ok
+testOne (tests.codec.ber.test_encoder.ObjectIdentifierWithSchemaEncoderTestCase.testOne) ... ok
+testDefMode (tests.codec.ber.test_encoder.OctetStringEncoderTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.OctetStringEncoderTestCase.testDefModeChunked) ... ok
+testIndefMode (tests.codec.ber.test_encoder.OctetStringEncoderTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.OctetStringEncoderTestCase.testIndefModeChunked) ... ok
+testDefMode (tests.codec.ber.test_encoder.OctetStringEncoderWithSchemaTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.OctetStringEncoderWithSchemaTestCase.testDefModeChunked) ... ok
+testIndefMode (tests.codec.ber.test_encoder.OctetStringEncoderWithSchemaTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.OctetStringEncoderWithSchemaTestCase.testIndefModeChunked) ... ok
+testBin1 (tests.codec.ber.test_encoder.RealEncoderTestCase.testBin1) ... ok
+testBin2 (tests.codec.ber.test_encoder.RealEncoderTestCase.testBin2) ... ok
+testBin3 (tests.codec.ber.test_encoder.RealEncoderTestCase.testBin3) ... ok
+testBin4 (tests.codec.ber.test_encoder.RealEncoderTestCase.testBin4) ... ok
+testBin5 (tests.codec.ber.test_encoder.RealEncoderTestCase.testBin5) ... ok
+testBin6 (tests.codec.ber.test_encoder.RealEncoderTestCase.testBin6) ... ok
+testBin7 (tests.codec.ber.test_encoder.RealEncoderTestCase.testBin7) ... ok
+testChar (tests.codec.ber.test_encoder.RealEncoderTestCase.testChar) ... ok
+testMinusInf (tests.codec.ber.test_encoder.RealEncoderTestCase.testMinusInf) ... ok
+testPlusInf (tests.codec.ber.test_encoder.RealEncoderTestCase.testPlusInf) ... ok
+testZero (tests.codec.ber.test_encoder.RealEncoderTestCase.testZero) ... ok
+testChar (tests.codec.ber.test_encoder.RealEncoderWithSchemaTestCase.testChar) ... ok
+testLarge (tests.codec.ber.test_encoder.RelativeOIDEncoderTestCase.testLarge) ... ok
+testManySingleByteArcs (tests.codec.ber.test_encoder.RelativeOIDEncoderTestCase.testManySingleByteArcs) ... ok
+testOne (tests.codec.ber.test_encoder.RelativeOIDEncoderTestCase.testOne) ... ok
+testThree (tests.codec.ber.test_encoder.RelativeOIDEncoderTestCase.testThree) ... ok
+testTwo (tests.codec.ber.test_encoder.RelativeOIDEncoderTestCase.testTwo) ... ok
+testOne (tests.codec.ber.test_encoder.RelativeOIDWithSchemaEncoderTestCase.testOne) ... ok
+testDefMode (tests.codec.ber.test_encoder.SequenceEncoderTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.SequenceEncoderTestCase.testDefModeChunked) ... ok
+testIndefMode (tests.codec.ber.test_encoder.SequenceEncoderTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.SequenceEncoderTestCase.testIndefModeChunked) ... ok
+testDefMode (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testDefModeChunked) ... ok
+testIndefMode (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testIndefModeChunked) ... ok
+testWithDefaultedDefMode (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testWithDefaultedDefMode) ... ok
+testWithDefaultedDefModeChunked (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testWithDefaultedDefModeChunked) ... ok
+testWithDefaultedIndefMode (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testWithDefaultedIndefMode) ... ok
+testWithDefaultedIndefModeChunked (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testWithDefaultedIndefModeChunked) ... ok
+testWithOptionalAndDefaultedDefMode (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testWithOptionalAndDefaultedDefMode) ... ok
+testWithOptionalAndDefaultedDefModeChunked (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testWithOptionalAndDefaultedDefModeChunked) ... ok
+testWithOptionalAndDefaultedIndefMode (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testWithOptionalAndDefaultedIndefMode) ... ok
+testWithOptionalAndDefaultedIndefModeChunked (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testWithOptionalAndDefaultedIndefModeChunked) ... ok
+testWithOptionalDefMode (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testWithOptionalDefMode) ... ok
+testWithOptionalDefModeChunked (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testWithOptionalDefModeChunked) ... ok
+testWithOptionalIndefMode (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testWithOptionalIndefMode) ... ok
+testWithOptionalIndefModeChunked (tests.codec.ber.test_encoder.SequenceEncoderWithComponentsSchemaTestCase.testWithOptionalIndefModeChunked) ... ok
+testEncodeOpenTypeChoiceOne (tests.codec.ber.test_encoder.SequenceEncoderWithExplicitlyTaggedOpenTypesTestCase.testEncodeOpenTypeChoiceOne) ... ok
+testEncodeOpenTypeChoiceOne (tests.codec.ber.test_encoder.SequenceEncoderWithExplicitlyTaggedSetOfOpenTypesTestCase.testEncodeOpenTypeChoiceOne) ... ok
+testEncodeOpenTypeChoiceOne (tests.codec.ber.test_encoder.SequenceEncoderWithImplicitlyTaggedOpenTypesTestCase.testEncodeOpenTypeChoiceOne) ... ok
+testEncodeOpenTypeChoiceOne (tests.codec.ber.test_encoder.SequenceEncoderWithImplicitlyTaggedSetOfOpenTypesTestCase.testEncodeOpenTypeChoiceOne) ... ok
+testDefMode (tests.codec.ber.test_encoder.SequenceEncoderWithSchemaTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.SequenceEncoderWithSchemaTestCase.testDefModeChunked) ... ok
+testEmpty (tests.codec.ber.test_encoder.SequenceEncoderWithSchemaTestCase.testEmpty) ... ok
+testIndefMode (tests.codec.ber.test_encoder.SequenceEncoderWithSchemaTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.SequenceEncoderWithSchemaTestCase.testIndefModeChunked) ... ok
+testEncodeOpenTypeChoiceOne (tests.codec.ber.test_encoder.SequenceEncoderWithUntaggedOpenTypesTestCase.testEncodeOpenTypeChoiceOne) ... ok
+testEncodeOpenTypeChoiceTwo (tests.codec.ber.test_encoder.SequenceEncoderWithUntaggedOpenTypesTestCase.testEncodeOpenTypeChoiceTwo) ... ok
+testEncodeOpenTypeIncompatibleType (tests.codec.ber.test_encoder.SequenceEncoderWithUntaggedOpenTypesTestCase.testEncodeOpenTypeIncompatibleType) ... ok
+testEncodeOpenTypeUnknownId (tests.codec.ber.test_encoder.SequenceEncoderWithUntaggedOpenTypesTestCase.testEncodeOpenTypeUnknownId) ... ok
+testEncodeOpenTypeChoiceOne (tests.codec.ber.test_encoder.SequenceEncoderWithUntaggedSetOfOpenTypesTestCase.testEncodeOpenTypeChoiceOne) ... ok
+testEncodeOpenTypeChoiceTwo (tests.codec.ber.test_encoder.SequenceEncoderWithUntaggedSetOfOpenTypesTestCase.testEncodeOpenTypeChoiceTwo) ... ok
+testEncodeOpenTypeIncompatibleType (tests.codec.ber.test_encoder.SequenceEncoderWithUntaggedSetOfOpenTypesTestCase.testEncodeOpenTypeIncompatibleType) ... ok
+testEncodeOpenTypeUnknownId (tests.codec.ber.test_encoder.SequenceEncoderWithUntaggedSetOfOpenTypesTestCase.testEncodeOpenTypeUnknownId) ... ok
+testDefMode (tests.codec.ber.test_encoder.SequenceOfEncoderTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.SequenceOfEncoderTestCase.testDefModeChunked) ... ok
+testEmpty (tests.codec.ber.test_encoder.SequenceOfEncoderTestCase.testEmpty) ... ok
+testIndefMode (tests.codec.ber.test_encoder.SequenceOfEncoderTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.SequenceOfEncoderTestCase.testIndefModeChunked) ... ok
+testDefMode (tests.codec.ber.test_encoder.SequenceOfEncoderWithComponentsSchemaTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.SequenceOfEncoderWithComponentsSchemaTestCase.testDefModeChunked) ... ok
+testIndefMode (tests.codec.ber.test_encoder.SequenceOfEncoderWithComponentsSchemaTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.SequenceOfEncoderWithComponentsSchemaTestCase.testIndefModeChunked) ... ok
+testDefMode (tests.codec.ber.test_encoder.SequenceOfEncoderWithSchemaTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.SequenceOfEncoderWithSchemaTestCase.testDefModeChunked) ... ok
+testEmpty (tests.codec.ber.test_encoder.SequenceOfEncoderWithSchemaTestCase.testEmpty) ... ok
+testIndefMode (tests.codec.ber.test_encoder.SequenceOfEncoderWithSchemaTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.SequenceOfEncoderWithSchemaTestCase.testIndefModeChunked) ... ok
+testDefMode (tests.codec.ber.test_encoder.SetEncoderTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.SetEncoderTestCase.testDefModeChunked) ... ok
+testIndefMode (tests.codec.ber.test_encoder.SetEncoderTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.SetEncoderTestCase.testIndefModeChunked) ... ok
+testDefMode (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testDefModeChunked) ... ok
+testIndefMode (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testIndefModeChunked) ... ok
+testWithDefaultedDefMode (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testWithDefaultedDefMode) ... ok
+testWithDefaultedDefModeChunked (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testWithDefaultedDefModeChunked) ... ok
+testWithDefaultedIndefMode (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testWithDefaultedIndefMode) ... ok
+testWithDefaultedIndefModeChunked (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testWithDefaultedIndefModeChunked) ... ok
+testWithOptionalAndDefaultedDefMode (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testWithOptionalAndDefaultedDefMode) ... ok
+testWithOptionalAndDefaultedDefModeChunked (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testWithOptionalAndDefaultedDefModeChunked) ... ok
+testWithOptionalAndDefaultedIndefMode (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testWithOptionalAndDefaultedIndefMode) ... ok
+testWithOptionalAndDefaultedIndefModeChunked (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testWithOptionalAndDefaultedIndefModeChunked) ... ok
+testWithOptionalDefMode (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testWithOptionalDefMode) ... ok
+testWithOptionalDefModeChunked (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testWithOptionalDefModeChunked) ... ok
+testWithOptionalIndefMode (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testWithOptionalIndefMode) ... ok
+testWithOptionalIndefModeChunked (tests.codec.ber.test_encoder.SetEncoderWithComponentsSchemaTestCase.testWithOptionalIndefModeChunked) ... ok
+testDefMode (tests.codec.ber.test_encoder.SetEncoderWithSchemaTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.SetEncoderWithSchemaTestCase.testDefModeChunked) ... ok
+testEmpty (tests.codec.ber.test_encoder.SetEncoderWithSchemaTestCase.testEmpty) ... ok
+testIndefMode (tests.codec.ber.test_encoder.SetEncoderWithSchemaTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.SetEncoderWithSchemaTestCase.testIndefModeChunked) ... ok
+testDefMode (tests.codec.ber.test_encoder.SetOfEncoderTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.SetOfEncoderTestCase.testDefModeChunked) ... ok
+testEmpty (tests.codec.ber.test_encoder.SetOfEncoderTestCase.testEmpty) ... ok
+testIndefMode (tests.codec.ber.test_encoder.SetOfEncoderTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.SetOfEncoderTestCase.testIndefModeChunked) ... ok
+testDefMode (tests.codec.ber.test_encoder.SetOfEncoderWithComponentsSchemaTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.SetOfEncoderWithComponentsSchemaTestCase.testDefModeChunked) ... ok
+testIndefMode (tests.codec.ber.test_encoder.SetOfEncoderWithComponentsSchemaTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.SetOfEncoderWithComponentsSchemaTestCase.testIndefModeChunked) ... ok
+testDefMode (tests.codec.ber.test_encoder.SetOfEncoderWithSchemaTestCase.testDefMode) ... ok
+testDefModeChunked (tests.codec.ber.test_encoder.SetOfEncoderWithSchemaTestCase.testDefModeChunked) ... ok
+testEmpty (tests.codec.ber.test_encoder.SetOfEncoderWithSchemaTestCase.testEmpty) ... ok
+testIndefMode (tests.codec.ber.test_encoder.SetOfEncoderWithSchemaTestCase.testIndefMode) ... ok
+testIndefModeChunked (tests.codec.ber.test_encoder.SetOfEncoderWithSchemaTestCase.testIndefModeChunked) ... ok
+testEncoding (tests.codec.ber.test_encoder.UTF8StringEncoderTestCase.testEncoding) ... ok
+testEncoding (tests.codec.ber.test_encoder.UTF8StringEncoderWithSchemaTestCase.testEncoding) ... ok
+testEncoding (tests.codec.ber.test_encoder.UniversalStringEncoderTestCase.testEncoding) ... ok
+testEncoding (tests.codec.ber.test_encoder.UniversalStringEncoderWithSchemaTestCase.testEncoding) ... ok
+
+----------------------------------------------------------------------
+Ran 469 tests in 0.167s
+
+OK

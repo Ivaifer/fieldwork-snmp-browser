@@ -1,0 +1,11 @@
+AUDIT-TYPES DEFINITIONS ::= BEGIN
+IMPORTS TEXTUAL-CONVENTION FROM SNMPv2-TC;
+AuditCount ::= TEXTUAL-CONVENTION
+  DISPLAY-HINT "d" STATUS current
+  DESCRIPTION "Lab count, range and display metadata."
+  SYNTAX INTEGER (0..100)
+AuditOctets ::= TEXTUAL-CONVENTION
+  DISPLAY-HINT "1x:" STATUS current
+  DESCRIPTION "Exactly six octets, not necessarily text."
+  SYNTAX OCTET STRING (SIZE (6))
+END

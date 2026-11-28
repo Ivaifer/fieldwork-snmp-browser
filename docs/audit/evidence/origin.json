@@ -1,0 +1,9 @@
+{
+  "commit": "25a832be718a1cb5b5df590ce0757198c53f56af",
+  "git_tag": "v0.1.0",
+  "internal_python_version": "1.0.0",
+  "production_files_checked": 143,
+  "portable_files_checked": 484,
+  "portable_zip_sha256": "0415981cfb0c29cbf9051d1f290d7cfdd9cb19a4a4888caf6822650bf4b4e1a4",
+  "mismatches": []
+}

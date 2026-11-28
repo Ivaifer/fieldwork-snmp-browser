@@ -92,12 +92,14 @@ class Monitor:
         self.last_problem = ""
         self.last_key = None
         self.tracking_request = False
+        self.set_attempts = 0
 
     def begin_exchange(self):
         self.tracking_request = True
         self.last_problem = ""
         self.last_key = None
         self.repeats = 0
+        self.set_attempts = 0
 
     def frame(self, data, local, remote, outgoing):
         src, dst = (local, remote) if outgoing else (remote, local)
@@ -130,6 +132,8 @@ class Monitor:
         if frame.get("pdu") == "Encrypted scoped PDU" and self.outgoing_pdu is not None:
             frame.update(describe_pdu(self.outgoing_pdu, self.redact))
         self.outgoing_pdu = None
+        if frame.get("pdu") == "SetRequestPDU" and not frame.get("discovery"):
+            self.set_attempts += 1
         if self.incoming is not None and frame.get("pdu") in ("ResponsePDU", "GetResponsePDU"):
             self.ack = True
         if self.tracking_request:

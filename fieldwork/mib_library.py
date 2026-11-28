@@ -11,11 +11,14 @@ import threading
 from pysmi.codegen.intermediate import IntermediateCodeGen
 from pysmi.codegen.symtable import SymtableCodeGen
 from pysmi.parser.smiv1compat import SmiV1CompatParser
+from pysmi.parser.smiv1 import SmiV1Parser
+from pysmi.parser.smi import SmiV2Parser
 
-from .i18n import t
+from .i18n import t,pack,render
 from .storage import atomic_write
+from .mib_metadata import MetadataBuilder
 
-VERSION = 4
+VERSION = 9
 HEADER = re.compile(r"\b([A-Za-z][\w-]*)\s*(?:\{[^}]*\}\s*)?DEFINITIONS\s*::=")
 METADATA = re.compile(r'--[^\n]*|"(?:[^"]|"")*"', re.DOTALL)
 MACROS = re.compile(r"\b([A-Za-z][\w-]*)\s+MACRO\s*::=")
@@ -77,6 +80,8 @@ class Module:
     ast: object = None
     line: int = 1
     error: object = ""
+    details: dict = field(default_factory=dict)
+    strict_error: str = ""
 
     def metadata(self):
         return {k:getattr(self,k) for k in ("name","path","original","origin","digest","revision","imports","line")}
@@ -88,6 +93,8 @@ class ModuleLibrary:
         self.base=MIB_DIR.resolve()
         self.root=Path(root).resolve() if root else None
         self.state=deepcopy(state or {})
+        self.state.setdefault("validation","compatibility")
+        self.state.setdefault("providers",{})
         for key,value in (("files",{}),("roots",[]),("excluded",[]),("search",[]),("hidden",[]),("pins",{})):
             self.state.setdefault(key,value)
         self.state["search"]=list(dict.fromkeys(str(Path(p).resolve()) for p in self.state["search"]))
@@ -100,6 +107,7 @@ class ModuleLibrary:
         self.search_paths=[]
         self.doc={}
         self.parser=None
+        self.strict_parsers={}
         self.parsed=0
         self.cached=0
         if previous:
@@ -115,7 +123,7 @@ class ModuleLibrary:
         if stage:
             self.progress(stage,name,count)
 
-    def issue(self, name, kind, dependency="", symbols=(), detail="", module=None):
+    def issue(self, name, kind, dependency="", symbols=(), detail="", module=None, object_name=""):
         record=module or self.selected.get(name)
         line=record.line if record else 0
         if record and dependency:
@@ -127,11 +135,18 @@ class ModuleLibrary:
                     line=source[:match.start()].count("\n")+1
             except OSError:
                 pass
-        if kind=="syntax" and (match:=re.search(r"\bline\s+(\d+)",str(detail))):
+        if kind in ("syntax","strict") and (match:=re.search(r"\bline\s+(\d+)",str(detail))):
             line=int(match.group(1))
+        if record and object_name:
+            try:
+                source=Path(record.path).read_text(encoding="utf-8-sig")
+                match=re.search(r"(?m)^\s*"+re.escape(object_name)+r"\s",source)
+                line=source[:match.start()].count("\n")+1 if match else 0
+            except (OSError,UnicodeError):line=0
         item={"kind":kind,"module":name,"dependency":dependency,"symbols":list(symbols),
               "file":record.original if record else name,"line":line,
-              "searched":list(self.search_paths),"detail":str(detail)}
+              "searched":list(self.search_paths),"detail":str(detail),"message":pack(detail),
+              "digest":record.digest if record else ""}
         self.issues[name].append(item)
         return item
 
@@ -154,7 +169,7 @@ class ModuleLibrary:
         if not headers:
             return []
         digest=hashlib.sha256(data).hexdigest()
-        cache=self.root/"index"/f"{digest}-{VERSION}.json" if self.root else None
+        cache=self.root/"index"/f"{digest}-{VERSION}-{'builtin' if origin=='builtin' else 'user'}.json" if self.root else None
         parsed=None
         if cache and cache.exists():
             try:
@@ -165,6 +180,7 @@ class ModuleLibrary:
         if parsed is None:
             if self.parser is None:
                 self.parser=SmiV1CompatParser()
+                self.parser.transformer=MetadataBuilder(self.parser._grammarOptions)
             parsed=[]
             # Parse each module separately, retaining original line numbers on errors.
             for i,match in enumerate(headers):
@@ -173,8 +189,17 @@ class ModuleLibrary:
                 line=clean[:start].count("\n")
                 chunk="\n"*line+text[start:end]
                 try:
+                    self.parser.transformer.details={}
                     asts=self.parser.parse(chunk)
                     ast=next(a for a in asts if a[0]==match.group(1))
+                    strict_error=""
+                    if origin!="builtin":
+                        legacy=any(d and d[0]=="trapTypeClause" for d in ast[3] or []) or (
+                            "SNMPv2-SMI" not in (ast[2] or {}) and any(m in (ast[2] or {}) for m in ("RFC1155-SMI","RFC-1212","RFC1213-MIB","RFC-1215")))
+                        dialect="v1" if legacy else "v2"
+                        if dialect not in self.strict_parsers:self.strict_parsers[dialect]=(SmiV1Parser if legacy else SmiV2Parser)()
+                        try:self.strict_parsers[dialect].parse(chunk)
+                        except Exception as exc:strict_error=str(exc)
                     exports={d[1] for d in (ast[3] or []) if d is not None}
                     exports.update(MACROS.findall(METADATA.sub(" ",chunk)))
                     exports.update(ALIASES.findall(METADATA.sub(lambda m:re.sub(r"[^\n]"," ",m.group()),chunk)))
@@ -187,7 +212,18 @@ class ModuleLibrary:
                                 elif isinstance(part,tuple) and part[0]=="Revisions":
                                     revisions.extend(revision[0] for revision in part[1])
                     parsed.append({"name":ast[0],"ast":ast,"imports":deepcopy(ast[2]),"exports":sorted(exports),
-                                   "revision":max(revisions,default=""),"line":line+1,"error":""})
+                                   "revision":max(revisions,default=""),"line":line+1,"error":"",
+                                   "details":deepcopy(self.parser.transformer.details),"strict_error":strict_error})
+                    extra=parsed[-1]["imports"]
+                    for details in self.parser.transformer.details.values():
+                        for support in details.get("supports",[]):
+                            if support["module"]!=ast[0]:
+                                extra.setdefault(support["module"],[]).extend(support["includes"])
+                        for compliance in details.get("compliance",[]):
+                            owner=compliance.get("module")
+                            if owner and owner!=ast[0]:
+                                extra.setdefault(owner,[]).extend(compliance["mandatory_groups"]+
+                                    [v["object"] for v in compliance["refinements"]])
                 except Exception as exc:
                     parsed.append({"name":match.group(1),"ast":None,"imports":{},"exports":[],
                                    "revision":"","line":line+1,"error":str(exc)})
@@ -201,6 +237,8 @@ class ModuleLibrary:
                 continue
             record=Module(name,str(path),str(original or path),origin,digest,info["revision"],info["imports"],
                           set(info["exports"]),info["ast"],info["line"],info["error"])
+            record.details=info.get("details",{})
+            record.strict_error=info.get("strict_error","")
             if not any(r.digest==digest and r.path==str(path) for r in self.records[name]):
                 self.records[name].append(record)
             result.append(record)
@@ -378,6 +416,10 @@ class ModuleLibrary:
         effective={}
         for name in order:
             self.checkpoint("symbols",name,len(symbols))
+            record=self.selected[name]
+            if record.strict_error:
+                self.issue(name,"strict",detail=record.strict_error)
+                if self.state["validation"]=="strict":failed.add(name)
             if failed.intersection(deps[name]):
                 failed.add(name)
                 self.issue(name,"dependency",detail=", ".join(sorted(failed.intersection(deps[name]))))
@@ -425,13 +467,43 @@ class ModuleLibrary:
                         pass
                 # PySMI resolves original symbols and numerical OIDs against real symbol tables.
                 tables={n:deepcopy(symbols[n]) for n in closure}
-                _,items=IntermediateCodeGen().gen_code(deepcopy(self.selected[name].ast),tables,genTexts=True)
+                generator=IntermediateCodeGen()
+                _,items=generator.gen_code(deepcopy(self.selected[name].ast),tables,genTexts=True)
+                for symbol,details in self.selected[name].details.items():
+                    if symbol in items:
+                        items[symbol].update(details)
+                def qualify(value):
+                    if isinstance(value,dict):
+                        for key in ("SYNTAX","WRITE-SYNTAX"):
+                            if isinstance(value.get(key),tuple):
+                                value[key]=generator.prep_data([value[key]])[0][1]
+                        if value.get("module")==name and value.get("object") not in items:
+                            owners=[m for m,syms in self.selected[name].imports.items() if value.get("object") in syms]
+                            if len(owners)==1:value["module"]=owners[0]
+                        for child in value.values():qualify(child)
+                    elif isinstance(value,list):
+                        for child in value:qualify(child)
+                qualify(items)
                 modules[name]=dict(items)
                 if cached:
                     atomic_write(cached,json.dumps(items,ensure_ascii=False).encode("utf-8"))
             except Exception as exc:
                 failed.add(name)
                 self.issue(name,"parser",detail=exc)
+        from .mib_validation import validate
+        candidate=Catalog({"modules":modules,"imports":{n:list(r.imports) for n,r in self.selected.items()},
+            "records":{n:r.metadata() for n,r in self.selected.items()},"base":[],"problems":[]})
+        semantic=validate(candidate)
+        for name,symbol,detail in semantic:
+            self.issue(name,"semantic",symbols=(symbol,),detail=detail,object_name=symbol)
+        if self.state["validation"]=="strict":
+            rejected={name for name,_,_ in semantic if self.selected[name].origin!="builtin"}
+            while True:
+                expanded=rejected|{n for n in modules if self.selected[n].origin!="builtin" and set(self.selected[n].imports)&rejected}
+                if expanded==rejected:break
+                rejected=expanded
+            failed.update(rejected)
+            for name in rejected:modules.pop(name,None)
         # A failing replacement keeps the previously working definitions visible.
         for name in sorted(failed):
             if name not in blocked and name in self.previous.get("modules",{}):
@@ -445,7 +517,12 @@ class ModuleLibrary:
                   "locations":{n:r.path for n,r in self.selected.items()},"issues":dict(self.issues),
                   "records":{n:r.metadata() for n,r in self.selected.items()},"roots":sorted(roots),
                   "order":dependency_order({n:set(self.selected[n].imports)&modules.keys() for n in modules}),"fingerprints":fingerprints,
-                  "problems":[self.problem_text(i) for values in self.issues.values() for i in values if i["kind"]!="conflict"]}
+                  "problems":[self.problem_text(i) for values in self.issues.values() for i in values if i["kind"]!="conflict"
+                    and not (i["kind"]=="semantic" and self.selected[i["module"]].origin=="builtin")],
+                  "warnings":[self.problem_text(i) for values in self.issues.values() for i in values
+                    if i["kind"]=="semantic" and self.selected[i["module"]].origin=="builtin"]}
+        self.doc["providers"]=deepcopy(self.state["providers"])
+        self.doc["validation"]=self.state["validation"]
         self.checkpoint()
         self.state["excluded"]=sorted(blocked-wanted)
         if self.root:
@@ -475,7 +552,7 @@ class ModuleLibrary:
     def problem_text(issue):
         return t("mib.problem",module=issue["module"],file=issue["file"],line=issue["line"],
                  reason=t("mib.reason."+issue["kind"]),dependency=issue["dependency"],
-                 symbols=", ".join(issue["symbols"]),detail=issue["detail"])
+                 symbols=", ".join(issue["symbols"]),detail=render(issue.get("message",issue["detail"])))
 
     def dependents(self, names, active=True):
         selected=set(names)

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\���� ����������\Documents\Codex\2026-11-27\snmp-browser-windows-snmp-browser-windows\tools\smoke_portable.py", line 83, in <module>
+    run(Path(sys.argv[1]).resolve() if len(sys.argv)>1 else ROOT/"build/staging/Fieldwork/Fieldwork.exe")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\���� ����������\Documents\Codex\2026-11-27\snmp-browser-windows-snmp-browser-windows\tools\smoke_portable.py", line 54, in run
+    subprocess.run([*poll_cmd,"-Caption","������ �����","-Oid","1.3.6.1.2.1.2.2.1.10.1",
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "-OidLabel","OID �������"],check=True,timeout=25,creationflags=subprocess.CREATE_NO_WINDOW)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\���� ����������\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'C:\\Users\\���� ����������\\Documents\\Codex\\2026-11-27\\snmp-browser-windows-snmp-browser-windows\\tools\\Invoke-PortablePoll.ps1', '-WindowProcessId', '13572', '-Title', '����� OID', '-Caption', '������ �����', '-Oid', '1.3.6.1.2.1.2.2.1.10.1', '-OidLabel', 'OID �������']' returned non-zero exit status 1.

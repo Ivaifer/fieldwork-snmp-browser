@@ -1,0 +1,732 @@
+[
+  {
+    "timestamp": "2026-11-28T19:46:56.581+03:00",
+    "epoch": 1795884416.581168,
+    "direction": "TX",
+    "source": [
+      "127.0.0.1",
+      53103
+    ],
+    "destination": [
+      "127.0.0.1",
+      53100
+    ],
+    "bytes": 58,
+    "version": "v1",
+    "pdu": "TrapPDU",
+    "enterprise": "1.3.6.1.6.3.1.1.5",
+    "generic": 0,
+    "specific": 0,
+    "agent": "0.0.0.0",
+    "uptime": 123,
+    "varbinds": [
+      [
+        "1.3.6.1.4.1.49791.100",
+        "INTEGER",
+        "72"
+      ]
+    ],
+    "retry": 0
+  },
+  {
+    "timestamp": "2026-11-28T19:46:56.587+03:00",
+    "epoch": 1795884416.587758,
+    "direction": "RX",
+    "source": [
+      "127.0.0.1",
+      53100
+    ],
+    "destination": [
+      "127.0.0.1",
+      53101
+    ],
+    "bytes": 73,
+    "version": "v1",
+    "pdu": "TrapPDU",
+    "enterprise": "1.3.6.1.4.1.8072",
+    "generic": 6,
+    "specific": 9,
+    "agent": "127.0.0.1",
+    "uptime": 6789,
+    "varbinds": [
+      [
+        "1.3.6.1.2.1.1.5.0",
+        "OCTET STRING",
+        "peer-notification"
+      ]
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T19:46:56.684+03:00",
+    "epoch": 1795884416.6843886,
+    "direction": "TX",
+    "source": [
+      "127.0.0.1",
+      53105
+    ],
+    "destination": [
+      "127.0.0.1",
+      53100
+    ],
+    "bytes": 84,
+    "version": "v2c",
+    "pdu": "SNMPv2TrapPDU",
+    "request_id": 5790447,
+    "error_status": "noError",
+    "error_index": 0,
+    "varbinds": [
+      [
+        "1.3.6.1.2.1.1.3.0",
+        "TimeTicks",
+        "123 (0d 00:00:01.23)"
+      ],
+      [
+        "1.3.6.1.6.3.1.1.4.1.0",
+        "OBJECT IDENTIFIER",
+        "1.3.6.1.6.3.1.1.5.1"
+      ],
+      [
+        "1.3.6.1.4.1.49791.100",
+        "INTEGER",
+        "72"
+      ]
+    ],
+    "retry": 0
+  },
+  {
+    "timestamp": "2026-11-28T19:46:56.685+03:00",
+    "epoch": 1795884416.6852853,
+    "direction": "RX",
+    "source": [
+      "127.0.0.1",
+      53100
+    ],
+    "destination": [
+      "127.0.0.1",
+      53101
+    ],
+    "bytes": 101,
+    "version": "v2c",
+    "pdu": "SNMPv2TrapPDU",
+    "request_id": 617776562,
+    "error_status": "noError",
+    "error_index": 0,
+    "varbinds": [
+      [
+        "1.3.6.1.2.1.1.3.0",
+        "TimeTicks",
+        "6789 (0d 00:01:07.89)"
+      ],
+      [
+        "1.3.6.1.6.3.1.1.4.1.0",
+        "OBJECT IDENTIFIER",
+        "1.3.6.1.6.3.1.1.5.1"
+      ],
+      [
+        "1.3.6.1.2.1.1.5.0",
+        "OCTET STRING",
+        "peer-notification"
+      ]
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T19:46:56.763+03:00",
+    "epoch": 1795884416.7637858,
+    "direction": "TX",
+    "source": [
+      "127.0.0.1",
+      53107
+    ],
+    "destination": [
+      "127.0.0.1",
+      53100
+    ],
+    "bytes": 84,
+    "version": "v2c",
+    "pdu": "InformRequestPDU",
+    "request_id": 4837052,
+    "error_status": "noError",
+    "error_index": 0,
+    "varbinds": [
+      [
+        "1.3.6.1.2.1.1.3.0",
+        "TimeTicks",
+        "123 (0d 00:00:01.23)"
+      ],
+      [
+        "1.3.6.1.6.3.1.1.4.1.0",
+        "OBJECT IDENTIFIER",
+        "1.3.6.1.6.3.1.1.5.1"
+      ],
+      [
+        "1.3.6.1.4.1.49791.100",
+        "INTEGER",
+        "72"
+      ]
+    ],
+    "retry": 0
+  },
+  {
+    "timestamp": "2026-11-28T19:46:56.764+03:00",
+    "epoch": 1795884416.7643142,
+    "direction": "RX",
+    "source": [
+      "127.0.0.1",
+      53100
+    ],
+    "destination": [
+      "127.0.0.1",
+      53107
+    ],
+    "bytes": 84,
+    "version": "v2c",
+    "pdu": "ResponsePDU",
+    "request_id": 4837052,
+    "error_status": "noError",
+    "error_index": 0,
+    "varbinds": [
+      [
+        "1.3.6.1.2.1.1.3.0",
+        "TimeTicks",
+        "123 (0d 00:00:01.23)"
+      ],
+      [
+        "1.3.6.1.6.3.1.1.4.1.0",
+        "OBJECT IDENTIFIER",
+        "1.3.6.1.6.3.1.1.5.1"
+      ],
+      [
+        "1.3.6.1.4.1.49791.100",
+        "INTEGER",
+        "72"
+      ]
+    ],
+    "rtt_ms": 3.18
+  },
+  {
+    "timestamp": "2026-11-28T19:46:56.768+03:00",
+    "epoch": 1795884416.768644,
+    "direction": "RX",
+    "source": [
+      "127.0.0.1",
+      53100
+    ],
+    "destination": [
+      "127.0.0.1",
+      53101
+    ],
+    "bytes": 101,
+    "version": "v2c",
+    "pdu": "InformRequestPDU",
+    "request_id": 617776564,
+    "error_status": "noError",
+    "error_index": 0,
+    "varbinds": [
+      [
+        "1.3.6.1.2.1.1.3.0",
+        "TimeTicks",
+        "6789 (0d 00:01:07.89)"
+      ],
+      [
+        "1.3.6.1.6.3.1.1.4.1.0",
+        "OBJECT IDENTIFIER",
+        "1.3.6.1.6.3.1.1.5.1"
+      ],
+      [
+        "1.3.6.1.2.1.1.5.0",
+        "OCTET STRING",
+        "peer-notification"
+      ]
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T19:46:56.769+03:00",
+    "epoch": 1795884416.76973,
+    "direction": "TX",
+    "source": [
+      "127.0.0.1",
+      53101
+    ],
+    "destination": [
+      "127.0.0.1",
+      53100
+    ],
+    "bytes": 101,
+    "version": "v2c",
+    "pdu": "ResponsePDU",
+    "request_id": 617776564,
+    "error_status": "noError",
+    "error_index": 0,
+    "varbinds": [
+      [
+        "1.3.6.1.2.1.1.3.0",
+        "TimeTicks",
+        "6789 (0d 00:01:07.89)"
+      ],
+      [
+        "1.3.6.1.6.3.1.1.4.1.0",
+        "OBJECT IDENTIFIER",
+        "1.3.6.1.6.3.1.1.5.1"
+      ],
+      [
+        "1.3.6.1.2.1.1.5.0",
+        "OCTET STRING",
+        "peer-notification"
+      ]
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T19:46:56.884+03:00",
+    "epoch": 1795884416.8847451,
+    "direction": "TX",
+    "source": [
+      "127.0.0.1",
+      53109
+    ],
+    "destination": [
+      "127.0.0.1",
+      53100
+    ],
+    "bytes": 178,
+    "version": "v3",
+    "message_id": 4837054,
+    "engine_id": "80001370050302010100",
+    "boots": 5,
+    "engine_time": 0,
+    "username": "priv1",
+    "level": "authPriv",
+    "pdu": "SNMPv2TrapPDU",
+    "request_id": 5790450,
+    "error_status": "noError",
+    "error_index": 0,
+    "varbinds": [
+      [
+        "1.3.6.1.2.1.1.3.0",
+        "TimeTicks",
+        "123 (0d 00:00:01.23)"
+      ],
+      [
+        "1.3.6.1.6.3.1.1.4.1.0",
+        "OBJECT IDENTIFIER",
+        "1.3.6.1.6.3.1.1.5.1"
+      ],
+      [
+        "1.3.6.1.4.1.49791.100",
+        "INTEGER",
+        "72"
+      ]
+    ],
+    "retry": 0
+  },
+  {
+    "timestamp": "2026-11-28T19:46:56.939+03:00",
+    "epoch": 1795884416.9399068,
+    "direction": "RX",
+    "source": [
+      "127.0.0.1",
+      53100
+    ],
+    "destination": [
+      "127.0.0.1",
+      53101
+    ],
+    "bytes": 195,
+    "version": "v3",
+    "message_id": 292489,
+    "engine_id": "80001370050102030405",
+    "boots": 4,
+    "engine_time": 50,
+    "username": "priv1",
+    "level": "authPriv",
+    "pdu": "SNMPv2TrapPDU",
+    "request_id": 617776567,
+    "error_status": "noError",
+    "error_index": 0,
+    "varbinds": [
+      [
+        "1.3.6.1.2.1.1.3.0",
+        "TimeTicks",
+        "6789 (0d 00:01:07.89)"
+      ],
+      [
+        "1.3.6.1.6.3.1.1.4.1.0",
+        "OBJECT IDENTIFIER",
+        "1.3.6.1.6.3.1.1.5.1"
+      ],
+      [
+        "1.3.6.1.2.1.1.5.0",
+        "OCTET STRING",
+        "peer-notification"
+      ]
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T19:46:57.028+03:00",
+    "epoch": 1795884417.0287015,
+    "direction": "TX",
+    "source": [
+      "127.0.0.1",
+      53111
+    ],
+    "destination": [
+      "127.0.0.1",
+      53100
+    ],
+    "bytes": 62,
+    "version": "v3",
+    "message_id": 4837055,
+    "engine_id": "",
+    "boots": 0,
+    "engine_time": 0,
+    "username": "",
+    "level": "noAuthNoPriv",
+    "pdu": "InformRequestPDU",
+    "request_id": 5790452,
+    "error_status": "noError",
+    "error_index": 0,
+    "varbinds": [],
+    "discovery": "Engine discovery probe",
+    "retry": 0
+  },
+  {
+    "timestamp": "2026-11-28T19:46:57.029+03:00",
+    "epoch": 1795884417.0296433,
+    "direction": "RX",
+    "source": [
+      "127.0.0.1",
+      53100
+    ],
+    "destination": [
+      "127.0.0.1",
+      53111
+    ],
+    "bytes": 97,
+    "version": "v3",
+    "message_id": 4837055,
+    "engine_id": "80001370050102030405",
+    "boots": 0,
+    "engine_time": 0,
+    "username": "",
+    "level": "noAuthNoPriv",
+    "pdu": "ReportPDU",
+    "request_id": 0,
+    "error_status": "noError",
+    "error_index": 0,
+    "report": "Unknown Engine ID",
+    "varbinds": [
+      [
+        "1.3.6.1.6.3.15.1.1.4.0",
+        "Counter32",
+        "0"
+      ]
+    ],
+    "rtt_ms": 5.27
+  },
+  {
+    "timestamp": "2026-11-28T19:46:57.034+03:00",
+    "epoch": 1795884417.0340292,
+    "direction": "TX",
+    "source": [
+      "127.0.0.1",
+      53111
+    ],
+    "destination": [
+      "127.0.0.1",
+      53100
+    ],
+    "bytes": 178,
+    "version": "v3",
+    "message_id": 4837056,
+    "engine_id": "80001370050102030405",
+    "boots": 0,
+    "engine_time": 0,
+    "username": "priv1",
+    "level": "authPriv",
+    "pdu": "InformRequestPDU",
+    "request_id": 5790451,
+    "error_status": "noError",
+    "error_index": 0,
+    "varbinds": [
+      [
+        "1.3.6.1.2.1.1.3.0",
+        "TimeTicks",
+        "123 (0d 00:00:01.23)"
+      ],
+      [
+        "1.3.6.1.6.3.1.1.4.1.0",
+        "OBJECT IDENTIFIER",
+        "1.3.6.1.6.3.1.1.5.1"
+      ],
+      [
+        "1.3.6.1.4.1.49791.100",
+        "INTEGER",
+        "72"
+      ]
+    ],
+    "retry": 0
+  },
+  {
+    "timestamp": "2026-11-28T19:46:57.034+03:00",
+    "epoch": 1795884417.0347483,
+    "direction": "RX",
+    "source": [
+      "127.0.0.1",
+      53100
+    ],
+    "destination": [
+      "127.0.0.1",
+      53111
+    ],
+    "bytes": 126,
+    "version": "v3",
+    "message_id": 4837056,
+    "engine_id": "80001370050102030405",
+    "boots": 4,
+    "engine_time": 50,
+    "username": "priv1",
+    "level": "authNoPriv",
+    "pdu": "ReportPDU",
+    "request_id": 0,
+    "error_status": "noError",
+    "error_index": 0,
+    "report": "Not In Time Window",
+    "varbinds": [
+      [
+        "1.3.6.1.6.3.15.1.1.2.0",
+        "Counter32",
+        "0"
+      ]
+    ],
+    "rtt_ms": 1.94
+  },
+  {
+    "timestamp": "2026-11-28T19:46:57.035+03:00",
+    "epoch": 1795884417.035993,
+    "direction": "TX",
+    "source": [
+      "127.0.0.1",
+      53111
+    ],
+    "destination": [
+      "127.0.0.1",
+      53100
+    ],
+    "bytes": 178,
+    "version": "v3",
+    "message_id": 4837057,
+    "engine_id": "80001370050102030405",
+    "boots": 4,
+    "engine_time": 50,
+    "username": "priv1",
+    "level": "authPriv",
+    "pdu": "InformRequestPDU",
+    "request_id": 5790451,
+    "error_status": "noError",
+    "error_index": 0,
+    "varbinds": [
+      [
+        "1.3.6.1.2.1.1.3.0",
+        "TimeTicks",
+        "123 (0d 00:00:01.23)"
+      ],
+      [
+        "1.3.6.1.6.3.1.1.4.1.0",
+        "OBJECT IDENTIFIER",
+        "1.3.6.1.6.3.1.1.5.1"
+      ],
+      [
+        "1.3.6.1.4.1.49791.100",
+        "INTEGER",
+        "72"
+      ]
+    ],
+    "retry": 1
+  },
+  {
+    "timestamp": "2026-11-28T19:46:57.036+03:00",
+    "epoch": 1795884417.0364633,
+    "direction": "RX",
+    "source": [
+      "127.0.0.1",
+      53100
+    ],
+    "destination": [
+      "127.0.0.1",
+      53111
+    ],
+    "bytes": 178,
+    "version": "v3",
+    "message_id": 4837057,
+    "engine_id": "80001370050102030405",
+    "boots": 4,
+    "engine_time": 50,
+    "username": "priv1",
+    "level": "authPriv",
+    "pdu": "ResponsePDU",
+    "request_id": 5790451,
+    "error_status": "noError",
+    "error_index": 0,
+    "varbinds": [
+      [
+        "1.3.6.1.2.1.1.3.0",
+        "TimeTicks",
+        "123 (0d 00:00:01.23)"
+      ],
+      [
+        "1.3.6.1.6.3.1.1.4.1.0",
+        "OBJECT IDENTIFIER",
+        "1.3.6.1.6.3.1.1.5.1"
+      ],
+      [
+        "1.3.6.1.4.1.49791.100",
+        "INTEGER",
+        "72"
+      ]
+    ],
+    "rtt_ms": 0.96
+  },
+  {
+    "timestamp": "2026-11-28T19:46:57.037+03:00",
+    "epoch": 1795884417.037735,
+    "direction": "RX",
+    "source": [
+      "127.0.0.1",
+      53100
+    ],
+    "destination": [
+      "127.0.0.1",
+      53101
+    ],
+    "bytes": 60,
+    "version": "v3",
+    "message_id": 292490,
+    "engine_id": "",
+    "boots": 0,
+    "engine_time": 0,
+    "username": "",
+    "level": "noAuthNoPriv",
+    "pdu": "InformRequestPDU",
+    "request_id": 0,
+    "error_status": "noError",
+    "error_index": 0,
+    "varbinds": [],
+    "discovery": "Engine discovery probe"
+  },
+  {
+    "timestamp": "2026-11-28T19:46:57.038+03:00",
+    "epoch": 1795884417.038516,
+    "direction": "TX",
+    "source": [
+      "127.0.0.1",
+      53101
+    ],
+    "destination": [
+      "127.0.0.1",
+      53100
+    ],
+    "bytes": 97,
+    "version": "v3",
+    "message_id": 292490,
+    "engine_id": "80001370050908070605",
+    "boots": 9,
+    "engine_time": 1,
+    "username": "",
+    "level": "noAuthNoPriv",
+    "pdu": "ReportPDU",
+    "request_id": 0,
+    "error_status": "noError",
+    "error_index": 0,
+    "report": "Unknown Engine ID",
+    "varbinds": [
+      [
+        "1.3.6.1.6.3.15.1.1.4.0",
+        "Counter32",
+        "1"
+      ]
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T19:46:57.042+03:00",
+    "epoch": 1795884417.0426552,
+    "direction": "RX",
+    "source": [
+      "127.0.0.1",
+      53100
+    ],
+    "destination": [
+      "127.0.0.1",
+      53101
+    ],
+    "bytes": 195,
+    "version": "v3",
+    "message_id": 292491,
+    "engine_id": "80001370050908070605",
+    "boots": 9,
+    "engine_time": 1,
+    "username": "priv1",
+    "level": "authPriv",
+    "pdu": "InformRequestPDU",
+    "request_id": 617776571,
+    "error_status": "noError",
+    "error_index": 0,
+    "varbinds": [
+      [
+        "1.3.6.1.2.1.1.3.0",
+        "TimeTicks",
+        "6789 (0d 00:01:07.89)"
+      ],
+      [
+        "1.3.6.1.6.3.1.1.4.1.0",
+        "OBJECT IDENTIFIER",
+        "1.3.6.1.6.3.1.1.5.1"
+      ],
+      [
+        "1.3.6.1.2.1.1.5.0",
+        "OCTET STRING",
+        "peer-notification"
+      ]
+    ]
+  },
+  {
+    "timestamp": "2026-11-28T19:46:57.044+03:00",
+    "epoch": 1795884417.0440714,
+    "direction": "TX",
+    "source": [
+      "127.0.0.1",
+      53101
+    ],
+    "destination": [
+      "127.0.0.1",
+      53100
+    ],
+    "bytes": 195,
+    "version": "v3",
+    "message_id": 292491,
+    "engine_id": "80001370050908070605",
+    "boots": 9,
+    "engine_time": 1,
+    "username": "priv1",
+    "level": "authPriv",
+    "pdu": "ResponsePDU",
+    "request_id": 617776571,
+    "error_status": "noError",
+    "error_index": 0,
+    "varbinds": [
+      [
+        "1.3.6.1.2.1.1.3.0",
+        "TimeTicks",
+        "6789 (0d 00:01:07.89)"
+      ],
+      [
+        "1.3.6.1.6.3.1.1.4.1.0",
+        "OBJECT IDENTIFIER",
+        "1.3.6.1.6.3.1.1.5.1"
+      ],
+      [
+        "1.3.6.1.2.1.1.5.0",
+        "OCTET STRING",
+        "peer-notification"
+      ]
+    ]
+  }
+]

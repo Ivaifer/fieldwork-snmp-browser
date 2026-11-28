@@ -1,0 +1,1 @@
+PASS: native 0.1.1 EXE, actual SET dialog, Integer32 minimum, one SET attempt, independent SNMP4J readback, minimal BER in PCAP.

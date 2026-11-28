@@ -1,0 +1,152 @@
+[
+  {
+    "test": "tests.audit_protocol.CodecAudit.test_F03_display_hint_is_applied",
+    "result": "FAIL",
+    "seconds": 0.028,
+    "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\Иван Виноградов\\Documents\\Codex\\2026-11-27\\snmp-browser-windows-snmp-browser-windows\\tests\\audit_protocol.py\", line 124, in test_F03_display_hint_is_applied\n    self.assertEqual(c.present(binding), \"41:42:43:44:45:46\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'ABCDEF' != '41:42:43:44:45:46'\n- ABCDEF\n+ 41:42:43:44:45:46\n\n"
+  },
+  {
+    "test": "tests.audit_protocol.CodecAudit.test_F04_oid_conflict_has_diagnostic",
+    "result": "FAIL",
+    "seconds": 2.19,
+    "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\Иван Виноградов\\Documents\\Codex\\2026-11-27\\snmp-browser-windows-snmp-browser-windows\\tests\\audit_protocol.py\", line 140, in test_F04_oid_conflict_has_diagnostic\n    self.assertTrue(c.doc[\"problems\"], \"Conflicting types silently select AUDIT-B for numeric lookup\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [] is not true : Conflicting types silently select AUDIT-B for numeric lookup\n"
+  },
+  {
+    "test": "tests.audit_protocol.CodecAudit.test_F07_negative_integer_minimal_ber",
+    "result": "FAIL",
+    "seconds": 0.001,
+    "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\Иван Виноградов\\Documents\\Codex\\2026-11-27\\snmp-browser-windows-snmp-browser-windows\\tests\\audit_protocol.py\", line 68, in test_F07_negative_integer_minimal_ber\n    self.assertEqual(encoder.encode(typed(\"INTEGER\",str(value))).hex(),expected)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '0202ff80' != '020180'\n- 0202ff80\n?    ^^^\n+ 020180\n?    ^\n\n"
+  },
+  {
+    "test": "tests.audit_protocol.CodecAudit.test_F08_capabilities_supports_is_preserved",
+    "result": "FAIL",
+    "seconds": 2.185,
+    "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\Иван Виноградов\\Documents\\Codex\\2026-11-27\\snmp-browser-windows-snmp-browser-windows\\tests\\audit_protocol.py\", line 106, in test_F08_capabilities_supports_is_preserved\n    self.assertIn(\"auditGroup\",json.dumps(info))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'auditGroup' not found in '{\"name\": \"auditCapabilities\", \"oid\": \"1.3.6.1.4.1.49791.107\", \"class\": \"agentcapabilities\", \"productrelease\": \"1\", \"status\": \"current\", \"description\": \"Capabilities metadata.\"}'\n"
+  },
+  {
+    "test": "tests.audit_protocol.CodecAudit.test_F09_reversed_range_is_diagnosed",
+    "result": "FAIL",
+    "seconds": 2.175,
+    "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\Иван Виноградов\\Documents\\Codex\\2026-11-27\\snmp-browser-windows-snmp-browser-windows\\tests\\audit_protocol.py\", line 117, in test_F09_reversed_range_is_diagnosed\n    self.assertTrue(c.doc[\"problems\"],\"Invalid descending SMI range is marked loaded without a diagnostic\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [] is not true : Invalid descending SMI range is marked loaded without a diagnostic\n"
+  },
+  {
+    "test": "tests.audit_protocol.CodecAudit.test_ambiguous_names_are_rejected",
+    "result": "PASS",
+    "seconds": 0.0,
+    "detail": ""
+  },
+  {
+    "test": "tests.audit_protocol.CodecAudit.test_ber_limits_and_binary",
+    "result": "PASS",
+    "seconds": 0.0,
+    "detail": ""
+  },
+  {
+    "test": "tests.audit_protocol.CodecAudit.test_custom_mib_metadata_constraints_and_conformance_headers",
+    "result": "PASS",
+    "seconds": 2.137,
+    "detail": ""
+  },
+  {
+    "test": "tests.audit_protocol.CodecAudit.test_mib_metadata_and_tc_base",
+    "result": "PASS",
+    "seconds": 0.03,
+    "detail": ""
+  },
+  {
+    "test": "tests.audit_protocol.CodecAudit.test_oid_long_form_length_and_large_subidentifier",
+    "result": "PASS",
+    "seconds": 0.0,
+    "detail": ""
+  },
+  {
+    "test": "tests.audit_protocol.ProtocolAudit.test_F01_bulk_zero_repetitions",
+    "result": "FAIL",
+    "seconds": 0.005,
+    "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\Иван Виноградов\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\asyncio\\runners.py\", line 128, in run\n    return self._loop.run_until_complete(task)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"C:\\Users\\Иван Виноградов\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\asyncio\\base_events.py\", line 719, in run_until_complete\n    return future.result()\n           ~~~~~~~~~~~~~^^\n  File \"C:\\Users\\Иван Виноградов\\Documents\\Codex\\2026-11-27\\snmp-browser-windows-snmp-browser-windows\\tests\\audit_protocol.py\", line 207, in test_F01_bulk_zero_repetitions\n    self.assertEqual(await self.client(agent).execute(\"GETBULK\",[BASE],lambda *_:None,repetitions=0),0)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Иван Виноградов\\Documents\\Codex\\2026-11-27\\snmp-browser-windows-snmp-browser-windows\\fieldwork\\network.py\", line 221, in execute\n    status, message, index, response, elapsed = await self.request(op, bindings, 0 if walk else non_repeaters, repetitions)\n                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Иван Виноградов\\Documents\\Codex\\2026-11-27\\snmp-browser-windows-snmp-browser-windows\\fieldwork\\network.py\", line 195, in request\n    raise ValueError(t('error.bulk_range'))\nValueError: Use 0вЂ“65535 non-repeaters and 1вЂ“512 max-repetitions.\n"
+  },
+  {
+    "test": "tests.audit_protocol.ProtocolAudit.test_F02_set_lost_reply_has_unknown_outcome",
+    "result": "FAIL",
+    "seconds": 0.399,
+    "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\Иван Виноградов\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\asyncio\\runners.py\", line 128, in run\n    return self._loop.run_until_complete(task)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"C:\\Users\\Иван Виноградов\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\asyncio\\base_events.py\", line 719, in run_until_complete\n    return future.result()\n           ~~~~~~~~~~~~~^^\n  File \"C:\\Users\\Иван Виноградов\\Documents\\Codex\\2026-11-27\\snmp-browser-windows-snmp-browser-windows\\tests\\audit_protocol.py\", line 250, in test_F02_set_lost_reply_has_unknown_outcome\n    self.assertRegex(str(error.exception).lower(),r\"unknown|may have|неизвест|могл\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Regex didn't match: 'unknown|may have|неизвест|могл' not found in 'no response from 127.0.0.1:53061. check address, udp port, credentials and access policy.'\n"
+  },
+  {
+    "test": "tests.audit_protocol.ProtocolAudit.test_F05_empty_walk_is_not_reported_complete",
+    "result": "FAIL",
+    "seconds": 0.073,
+    "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\Иван Виноградов\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\asyncio\\runners.py\", line 128, in run\n    return self._loop.run_until_complete(task)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"C:\\Users\\Иван Виноградов\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\asyncio\\base_events.py\", line 719, in run_until_complete\n    return future.result()\n           ~~~~~~~~~~~~~^^\n  File \"C:\\Users\\Иван Виноградов\\Documents\\Codex\\2026-11-27\\snmp-browser-windows-snmp-browser-windows\\tests\\audit_protocol.py\", line 236, in test_F05_empty_walk_is_not_reported_complete\n    with self.assertRaises(RequestError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\nAssertionError: RequestError not raised\n"
+  },
+  {
+    "test": "tests.audit_protocol.ProtocolAudit.test_F06_unexpected_source_is_discarded",
+    "result": "FAIL",
+    "seconds": 0.141,
+    "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\Иван Виноградов\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\asyncio\\runners.py\", line 128, in run\n    return self._loop.run_until_complete(task)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"C:\\Users\\Иван Виноградов\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\asyncio\\base_events.py\", line 719, in run_until_complete\n    return future.result()\n           ~~~~~~~~~~~~~^^\n  File \"C:\\Users\\Иван Виноградов\\Documents\\Codex\\2026-11-27\\snmp-browser-windows-snmp-browser-windows\\tests\\audit_protocol.py\", line 276, in test_F06_unexpected_source_is_discarded\n    self.assertEqual([b.number for b in rows],[7])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [99] != [7]\n\nFirst differing element 0:\n99\n7\n\n- [99]\n+ [7]\n"
+  },
+  {
+    "test": "tests.audit_protocol.ProtocolAudit.test_F07_negative_integer_independent_decoder",
+    "result": "FAIL",
+    "seconds": 2.18,
+    "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\Иван Виноградов\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\asyncio\\runners.py\", line 128, in run\n    return self._loop.run_until_complete(task)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"C:\\Users\\Иван Виноградов\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\asyncio\\base_events.py\", line 719, in run_until_complete\n    return future.result()\n           ~~~~~~~~~~~~~^^\n  File \"C:\\Users\\Иван Виноградов\\Documents\\Codex\\2026-11-27\\snmp-browser-windows-snmp-browser-windows\\tests\\audit_protocol.py\", line 335, in test_F07_negative_integer_independent_decoder\n    self.assertEqual(result.returncode,0,result.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1 != 0 : Exception in thread \"main\" java.lang.IllegalStateException: timeout\n\tat AuditClient.main(AuditClient.java:18)\n\n"
+  },
+  {
+    "test": "tests.audit_protocol.ProtocolAudit.test_error_status_index_and_too_big",
+    "result": "PASS",
+    "seconds": 0.312,
+    "detail": ""
+  },
+  {
+    "test": "tests.audit_protocol.ProtocolAudit.test_get_exceptions_are_distinct",
+    "result": "PASS",
+    "seconds": 0.075,
+    "detail": ""
+  },
+  {
+    "test": "tests.audit_protocol.ProtocolAudit.test_loss_duplicate_reorder_late_and_parallel",
+    "result": "PASS",
+    "seconds": 0.748,
+    "detail": ""
+  },
+  {
+    "test": "tests.audit_protocol.ProtocolAudit.test_malformed_receiver_flood_then_inform",
+    "result": "PASS",
+    "seconds": 2.143,
+    "detail": ""
+  },
+  {
+    "test": "tests.audit_protocol.ProtocolAudit.test_notification_wire_order_ack_and_authority",
+    "result": "PASS",
+    "seconds": 0.777,
+    "detail": ""
+  },
+  {
+    "test": "tests.audit_protocol.ProtocolAudit.test_short_bulk_multiple_columns",
+    "result": "PASS",
+    "seconds": 0.068,
+    "detail": ""
+  },
+  {
+    "test": "tests.audit_protocol.ProtocolAudit.test_snmp4j_independent_client_and_counter64",
+    "result": "PASS",
+    "seconds": 0.666,
+    "detail": ""
+  },
+  {
+    "test": "tests.audit_protocol.ProtocolAudit.test_v1_missing_is_pdu_error",
+    "result": "PASS",
+    "seconds": 0.074,
+    "detail": ""
+  },
+  {
+    "test": "tests.audit_protocol.ProtocolAudit.test_walk_bounds_and_bad_order",
+    "result": "PASS",
+    "seconds": 0.217,
+    "detail": ""
+  },
+  {
+    "test": "tests.audit_protocol.ProtocolAudit.test_wrong_ids_community_and_malformed_then_valid",
+    "result": "PASS",
+    "seconds": 0.124,
+    "detail": ""
+  }
+]

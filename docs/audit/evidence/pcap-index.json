@@ -1,0 +1,107 @@
+{
+  "notifications-v1-v2c-v3.pcap": {
+    "packets": 20,
+    "network_bytes": 2985,
+    "sha256": "bf485dbcf2f497a454191e14ddd19e8c6ab24f239c136208144b54ff98638531"
+  },
+  "receiver-malformed.pcap": {
+    "packets": 130,
+    "network_bytes": 64411,
+    "sha256": "86ac8a5be2c30fd9d1ce5237dc5b1a0bf7d7401c342f3a77db1fcc077db23400"
+  },
+  "test_error_status_index_and_too_big-0.pcap": {
+    "packets": 2,
+    "network_bytes": 146,
+    "sha256": "a6b2fc307861ba7a1ae7b6713375a3070c0ad7bb467eb72f371fc3cf22c99820"
+  },
+  "test_error_status_index_and_too_big-1.pcap": {
+    "packets": 2,
+    "network_bytes": 180,
+    "sha256": "f0d2c5f48823b213d5207116da7bbeaa1cc2dfd2c4921dbbc95af7776a2badf6"
+  },
+  "test_error_status_index_and_too_big-2.pcap": {
+    "packets": 2,
+    "network_bytes": 180,
+    "sha256": "ee27100878f4118ee31c7275049fb335e87a427971f0537542eadb248c4fb90e"
+  },
+  "test_error_status_index_and_too_big-3.pcap": {
+    "packets": 2,
+    "network_bytes": 180,
+    "sha256": "7bb44ac18646b6aed8ca4616e81a0bda3d12ca639d33c3f39e5ddc9245575769"
+  },
+  "test_F01_bulk_zero_repetitions-0.pcap": {
+    "packets": 0,
+    "network_bytes": 0,
+    "sha256": "91b8e09c7af1686a1df98a0ff9743b9ab16cd27a3e31fd73c69e5878e011827b"
+  },
+  "test_F02_set_lost_reply_has_unknown_outcome-0.pcap": {
+    "packets": 1,
+    "network_bytes": 73,
+    "sha256": "901a1fe8d69567fe079491413bc8161e58354c5b13fa74cce12bf26d29baeede"
+  },
+  "test_F05_empty_walk_is_not_reported_complete-0.pcap": {
+    "packets": 2,
+    "network_bytes": 127,
+    "sha256": "aa0c8b8a65da51a84b773ca5df421dfe25d69a5d3256e9124b8885594fcc62d3"
+  },
+  "test_F06_unexpected_source_is_discarded-0.pcap": {
+    "packets": 3,
+    "network_bytes": 215,
+    "sha256": "f4fa5660154b17e90f07439714c46133aaaaa5f2461566f4827910da03ce53d3"
+  },
+  "test_F07_negative_integer_independent_decoder-0.pcap": {
+    "packets": 4,
+    "network_bytes": 297,
+    "sha256": "0325331180e6ff61d0fd69f8d63ae62db3638ea86d86c24b87f19c44a8452954"
+  },
+  "test_get_exceptions_are_distinct-0.pcap": {
+    "packets": 2,
+    "network_bytes": 208,
+    "sha256": "b3a608c9baf24913a0bc99b8f09f0a9b53cc071f47b3556f20e7519f8ac886d3"
+  },
+  "test_loss_duplicate_reorder_late_and_parallel-0.pcap": {
+    "packets": 9,
+    "network_bytes": 646,
+    "sha256": "850b5c9d2d63889ccdcc78e47ed1cb265e2060b772a63116c0486a82de82ba82"
+  },
+  "test_loss_duplicate_reorder_late_and_parallel-1.pcap": {
+    "packets": 2,
+    "network_bytes": 143,
+    "sha256": "5e419e3f664ba3e0574bb6928d3d4a796fc6d060d51958a23916021fac0d19f4"
+  },
+  "test_short_bulk_multiple_columns-0.pcap": {
+    "packets": 2,
+    "network_bytes": 198,
+    "sha256": "e540d3d223c80e649498b98a945fa31912599d834b0e3654f99df736201a6ba7"
+  },
+  "test_snmp4j_independent_client_and_counter64-0.pcap": {
+    "packets": 4,
+    "network_bytes": 526,
+    "sha256": "9999d5b96b0824e2fcd5c06e6a25449d63598fcb5f4d898cdc825eabf83107f6"
+  },
+  "test_v1_missing_is_pdu_error-0.pcap": {
+    "packets": 2,
+    "network_bytes": 170,
+    "sha256": "ee63b1a3e66d5d5bd1508205c0a16ceb8dbde23ee0120ce4f0a7962456b45bbc"
+  },
+  "test_walk_bounds_and_bad_order-0.pcap": {
+    "packets": 2,
+    "network_bytes": 161,
+    "sha256": "4d311bf9f0c72962ca8938bfff8315f56cf4de60c442af298d259fb273eb7d43"
+  },
+  "test_walk_bounds_and_bad_order-1.pcap": {
+    "packets": 2,
+    "network_bytes": 161,
+    "sha256": "e933ecaecadf405028b4c3dbb58713dda164a2b2b304de183e86838c5d3c8cb2"
+  },
+  "test_walk_bounds_and_bad_order-2.pcap": {
+    "packets": 2,
+    "network_bytes": 160,
+    "sha256": "b89983aa7f03b4f72218331ddb8abf5a890e60f0a2d52db309b7912e426a90de"
+  },
+  "test_wrong_ids_community_and_malformed_then_valid-0.pcap": {
+    "packets": 6,
+    "network_bytes": 358,
+    "sha256": "33794cd5e787b5b7dba76fac0854d30b165cc0ee95e0cf977d71e1174832bc16"
+  }
+}

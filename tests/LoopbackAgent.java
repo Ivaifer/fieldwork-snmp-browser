@@ -12,6 +12,7 @@ public class LoopbackAgent implements CommandResponder {
     static final String SYSTEM = "1.3.6.1.2.1.1.";
     static final String IF = "1.3.6.1.2.1.2.2.1.";
     static final String LAB = "1.3.6.1.4.1.8072.9999.";
+    static final String SIGNED = "1.3.6.1.4.1.49791.200.0";
     final NavigableMap<OID,Variable> data = new TreeMap<>();
     int counterReads;
     final OctetString id;
@@ -48,6 +49,15 @@ public class LoopbackAgent implements CommandResponder {
         put(SYSTEM+"5.0", new OctetString("loopback-lab"));
         put(SYSTEM+"6.0", new OctetString("Test rack"));
         put(SYSTEM+"7.0", new Integer32(72));
+        put(SIGNED, new Integer32(0));
+        for (int row=0; row<3; row++) {
+            int slot=row==2?2:1;
+            String portName=row==1?"eth2":"eth1";
+            String suffix="."+slot;
+            for (byte b : portName.getBytes(java.nio.charset.StandardCharsets.US_ASCII)) suffix+="."+(b&255);
+            if (row!=1) put("1.3.6.1.4.1.49791.201.1.3"+suffix,new Integer32(10+row));
+            put("1.3.6.1.4.1.49791.201.1.4"+suffix,new Integer32(row+1));
+        }
         for(int i=1;i<=4;i++) {
             put(IF+"1."+i, new Integer32(i));
             put(IF+"2."+i, new OctetString("Ethernet"+i));
@@ -72,7 +82,7 @@ public class LoopbackAgent implements CommandResponder {
         if(e.getMessageProcessingModel()!=MPv3.ID && !new OctetString(e.getSecurityName()).equals(new OctetString("public"))) return;
         e.setProcessed(true);
         if(request.getType()==PDU.V1TRAP || request.getType()==PDU.TRAP || request.getType()==PDU.INFORM) {
-            System.out.println("EVENT "+PDU.getTypeString(request.getType())+" "+e.getMessageProcessingModel()+" "+request.size());
+            System.out.println("EVENT "+PDU.getTypeString(request.getType())+" "+e.getMessageProcessingModel()+" "+request.size()+" LAST "+request.get(request.size()-1).getVariable());
             if(request.getType()!=PDU.INFORM) return;
         }
         PDU reply=(PDU)request.clone();
@@ -90,7 +100,8 @@ public class LoopbackAgent implements CommandResponder {
                 else if(data.higherKey(oid)==null && e.getMessageProcessingModel()==MPv1.ID) { error=PDU.noSuchName; pos=j+1; break; }
                 else values.add(next(oid));
             } else if(request.getType()==PDU.SET) {
-                if(!oid.equals(new OID(SYSTEM+"5.0")) && !oid.equals(new OID(SYSTEM+"6.0"))) { error=PDU.notWritable; pos=j+1; break; }
+                if(!oid.equals(new OID(SYSTEM+"5.0")) && !oid.equals(new OID(SYSTEM+"6.0")) && !oid.equals(new OID(SIGNED))) { error=e.getMessageProcessingModel()==MPv1.ID?PDU.readOnly:PDU.notWritable; pos=j+1; break; }
+                if(oid.equals(new OID(SIGNED)) && !(vb.getVariable() instanceof Integer32)) { error=e.getMessageProcessingModel()==MPv1.ID?PDU.badValue:PDU.wrongType; pos=j+1; break; }
                 values.add(vb);
             } else if(request.getType()==PDU.INFORM) values.add(vb);
         }

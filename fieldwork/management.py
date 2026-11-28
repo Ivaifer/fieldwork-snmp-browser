@@ -23,8 +23,8 @@ class HistoryPage(QWidget):
     def __init__(self,main):
         super().__init__()
         self.main=main
-        self.requests=Grid(("Timestamp","Device","Operation","OID","OIDs","Elapsed","Status"))
-        self.requests.widths(210,180,125,310,75,100,315)
+        self.requests=Grid(("Timestamp","Device","Operation","OID","OIDs","Elapsed","Status","Complete","Reason","Outcome","Attempts","Retained"))
+        self.requests.widths(210,180,125,310,75,100,315,145,240,175,110,110)
         self.packets=Grid(("Timestamp","Direction","Source","Destination","Version","PDU","Request ID","Message ID","Bytes","RTT","Retry","Status"))
         self.packets.widths(120,80,170,170,85,190,110,110,75,80,65,180)
         self.detail=QPlainTextEdit()
@@ -55,7 +55,10 @@ class HistoryPage(QWidget):
     def refresh_history(self):
         self.requests.model.replace([{"Timestamp":r["timestamp"],"Device":f"{r['device']['host']}:{r['device']['port']}",
             "Operation":r["operation"],"OID":r["oid"],"OIDs":r["count"],"Elapsed":t("unit.ms",ms=r["elapsed"]),
-            "Status":r["status"],"_request":r} for r in reversed(self.main.history)])
+            "Status":r["status"],"Complete":t("walk.unknown") if "complete" not in r else t("walk.complete" if r["complete"] else "walk.partial"),
+            "Reason":t("walk.reason."+r["reason"]) if r.get("reason") else "",
+            "Outcome":t("set.outcome."+r["outcome"]) if r.get("outcome") else "",
+            "Attempts":r.get("attempts",""),"Retained":r.get("retained",""),"_request":r} for r in reversed(self.main.history)])
 
     def replay(self,run):
         if record:=self.requests.current():
@@ -152,6 +155,15 @@ class SettingsPage(QWidget):
         note=label('hint.raw',"hint")
         note.setWordWrap(True)
         lay.addWidget(card(column(label('label.packet_diagnostics',"section"),self.raw,note)))
+        self.walk_limit=spin(1,1000000,main.state.get("walk_limit",100000))
+        self.walk_seconds=spin(1,86400,main.state.get("walk_seconds",900))
+        self.mib_validation=combo(("mib.mode.strict","mib.mode.compatibility"))
+        self.mib_validation.setCurrentIndex(int(main.library.state["validation"]=="compatibility"))
+        self.mib_validation.activated.connect(lambda i:main.set_mib_validation(("strict","compatibility")[i]))
+        self.walk_limit.valueChanged.connect(lambda value:main.state.update(walk_limit=value))
+        self.walk_seconds.valueChanged.connect(lambda value:main.state.update(walk_seconds=value))
+        lay.addWidget(card(column(label("walk.limits","section"),row(field("walk.max_oids",self.walk_limit),
+            field("walk.max_seconds",self.walk_seconds),field("mib.validation",self.mib_validation),None))))
         lay.addWidget(row(label('label.profiles',"section"),None,self.recent,btn('action.save_current',self.save_current),
                           btn('action.open_tab',self.open_profile)))
         lay.addWidget(self.profile_grid,1)

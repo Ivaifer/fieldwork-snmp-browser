@@ -21,6 +21,7 @@ from .notifications import ReceiverPage,SenderPage
 from .runtime import Bridge
 from .style import apply_style,mark
 from . import i18n
+from . import __version__
 from .i18n import set_language,system_language,refresh_widget
 from .widgets import BindEditor, Grid, scrolled
 from .widgets import btn,column,guarded,label,row,tr,warn
@@ -70,7 +71,7 @@ class Window(QMainWindow):
         self.store,self.state=store,state
         set_language(state.get("language") or system_language())
         self.state["language"]=i18n.language
-        bind(self,"setWindowTitle",t("app.title"))
+        bind(self,"setWindowTitle",t("app.title",version=__version__))
         self.setWindowIcon(mark())
         self.setAcceptDrops(True)
         self.bridge=Bridge()
@@ -79,8 +80,12 @@ class Window(QMainWindow):
         self.standard_mibs=state.get("standard_mibs",True)
         self.catalog=Catalog.standard(self.excluded,self.standard_mibs)
         self.sources=state.get("sources",{})
-        self.library=ModuleLibrary(self.store.root/"mibs",state.get("mib_library"),self.catalog.doc)
-        self.library.doc={**self.catalog.doc,"modules":{n:self.catalog.doc["modules"][n] for n in self.catalog.modules}}
+        library_state=state.get("mib_library")
+        if library_state is None:
+            library_state={"validation":"compatibility" if state.get("sources") else "strict"}
+        self.library=ModuleLibrary(self.store.root/"mibs",library_state,self.catalog.doc)
+        self.library.doc={**self.catalog.doc,"modules":{n:self.catalog.doc["modules"][n] for n in self.catalog.modules},
+                          "providers":self.library.state["providers"]}
         self.catalog=Catalog(self.library.doc)
         if "mib_library" not in state:
             self.library.state["files"]={cached:original for original,cached in self.sources.items()}
@@ -391,15 +396,24 @@ class Window(QMainWindow):
         self.catalog_changed()
 
     def catalog_changed(self):
+        self.settings.mib_validation.setCurrentIndex(int(self.library.state["validation"]=="compatibility"))
         for s in self.sessions:
             s.tree.rebuild()
             for r in s.results.model.rows:
-                r["Name"]=self.catalog.label(r["_bind"].oid)
+                r["Name"]=self.catalog.label(r["_bind"].oid,r.get("_module"))
             s.repaint_results()
         if self.manager:
             self.manager.refresh()
         self.receiver.refresh_filter()
         self.save_timer.start()
+
+    def set_mib_validation(self,mode):
+        if self.mib_job:
+            self.statusBar().showMessage(t("status.import_busy"),4000)
+            return False
+        self.library.state["validation"]=mode
+        self.load_mibs([])
+        return True
 
     def load_mibs(self,paths,recursive=True,load_names=(),rescan=False):
         if self.closing:
@@ -448,7 +462,7 @@ class Window(QMainWindow):
             self.excluded=set(self.library.state["excluded"])
             self.sources={original:cached for cached,original in self.library.state["files"].items()}
             self.catalog_changed()
-            count=len(self.catalog.doc["problems"])
+            count=len(self.catalog.doc["problems"])+len(self.catalog.doc.get("warnings",[]))
             self.statusBar().showMessage(t("status.import_result",count=len(self.catalog.modules),issues=count),6000)
             if count:
                 self.manage_mibs()

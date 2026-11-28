@@ -21,6 +21,7 @@ a = Analysis([str(root / "run.py")], pathex=[str(root)], binaries=runtime_dlls,
 a.binaries = [entry for entry in a.binaries if Path(entry[0]).name.lower() != "opengl32sw.dll"]
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="Fieldwork",
-          console=False, upx=False, icon=str(root/"assets/fieldwork.ico"), uac_admin=False)
+          console=False, upx=False, icon=str(root/"assets/fieldwork.ico"),
+          version=str(root/"assets/Fieldwork.version"),uac_admin=False)
 coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name="Fieldwork")
 

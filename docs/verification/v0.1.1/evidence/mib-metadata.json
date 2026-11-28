@@ -1,0 +1,196 @@
+{
+  "imports": {
+    "class": "imports",
+    "AUDIT-TYPES": [
+      "AuditCount",
+      "AuditOctets"
+    ],
+    "SNMPv2-CONF": [
+      "AGENT-CAPABILITIES",
+      "MODULE-COMPLIANCE",
+      "NOTIFICATION-GROUP",
+      "OBJECT-GROUP"
+    ],
+    "SNMPv2-SMI": [
+      "Bits",
+      "Integer32",
+      "IpAddress",
+      "MODULE-IDENTITY",
+      "MibIdentifier",
+      "NOTIFICATION-TYPE",
+      "OBJECT-IDENTITY",
+      "OBJECT-TYPE",
+      "TimeTicks",
+      "Unsigned32",
+      "enterprises",
+      "iso"
+    ],
+    "SNMPv2-TC": [
+      "DisplayString",
+      "PhysAddress",
+      "TEXTUAL-CONVENTION"
+    ]
+  },
+  "auditModule": {
+    "name": "auditModule",
+    "oid": "1.3.6.1.4.1.49791",
+    "class": "moduleidentity",
+    "revisions": [
+      {
+        "revision": "2026-11-28 00:00",
+        "description": "Initial fixture."
+      }
+    ],
+    "lastupdated": "202611280000Z",
+    "organization": "Fieldwork local test fixtures",
+    "contactinfo": "Local tests only.",
+    "description": "Synthetic, original audit fixture."
+  },
+  "auditIdentity": {
+    "name": "auditIdentity",
+    "oid": "1.3.6.1.4.1.49791.100",
+    "class": "objectidentity",
+    "status": "current",
+    "description": "Identity metadata."
+  },
+  "auditCount": {
+    "name": "auditCount",
+    "oid": "1.3.6.1.4.1.49791.101",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "AuditCount",
+      "class": "type",
+      "constraints": {
+        "range": [
+          {
+            "min": 1,
+            "max": 10
+          }
+        ]
+      }
+    },
+    "default": {
+      "default": {
+        "basetype": "Integer32",
+        "value": "5",
+        "format": "decimal"
+      }
+    },
+    "units": "packets",
+    "maxaccess": "read-write",
+    "status": "current",
+    "description": "A writable constrained scalar."
+  },
+  "auditOctets": {
+    "name": "auditOctets",
+    "oid": "1.3.6.1.4.1.49791.102",
+    "nodetype": "scalar",
+    "class": "objecttype",
+    "syntax": {
+      "type": "AuditOctets",
+      "class": "type"
+    },
+    "maxaccess": "read-only",
+    "status": "current",
+    "description": "A binary scalar."
+  },
+  "auditNotice": {
+    "name": "auditNotice",
+    "oid": "1.3.6.1.4.1.49791.103",
+    "class": "notificationtype",
+    "objects": [
+      {
+        "module": "AUDIT-MIB",
+        "object": "auditCount"
+      }
+    ],
+    "status": "current",
+    "description": "An original notification."
+  },
+  "auditGroup": {
+    "name": "auditGroup",
+    "oid": "1.3.6.1.4.1.49791.104",
+    "class": "objectgroup",
+    "objects": [
+      {
+        "module": "AUDIT-MIB",
+        "object": "auditCount"
+      },
+      {
+        "module": "AUDIT-MIB",
+        "object": "auditOctets"
+      }
+    ],
+    "status": "current",
+    "description": "Two scalar objects."
+  },
+  "auditNoticeGroup": {
+    "name": "auditNoticeGroup",
+    "oid": "1.3.6.1.4.1.49791.105",
+    "class": "notificationgroup",
+    "objects": [
+      {
+        "module": "AUDIT-MIB",
+        "object": "auditNotice"
+      }
+    ],
+    "status": "current",
+    "description": "One notification."
+  },
+  "auditCompliance": {
+    "name": "auditCompliance",
+    "oid": "1.3.6.1.4.1.49791.106",
+    "class": "modulecompliance",
+    "modulecompliance": [
+      {
+        "object": "auditGroup",
+        "module": "AUDIT-MIB"
+      },
+      {
+        "object": "auditNoticeGroup",
+        "module": "AUDIT-MIB"
+      }
+    ],
+    "status": "current",
+    "description": "Compliance metadata.",
+    "compliance": [
+      {
+        "module": null,
+        "mandatory_groups": [
+          "auditGroup",
+          "auditNoticeGroup"
+        ],
+        "refinements": []
+      }
+    ],
+    "conformance_links": [
+      "AUDIT-MIB::auditGroup",
+      "AUDIT-MIB::auditNoticeGroup"
+    ]
+  },
+  "auditCapabilities": {
+    "name": "auditCapabilities",
+    "oid": "1.3.6.1.4.1.49791.107",
+    "class": "agentcapabilities",
+    "productrelease": "1",
+    "status": "current",
+    "description": "Capabilities metadata.",
+    "supports": [
+      {
+        "module": "AUDIT-MIB",
+        "module_oid": "",
+        "includes": [
+          "auditGroup"
+        ],
+        "variations": []
+      }
+    ],
+    "conformance_links": [
+      "AUDIT-MIB::auditGroup"
+    ]
+  },
+  "meta": {
+    "module": "AUDIT-MIB"
+  }
+}

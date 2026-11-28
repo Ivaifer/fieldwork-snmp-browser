@@ -1,0 +1,24 @@
+{
+  "comment_text": null,
+  "core-metadata": {
+    "sha256": "946d39d6bba28dee7adb2c06f3087268281e9e801fbd0ee7b4405b440b3de304"
+  },
+  "digests": {
+    "blake2b_256": "191f3eefd5c84c35cae44549ce1c7f7e58f7945b34f5a6bce07a135438522073",
+    "md5": "3303c89431dc9ea60e40ee47b2dbb478",
+    "sha256": "4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587"
+  },
+  "downloads": -1,
+  "filename": "pyasn1-0.6.5-py3-none-any.whl",
+  "has_sig": false,
+  "md5_digest": "3303c89431dc9ea60e40ee47b2dbb478",
+  "packagetype": "bdist_wheel",
+  "python_version": "py3",
+  "requires_python": ">=3.8",
+  "size": 84807,
+  "upload_time": "2026-10-27T06:32:48",
+  "upload_time_iso_8601": "2026-10-27T06:32:48.045712Z",
+  "url": "https://files.pythonhosted.org/packages/19/1f/3eefd5c84c35cae44549ce1c7f7e58f7945b34f5a6bce07a135438522073/pyasn1-0.6.5-py3-none-any.whl",
+  "yanked": false,
+  "yanked_reason": null
+}

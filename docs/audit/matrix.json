@@ -1,0 +1,702 @@
+[
+  {
+    "ID": "MIB-01",
+    "Основание": "RFC2578 §3.2, RFC2579 §3.5",
+    "Применимость": "SMIv2 IMPORTS, импортированные типы и символы",
+    "Реализация": "mib_library.py:scan/compile; PySMI2.0.0",
+    "Проверка": "L.test_multiple_modules_extensions_nested_search_and_import_order; L.test_imported_types_enumerations_indices_and_macros",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "Цепочка, макросы, TC; не общий сертификат SMI-валидатора"
+  },
+  {
+    "ID": "MIB-01-E",
+    "Основание": "ТЗ §4.1, T-02",
+    "Применимость": "Отсутствующий импорт/символ",
+    "Реализация": "mib_library.py:issue/compile",
+    "Проверка": "L.test_missing_module_and_symbol_retry_without_reimport; MU.test_retry_missing_dependency_details_and_live_language",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "Явный статус и повторная загрузка после появления зависимости"
+  },
+  {
+    "ID": "MIB-02",
+    "Основание": "RFC2578 §3.5; ТЗ T-03",
+    "Применимость": "Числовые и квалифицированные имена",
+    "Реализация": "mibs.py:Catalog.resolve",
+    "Проверка": "A.CodecAudit.test_ambiguous_names_are_rejected; L.test_duplicates_revisions_and_compatible_provider",
+    "Результат": "PASS",
+    "Доказательства": "evidence/audit-results.json; evidence/baseline-tests.txt",
+    "Замечание": "Разные OID с одним коротким именем не выбираются молча"
+  },
+  {
+    "ID": "MIB-02-C",
+    "Основание": "ТЗ §4.1: конфликтующие определения",
+    "Применимость": "Разные типы на одном OID",
+    "Реализация": "mibs.py:Catalog.__init__",
+    "Проверка": "A.CodecAudit.test_F04_oid_conflict_has_diagnostic",
+    "Результат": "FAIL",
+    "Доказательства": "evidence/audit-results.json; FINDINGS.md#f04",
+    "Замечание": "F04; оба файла разбираются, диагностика пуста"
+  },
+  {
+    "ID": "MIB-03",
+    "Основание": "RFC2578 §5–8",
+    "Применимость": "MODULE/OBJECT-IDENTITY, OBJECT/NOTIFICATION-TYPE",
+    "Реализация": "mibs.py:Catalog.doc; PySMI2.0.0",
+    "Проверка": "A.CodecAudit.test_custom_mib_metadata_constraints_and_conformance_headers",
+    "Результат": "PASS",
+    "Доказательства": "evidence/mib-metadata.json; tests/fixtures/audit/AUDIT-MIB.mib",
+    "Замечание": "Проверены виды узлов и их OID; не все варианты каждого макроса"
+  },
+  {
+    "ID": "MIB-04",
+    "Основание": "RFC2578 §7.1–7.9",
+    "Применимость": "SYNTAX, ACCESS, STATUS, DESCRIPTION, UNITS, DEFVAL",
+    "Реализация": "mib_library.py:compile; mibs.py:Catalog",
+    "Проверка": "A.CodecAudit.test_custom_mib_metadata_constraints_and_conformance_headers",
+    "Результат": "PASS",
+    "Доказательства": "evidence/mib-metadata.json; evidence/audit-results.json",
+    "Замечание": "Сохранение в модели; показ всех полей в UI отдельно не подтверждён"
+  },
+  {
+    "ID": "MIB-05",
+    "Основание": "RFC2578 §7.1.1, §7.1.2, §7.1.4; RFC2579 §4",
+    "Применимость": "Range, SIZE, enum, BITS",
+    "Реализация": "mibs.py:Catalog.syntax/present",
+    "Проверка": "A.CodecAudit.test_custom_mib_metadata_constraints_and_conformance_headers; A.CodecAudit.test_mib_metadata_and_tc_base; C.test_offline_dependencies_errors_and_cache",
+    "Результат": "PASS",
+    "Доказательства": "evidence/audit-results.json; evidence/baseline-tests.txt",
+    "Замечание": "Проверенные корректные ограничения сохраняются, enum/BITS отображаются"
+  },
+  {
+    "ID": "MIB-05-V",
+    "Основание": "ТЗ §4.1; RFC2578 §9 как основание валидности входа",
+    "Применимость": "Семантическая диагностика диапазона",
+    "Реализация": "mib_library.py:ModuleLibrary, SmiV1CompatParser",
+    "Проверка": "A.CodecAudit.test_F09_reversed_range_is_diagnosed; анализ выбора parser",
+    "Результат": "FAIL",
+    "Доказательства": "evidence/audit-results.json; FINDINGS.md#f09",
+    "Замечание": "F09; (10..1) загружается без предупреждения; отдельного strict mode нет"
+  },
+  {
+    "ID": "MIB-06",
+    "Основание": "RFC2578 §7.7–7.8.1",
+    "Применимость": "INDEX, IMPLIED, AUGMENTS",
+    "Реализация": "mibs.py:Catalog.index_label/table",
+    "Проверка": "C.test_composite_indices; C.test_standard_smi1_smi2_table_and_numeric_only; L.test_smi_application_types_and_ip_address_index",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "Составной integer+IMPLIED string, IpAddress, AUGMENTS ifXEntry"
+  },
+  {
+    "ID": "MIB-06-X",
+    "Основание": "RFC2578 §7.7",
+    "Применимость": "Все формы индексов",
+    "Реализация": "mibs.py:Catalog.index_label",
+    "Проверка": "Нет полного набора OID/фиксированных/многоступенчатых AUGMENTS",
+    "Результат": "NOT TESTED",
+    "Доказательства": "PROFILE.md",
+    "Замечание": "Проверенные варианты не обобщаются на все комбинации"
+  },
+  {
+    "ID": "MIB-07",
+    "Основание": "RFC2579 §3.5–4",
+    "Применимость": "TC: базовый тип, наследуемые ограничения",
+    "Реализация": "mibs.py:Catalog.syntax",
+    "Проверка": "A.CodecAudit.test_mib_metadata_and_tc_base; L.test_imported_types_enumerations_indices_and_macros",
+    "Результат": "PASS",
+    "Доказательства": "evidence/audit-results.json; evidence/baseline-tests.txt",
+    "Замечание": "Один корректный сужающий range и фиксированный SIZE"
+  },
+  {
+    "ID": "MIB-07-H",
+    "Основание": "ТЗ MIB-07; RFC2579 §3.1",
+    "Применимость": "Применение DISPLAY-HINT при представлении",
+    "Реализация": "mibs.py:Catalog.present",
+    "Проверка": "A.CodecAudit.test_F03_display_hint_is_applied",
+    "Результат": "FAIL",
+    "Доказательства": "evidence/audit-results.json; FINDINGS.md#f03",
+    "Замечание": "F03; hint сохраняется в doc, не применяется; не ошибка BER"
+  },
+  {
+    "ID": "MIB-07-D",
+    "Основание": "RFC2579 §2; errata415/416/417",
+    "Применимость": "DateAndTime, RowStatus полная семантика",
+    "Реализация": "PySMI2.0.0; mibs.py",
+    "Проверка": "Разбор метаданных не проверяет поведение RowStatus/DateAndTime",
+    "Результат": "NOT TESTED",
+    "Доказательства": "evidence/rfc-sources.json",
+    "Замечание": "Создание строк агентом вне роли; семантическое отображение TC не подтверждено"
+  },
+  {
+    "ID": "MIB-08",
+    "Основание": "RFC2580 §3–5",
+    "Применимость": "OBJECT-GROUP, NOTIFICATION-GROUP, MODULE-COMPLIANCE",
+    "Реализация": "mib_library.py:compile",
+    "Проверка": "A.CodecAudit.test_custom_mib_metadata_constraints_and_conformance_headers",
+    "Результат": "PASS",
+    "Доказательства": "evidence/mib-metadata.json",
+    "Замечание": "Простой MANDATORY-GROUPS, имена/статусы/описания; без уточнений"
+  },
+  {
+    "ID": "MIB-08-A",
+    "Основание": "ТЗ MIB-08; RFC2580 §6.5–6.5.1",
+    "Применимость": "AGENT-CAPABILITIES SUPPORTS/INCLUDES",
+    "Реализация": "PySMI IntermediateCodeGen2.0.0; mib_library.py:compile",
+    "Проверка": "A.CodecAudit.test_F08_capabilities_supports_is_preserved",
+    "Результат": "FAIL",
+    "Доказательства": "evidence/mib-metadata.json; evidence/audit-results.json",
+    "Замечание": "F08; заголовок сохраняется, связи теряются"
+  },
+  {
+    "ID": "MIB-08-X",
+    "Основание": "RFC2580 §5.4.2–5.4.3, §6.5.2",
+    "Применимость": "Условные группы, OBJECT refinements, VARIATION",
+    "Реализация": "PySMI2.0.0",
+    "Проверка": "Нет исчерпывающей fixture",
+    "Результат": "NOT TESTED",
+    "Доказательства": "FINDINGS.md#f08",
+    "Замечание": "Возможность потерь не исключена, PASS не выставлен"
+  },
+  {
+    "ID": "SMI1",
+    "Основание": "RFC1155 §3–4; RFC1212 §4; RFC1215 §3",
+    "Применимость": "SMIv1 MIB, TRAP-TYPE",
+    "Реализация": "SmiV1CompatParser; Catalog.standard",
+    "Проверка": "C.test_standard_smi1_smi2_table_and_numeric_only; tools/check_mib_reference.py",
+    "Результат": "PASS",
+    "Доказательства": "evidence/mib-reference.json; evidence/baseline-tests.txt",
+    "Замечание": "Стандартные RFC1213 и выбранные SMIv1 узлы; не все некорректные vendor-расширения"
+  },
+  {
+    "ID": "MIB-REF",
+    "Основание": "ТЗ §5: независимое сравнение",
+    "Применимость": "115 стандартных модулей",
+    "Реализация": "Catalog.standard vs libsmi0.5.0",
+    "Проверка": "tools/check_mib_reference.py",
+    "Результат": "PASS",
+    "Доказательства": "evidence/mib-reference.json; evidence/mib-reference-run.txt",
+    "Замечание": "6340 OID,3940 type,395 INDEX совпали; libsmi диагностирует 28 модулей; иные метаданные этим сравнением не охвачены"
+  },
+  {
+    "ID": "TYPE-01",
+    "Основание": "RFC3416 §2.5, §3; RFC3417 §8",
+    "Применимость": "Теги, число, длина, binary, Counter64",
+    "Реализация": "domain.py:typed/Binding; pyasn1 0.6.5",
+    "Проверка": "A.CodecAudit.test_ber_limits_and_binary; A.ProtocolAudit.test_snmp4j_independent_client_and_counter64",
+    "Результат": "PASS",
+    "Доказательства": "evidence/independent-client.txt; test_snmp4j_independent_client_and_counter64-0.pcap",
+    "Замечание": "Численная точность полная; минимальность отрицательного INTEGER отдельно FAIL"
+  },
+  {
+    "ID": "TYPE-02",
+    "Основание": "RFC3417 §8; X.690 §8.3.2",
+    "Применимость": "Минимальность отрицательного INTEGER отправителя",
+    "Реализация": "pyasn1 BER encoder0.6.5; domain.py:typed",
+    "Проверка": "A.CodecAudit.test_F07_negative_integer_minimal_ber; A.ProtocolAudit.test_F07_negative_integer_independent_decoder",
+    "Результат": "FAIL",
+    "Доказательства": "evidence/F07-independent-rejection.txt; test_F07_negative_integer_independent_decoder-0.pcap",
+    "Замечание": "F07; -2^31 пять байт вместо четырёх, SNMP4J не принимает"
+  },
+  {
+    "ID": "TYPE-03",
+    "Основание": "RFC2578 §3.5; RFC3417 §8",
+    "Применимость": "OID до128 компонент, 32-битные subidentifier, long length",
+    "Реализация": "domain.py:oid_parts; pyasn1",
+    "Проверка": "A.CodecAudit.test_oid_long_form_length_and_large_subidentifier",
+    "Результат": "PASS",
+    "Доказательства": "evidence/audit-results.json",
+    "Замечание": "Граничный roundtrip одной библиотеки, не независимая полная валидация BER"
+  },
+  {
+    "ID": "TYPE-04",
+    "Основание": "RFC3416 §3, §4.2.1–4.2.3",
+    "Применимость": "noSuchObject/noSuchInstance/endOfMibView",
+    "Реализация": "domain.py:Binding/END_TAGS; browser.py:receive_page",
+    "Проверка": "A.ProtocolAudit.test_get_exceptions_are_distinct",
+    "Результат": "PASS",
+    "Доказательства": "test_get_exceptions_are_distinct-0.pcap; evidence/audit-results.json",
+    "Замечание": "Три разных типа сохраняются, UI помечает соответствующим Status; Completed означает завершение запроса, не наличие значения"
+  },
+  {
+    "ID": "SNMP-01-V1",
+    "Основание": "RFC1157 §4.1.2",
+    "Применимость": "GET v1 один/несколько VarBind",
+    "Реализация": "Client.execute; PySNMP7.1.34",
+    "Проверка": "N.test_v1_v2_commands_and_atomic_set",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "Успешные запросы независимому агенту"
+  },
+  {
+    "ID": "SNMP-01-V1-E",
+    "Основание": "RFC1157 §4.1.2",
+    "Применимость": "v1 GET noSuchName error-index",
+    "Реализация": "Client.execute",
+    "Проверка": "A.ProtocolAudit.test_v1_missing_is_pdu_error",
+    "Результат": "PASS",
+    "Доказательства": "test_v1_missing_is_pdu_error-0.pcap; evidence/audit-results.json",
+    "Замечание": "Управляемый v1 ответ с noSuchName/index2; строк успеха нет"
+  },
+  {
+    "ID": "SNMP-01-V2",
+    "Основание": "RFC1901 §3; RFC3416 §4.2.1",
+    "Применимость": "GET v2c один/несколько/missing",
+    "Реализация": "Client.execute",
+    "Проверка": "N.test_v1_v2_commands_and_atomic_set; A.ProtocolAudit.test_get_exceptions_are_distinct",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt; evidence/audit-results.json",
+    "Замечание": "Missing проверен управляемой fixture, успех независимым агентом"
+  },
+  {
+    "ID": "SNMP-01-V3",
+    "Основание": "RFC3416 §4.2.1; RFC3412 §7.2",
+    "Применимость": "GET v3",
+    "Реализация": "Client.execute",
+    "Проверка": "N.test_all_usm_modes_and_algorithms; N.test_v3_commands_and_context",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "Успех auth modes и нескольких VarBind; missing exceptions в v3 отдельно не проверены"
+  },
+  {
+    "ID": "SNMP-02",
+    "Основание": "RFC1157 §4.1.3; RFC3416 §4.2.2",
+    "Применимость": "GETNEXT v1/v2c/v3, числовой порядок",
+    "Реализация": "Client.execute/request",
+    "Проверка": "N.test_v1_v2_commands_and_atomic_set; N.test_v3_commands_and_context; A.ProtocolAudit.test_walk_bounds_and_bad_order",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt; evidence/audit-results.json",
+    "Замечание": "Запросы независимому агенту и защита обхода; не доказательство корректности всех агентов"
+  },
+  {
+    "ID": "SNMP-03",
+    "Основание": "RFC3416 §4.2.3",
+    "Применимость": "GETBULK v2c/v3 N/M, несколько столбцов, короткий ответ",
+    "Реализация": "Client.request",
+    "Проверка": "N.test_v1_v2_commands_and_atomic_set; N.test_v3_commands_and_context; A.ProtocolAudit.test_short_bulk_multiple_columns",
+    "Результат": "PASS",
+    "Доказательства": "test_short_bulk_multiple_columns-0.pcap; evidence/baseline-tests.txt",
+    "Замечание": "При M>0; M=0 выделен отдельно"
+  },
+  {
+    "ID": "SNMP-03-Z",
+    "Основание": "ТЗ SNMP-03; RFC3416 §3, §4.2.3",
+    "Применимость": "Допустимый GETBULK M=0",
+    "Реализация": "Client.request; Session repetitions spin",
+    "Проверка": "A.ProtocolAudit.test_F01_bulk_zero_repetitions",
+    "Результат": "FAIL",
+    "Доказательства": "evidence/audit-results.json",
+    "Замечание": "F01; ограничение генератора/UI, не malformed PDU"
+  },
+  {
+    "ID": "SNMP-04",
+    "Основание": "RFC1157 §4.1.5; RFC3416 §4.2.5",
+    "Применимость": "SET успех/ошибки, несколько VarBind",
+    "Реализация": "Client.execute/typed",
+    "Проверка": "N.test_v1_v2_commands_and_atomic_set; N.test_v3_commands_and_context; A.ProtocolAudit.test_error_status_index_and_too_big",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt; test_error_status_index_and_too_big-*.pcap",
+    "Замечание": "Выбранные типы и статусы; независимый тест проверяет отсутствие частичной фиксации на своей fixture"
+  },
+  {
+    "ID": "SNMP-04-X",
+    "Основание": "RFC3416 §4.2.5",
+    "Применимость": "Полный набор ошибок SET и все типы по всем версиям",
+    "Реализация": "Client.execute",
+    "Проверка": "Нет полного cross-product",
+    "Результат": "NOT TESTED",
+    "Доказательства": "PROFILE.md",
+    "Замечание": "wrongType/wrongValue/notWritable проверены; commitFailed/undoFailed/resourceUnavailable отдельно нет"
+  },
+  {
+    "ID": "SNMP-05",
+    "Основание": "RFC3416 §4.2.4; ТЗ §4.3",
+    "Применимость": "tooBig, error-status/error-index",
+    "Реализация": "Client.execute; request",
+    "Проверка": "A.ProtocolAudit.test_error_status_index_and_too_big",
+    "Результат": "PASS",
+    "Доказательства": "test_error_status_index_and_too_big-*.pcap; evidence/audit-results.json",
+    "Замечание": "Ответ не превращается в строки успеха; VarBind2 и его OID в ошибке"
+  },
+  {
+    "ID": "SNMP-SET-LOSS",
+    "Основание": "ТЗ §4.3; RFC3416 §2.2, §4.2.5",
+    "Применимость": "Неизвестный исход SET без ответа",
+    "Реализация": "Client.exchange",
+    "Проверка": "A.ProtocolAudit.test_F02_set_lost_reply_has_unknown_outcome",
+    "Результат": "FAIL",
+    "Доказательства": "test_F02_set_lost_reply_has_unknown_outcome-0.pcap",
+    "Замечание": "F02; общий timeout без пояснения возможного применения"
+  },
+  {
+    "ID": "SNMP-07",
+    "Основание": "RFC1157 §4; RFC3416 §3",
+    "Применимость": "v1: запрет GETBULK и отправки Counter64",
+    "Реализация": "Client.request; domain.py:typed",
+    "Проверка": "N.test_v1_v2_commands_and_atomic_set; N.test_ipv6_inform_and_v1_value_limit",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "v1 Counter64 SET не отправляется; нет заявления о поддержке Counter64 в v1"
+  },
+  {
+    "ID": "WALK-01",
+    "Основание": "ТЗ §4.4; RFC3416 §4.2.2–4.2.3 как базовые PDU",
+    "Применимость": "Числовой порядок, повтор/уменьшение, subtree",
+    "Реализация": "Client.execute",
+    "Проверка": "A.ProtocolAudit.test_walk_bounds_and_bad_order; N.test_bounds_cancel_concurrency_large_walk",
+    "Результат": "PASS",
+    "Доказательства": "test_walk_bounds_and_bad_order-*.pcap; evidence/baseline-tests.txt",
+    "Замечание": "Защита от цикла и выход за поддерево"
+  },
+  {
+    "ID": "WALK-02",
+    "Основание": "ТЗ §4.4",
+    "Применимость": "Отмена/20k OID/параллельное устройство",
+    "Реализация": "Client.execute; Bridge; Session",
+    "Проверка": "N.test_bounds_cancel_concurrency_large_walk; U.test_virtual_grid_receives_20000_live_values",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "Отмена после страницы и последующий GET; многодневная нагрузка не следует из этого теста"
+  },
+  {
+    "ID": "WALK-03",
+    "Основание": "ТЗ §4.4",
+    "Применимость": "Явная неполнота пустого BULK WALK",
+    "Реализация": "Client.execute; Session.finish",
+    "Проверка": "A.ProtocolAudit.test_F05_empty_walk_is_not_reported_complete",
+    "Результат": "FAIL",
+    "Доказательства": "test_F05_empty_walk_is_not_reported_complete-0.pcap",
+    "Замечание": "F05; Completed без подтверждения окончания"
+  },
+  {
+    "ID": "TABLE-01",
+    "Основание": "ТЗ §4.4; RFC2578 §7.7–7.8",
+    "Применимость": "Индексы строк, пропуски, исходные OID",
+    "Реализация": "Catalog.index_label; Session.receive_page",
+    "Проверка": "C.test_composite_indices; U.test_table_refresh_sparse_cells_numeric_without_mibs",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "Составной индекс проверен отдельно от живой sparse ifTable, совместный sparse composite live-тест отсутствует"
+  },
+  {
+    "ID": "TABLE-02",
+    "Основание": "ТЗ T-08",
+    "Применимость": "Живая sparse table с составным индексом в одной fixture",
+    "Реализация": "Session.receive_page",
+    "Проверка": "Есть раздельные проверки, нет объединённого сценария",
+    "Результат": "NOT TESTED",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "Не объединять два PASS в неподтверждённое полное T-08"
+  },
+  {
+    "ID": "USM-01",
+    "Основание": "RFC3414 §1.3, §3; RFC3826 §3; RFC7860 §4",
+    "Применимость": "Три security level, заявленные хэши и privacy",
+    "Реализация": "Device.credentials; PySNMP7.1.34; cryptography50.0.2",
+    "Проверка": "N.test_all_usm_modes_and_algorithms",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "Независимый SNMP4J; шесть hashes, шесть ciphers и 4 SHA1+extendedAES; не все 6x6 пары"
+  },
+  {
+    "ID": "USM-ALG-VECTORS",
+    "Основание": "RFC3414 §6–9,A; RFC3826 §3; RFC7860 §4–5",
+    "Применимость": "Полные нормативные crypto vectors, IV/salt exhaustion",
+    "Реализация": "Готовые библиотечные алгоритмы",
+    "Проверка": "Специальные векторы/пределы не выполнялись",
+    "Результат": "NOT TESTED",
+    "Доказательства": "PROFILE.md",
+    "Замечание": "Interop не заменяет покомпонентную сертификацию криптографии"
+  },
+  {
+    "ID": "USM-EXT",
+    "Основание": "ТЗ: AES192/256 если поддерживается",
+    "Применимость": "Cisco/Blumenthal AES192/256",
+    "Реализация": "domain.py:PRIV; PySNMP",
+    "Проверка": "N.test_all_usm_modes_and_algorithms",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "Не алгоритмы RFC3826; совместимость с SNMP4J, не со всеми vendor implementations"
+  },
+  {
+    "ID": "USM-02",
+    "Основание": "RFC3414 §2.1–2.3, §4",
+    "Применимость": "Discovery, boots/time, повторная синхронизация",
+    "Реализация": "Client.open/close; PySNMP USM",
+    "Проверка": "N.test_engine_boots_time_change_and_rediscovery",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "Переход времени20→3600, boots9→10; новый EngineID после явного сброса кэша"
+  },
+  {
+    "ID": "USM-02-AUTO",
+    "Основание": "ТЗ §4.5",
+    "Применимость": "Смена EngineID без ручного clear/reopen",
+    "Реализация": "PySNMP caches; Client",
+    "Проверка": "Тест принудительно закрывает Client перед новым EngineID",
+    "Результат": "NOT TESTED",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "Автовосстановление после смены ID не подтверждено"
+  },
+  {
+    "ID": "USM-03",
+    "Основание": "RFC3414 §3.2; ТЗ §4.5",
+    "Применимость": "Неверный user/auth/privacy, без ложного успеха",
+    "Реализация": "Client.exchange; ObservedTransport",
+    "Проверка": "N.test_wrong_credentials_and_timeout_retries",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "Ожидается ошибка, не успешные значения; точные тексты всех USM counters отдельно не проверялись"
+  },
+  {
+    "ID": "USM-03-R",
+    "Основание": "RFC3412 §7.2; RFC3414 §3.2",
+    "Применимость": "NotInTimeWindow и discovery Report",
+    "Реализация": "Monitor/Client; PySNMP",
+    "Проверка": "N.test_engine_boots_time_change_and_rediscovery; A.ProtocolAudit.test_notification_wire_order_ack_and_authority",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt; evidence/notifications.json",
+    "Замечание": "Нет утверждения, что проверены все разновидности Report-PDU"
+  },
+  {
+    "ID": "USM-03-X",
+    "Основание": "RFC3414 §3.2",
+    "Применимость": "Точные wrongDigest/decrypt/unsupported-level Report, replay/drop",
+    "Реализация": "ObservedTransport; PySNMP",
+    "Проверка": "Нет отдельного полного набора wire assertions",
+    "Результат": "NOT TESTED",
+    "Доказательства": "PROFILE.md",
+    "Замечание": "Ошибочный исход проверен; replay/предел окна не инъецировались независимо"
+  },
+  {
+    "ID": "USM-04",
+    "Основание": "RFC3411 §3.3; RFC3412 §7; RFC3414 §3",
+    "Применимость": "ContextEngineID/Name и отсутствие downgrade",
+    "Реализация": "Device.context_data/credentials",
+    "Проверка": "N.test_v3_commands_and_context; анализ Client/Device",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt; fieldwork/domain.py",
+    "Замечание": "context=bench, явный EngineID; ветки retry не меняют Device.level"
+  },
+  {
+    "ID": "USM-SECRETS",
+    "Основание": "ТЗ §4.5 и исходное ТЗ диагностики",
+    "Применимость": "Не включать секреты в обычный журнал",
+    "Реализация": "Device.redact; diagnostics.describe_pdu; StateStore DPAPI",
+    "Проверка": "C.test_raw_capture_pcap_and_redaction; C.test_dpapi_and_transportable_profiles; N.test_wrong_credentials_and_timeout_retries",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "Проверенные секреты маскируются; raw v1/v2c захват по явному выбору содержит community"
+  },
+  {
+    "ID": "NTF-01",
+    "Основание": "RFC1157 §4.1.6; RFC3416 §4.2.6–4.2.7",
+    "Применимость": "Trap v1/v2c/v3 и Inform v2c/v3",
+    "Реализация": "Client.notify; Receiver/CheckedReceiver",
+    "Проверка": "N.test_traps_and_acknowledged_informs_both_directions; A.ProtocolAudit.test_notification_wire_order_ack_and_authority",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt; evidence/notifications.json; notifications-v1-v2c-v3.pcap",
+    "Замечание": "Оба направления с независимым SNMP4J, v3 authPriv SHA256/AES128"
+  },
+  {
+    "ID": "NTF-02",
+    "Основание": "RFC3416 §4.2.6–4.2.7; RFC3413 §3.3–3.4",
+    "Применимость": "Первые sysUpTime/snmpTrapOID, Response Inform, без Response Trap",
+    "Реализация": "Client.notify; PySNMP ntfrcv",
+    "Проверка": "A.ProtocolAudit.test_notification_wire_order_ack_and_authority",
+    "Результат": "PASS",
+    "Доказательства": "evidence/notifications.json; notifications-v1-v2c-v3.pcap",
+    "Замечание": "Discovery/Report и retransmit отделены от прикладного подтверждения"
+  },
+  {
+    "ID": "NTF-03",
+    "Основание": "RFC3414 §1.5.1, §3",
+    "Применимость": "Authoritative engine Trap отправитель/Inform получатель",
+    "Реализация": "CheckedReceiver.process_pdu; Client",
+    "Проверка": "A.ProtocolAudit.test_notification_wire_order_ack_and_authority",
+    "Результат": "PASS",
+    "Доказательства": "evidence/notifications.json",
+    "Замечание": "EngineID сравнивается с двумя ожидаемыми ID"
+  },
+  {
+    "ID": "NTF-03-X",
+    "Основание": "RFC3414; RFC3826; RFC7860",
+    "Применимость": "Все алгоритмы и levels в каждом направлении уведомлений",
+    "Реализация": "Receiver/Client.notify",
+    "Проверка": "Нет полного cross-product",
+    "Результат": "NOT TESTED",
+    "Доказательства": "PROFILE.md",
+    "Замечание": "Запросы всеми алгоритмами не доказывают все комбинации Trap/Inform"
+  },
+  {
+    "ID": "NTF-04",
+    "Основание": "RFC3584 §3.1",
+    "Применимость": "Внутреннее отображение v1 Trap",
+    "Реализация": "PySNMP proxy.rfc2576; Receiver.received",
+    "Проверка": "N.test_traps_and_acknowledged_informs_both_directions; A.ProtocolAudit.test_notification_wire_order_ack_and_authority",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt; evidence/notifications.json",
+    "Замечание": "generic6/specific9 приём, coldStart отправка; enterprise/agent сохранены"
+  },
+  {
+    "ID": "NTF-04-X",
+    "Основание": "RFC3584 §3",
+    "Применимость": "Полная матрица преобразований generic0–6, enterprise/address, error mappings",
+    "Реализация": "PySNMP",
+    "Проверка": "Проверены два примера, не вся матрица",
+    "Результат": "NOT TESTED",
+    "Доказательства": "PROFILE.md",
+    "Замечание": "Не заявлять полное соответствие преобразованиям по двум уведомлениям"
+  },
+  {
+    "ID": "NTF-NOMIB",
+    "Основание": "ТЗ §4.6",
+    "Применимость": "Числовые OID без MIB",
+    "Реализация": "Receiver.received; Catalog.label",
+    "Проверка": "Анализ binding.oid и N.test_traps_and_acknowledged_informs_both_directions",
+    "Результат": "PASS",
+    "Доказательства": "fieldwork/network.py; evidence/baseline-tests.txt",
+    "Замечание": "Декодирование уведомления в ядре не требует Catalog; live GUI с пустой библиотекой для уведомлений отдельно нет"
+  },
+  {
+    "ID": "CORR-01",
+    "Основание": "RFC3413 §3.1.2; RFC3412 §7.2",
+    "Применимость": "request-id/community, поздние и дублированные ответы",
+    "Реализация": "PySNMP message models; Client.exchange",
+    "Проверка": "A.ProtocolAudit.test_wrong_ids_community_and_malformed_then_valid; A.ProtocolAudit.test_loss_duplicate_reorder_late_and_parallel",
+    "Результат": "PASS",
+    "Доказательства": "test_wrong_ids_community_and_malformed_then_valid-0.pcap; test_loss_duplicate_reorder_late_and_parallel-*.pcap",
+    "Замечание": "Точная v2c fixture; версия/context в ошибочном v3 ответе отдельно не инъецировались"
+  },
+  {
+    "ID": "CORR-02",
+    "Основание": "ТЗ §4.7",
+    "Применимость": "Неожиданный sender IP/port",
+    "Реализация": "ObservedTransport.datagram_received",
+    "Проверка": "A.ProtocolAudit.test_F06_unexpected_source_is_discarded",
+    "Результат": "FAIL",
+    "Доказательства": "test_F06_unexpected_source_is_discarded-0.pcap",
+    "Замечание": "F06; воспроизведён иной порт IPv4, иной IP/IPv6 не проверялись"
+  },
+  {
+    "ID": "CORR-03",
+    "Основание": "RFC3413 §3.1.2; RFC3412 §7.2",
+    "Применимость": "Wrong version/context/неожиданный класс PDU в ответе",
+    "Реализация": "PySNMP; Client.exchange",
+    "Проверка": "Нет отдельной инъекции каждого варианта",
+    "Результат": "NOT TESTED",
+    "Доказательства": "PROFILE.md",
+    "Замечание": "Нельзя выводить PASS только по наличию проверок в коде библиотеки"
+  },
+  {
+    "ID": "ROBUST-01",
+    "Основание": "ТЗ §4.7, T-14",
+    "Применимость": "Усечённый BER/неверная длина/приём после нагрузки",
+    "Реализация": "ObservedTransport/Receiver",
+    "Проверка": "A.ProtocolAudit.test_wrong_ids_community_and_malformed_then_valid; A.ProtocolAudit.test_malformed_receiver_flood_then_inform",
+    "Результат": "PASS",
+    "Доказательства": "receiver-malformed.pcap; evidence/audit-results.json",
+    "Замечание": "128 malformed, один60k; после них один подтверждённый Inform; это не полный fuzzing"
+  },
+  {
+    "ID": "ROBUST-02",
+    "Основание": "ТЗ §4.7",
+    "Применимость": "Потери, задержка, дубли и перестановка",
+    "Реализация": "Client.exchange; PySNMP dispatcher",
+    "Проверка": "A.ProtocolAudit.test_loss_duplicate_reorder_late_and_parallel",
+    "Результат": "PASS",
+    "Доказательства": "test_loss_duplicate_reorder_late_and_parallel-*.pcap",
+    "Замечание": "Перестановка результатов двух устройств и поздние дубли; не сложная многопакетная fault campaign"
+  },
+  {
+    "ID": "ROBUST-03",
+    "Основание": "ТЗ §4.7",
+    "Применимость": "Массовая MIB загрузка и отмена",
+    "Реализация": "ModuleLibrary; Window.load_mibs",
+    "Проверка": "L.test_hundred_interdependent_modules_folder_and_unchanged_cache; MU.test_cancel_background_index_keeps_active_catalog",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "100 связанных пользовательских модулей плюс стандартная база"
+  },
+  {
+    "ID": "ROBUST-04",
+    "Основание": "ТЗ §4.7",
+    "Применимость": "Предельная память, огромные MIB, многодневная работа",
+    "Реализация": "ModuleLibrary; Session.table_data; Qt",
+    "Проверка": "Лимиты среды заданы, измерения длительной памяти не выполнялись",
+    "Результат": "NOT TESTED",
+    "Доказательства": "PROFILE.md",
+    "Замечание": "Неограниченный рост table_data не исключён; 100k grid не является лимитом всех структур"
+  },
+  {
+    "ID": "TRANSPORT-01",
+    "Основание": "RFC3417 §3, §8; ТЗ transport",
+    "Применимость": "UDP/IPv4 и UDP/IPv6",
+    "Реализация": "network.py:bind_engine; PySNMP udp/udp6",
+    "Проверка": "N.test_ipv6_inform_and_v1_value_limit; N.test_v1_v2_commands_and_atomic_set",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt",
+    "Замечание": "IPv4 запросы; IPv6 Inform loopback. Все операции/зоны IPv6 отдельно не подтверждены"
+  },
+  {
+    "ID": "TRANSPORT-X",
+    "Основание": "RFC3417 §4–6; RFC4789",
+    "Применимость": "OSI/DDP/IPX/Ethernet transport",
+    "Реализация": "Отсутствует, вне профиля",
+    "Проверка": "Определение профиля",
+    "Результат": "N/A",
+    "Доказательства": "PROFILE.md; evidence/rfc-sources.json",
+    "Замечание": "Приложение заявляет только UDP IP; эти transport не обязательны в этом профиле"
+  },
+  {
+    "ID": "ARCH-X",
+    "Основание": "RFC3413 §3.2, §3.5; RFC3414 §5; RFC3415",
+    "Применимость": "SNMP agent, proxy, remote USM/VACM administration",
+    "Реализация": "Отсутствует, вне профиля",
+    "Проверка": "Определение ролей",
+    "Результат": "N/A",
+    "Доказательства": "PROFILE.md",
+    "Замечание": "Обязанности агента/прокси не переносятся на command generator и notification receiver"
+  },
+  {
+    "ID": "ARCH-TSM",
+    "Основание": "RFC5590; обновления RFC3411/3412/3414/3417",
+    "Применимость": "Transport Security Model и другие защищённые transports",
+    "Реализация": "USM UDP only",
+    "Проверка": "Анализ профиля",
+    "Результат": "N/A",
+    "Доказательства": "PROFILE.md; evidence/rfc-sources.json",
+    "Замечание": "TLS/DTLS/SSH/TSM не заявлены; не подтверждается реализация всех ASI изменений RFC5590"
+  },
+  {
+    "ID": "ARCH-CTX",
+    "Основание": "RFC5343",
+    "Применимость": "Отдельное discovery contextEngineID",
+    "Реализация": "Явное поле contextEngineID; USM security-engine discovery",
+    "Проверка": "Анализ Device.context_data",
+    "Результат": "N/A",
+    "Доказательства": "PROFILE.md; fieldwork/domain.py",
+    "Замечание": "Не заявлено автоматическое context discovery; не путать с проверенным USM discovery"
+  },
+  {
+    "ID": "UI-01",
+    "Основание": "ТЗ локализации и DPI, не RFC",
+    "Применимость": "Переключение RU/EN, сохранение, доступность надписей",
+    "Реализация": "i18n.py; Session/Manager; Qt6.12",
+    "Проверка": "U.test_live_language_mid_walk_and_restart; MU.test_retry_missing_dependency_details_and_live_language; tools/check_layout.py",
+    "Результат": "PASS",
+    "Доказательства": "evidence/baseline-tests.txt; evidence/layout.json",
+    "Замечание": "512 автоматических layout-проверок, не ручная экспертиза всех строк и диалогов ОС"
+  },
+  {
+    "ID": "BUILD-01",
+    "Основание": "ТЗ §5: проверка итоговой сборки",
+    "Применимость": "Опубликованный win-x64 EXE",
+    "Реализация": "release/Fieldwork/Fieldwork.exe; PyInstaller",
+    "Проверка": "tools/smoke_portable.py",
+    "Результат": "PASS",
+    "Доказательства": "evidence/portable-smoke.txt; evidence/environment.json",
+    "Замечание": "Повторный запуск прошёл; первый UI Automation F8 неуспешен, причина не изолирована, лог сохранён"
+  }
+]

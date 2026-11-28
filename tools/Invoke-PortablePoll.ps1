@@ -22,16 +22,24 @@ function Find-Control($parent,$name,$type) {
     return $parent.FindFirst($scope::Descendants,$both)
 }
 if ($Oid) {
-    # Address F8 to this process's main window, independently of foreground keyboard focus.
+    # Qt WindowShortcut requires an active window, even for PostMessage delivery.
     Add-Type @'
 using System;
 using System.Runtime.InteropServices;
 public static class FieldworkQaWindow {
     [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr hwnd,uint msg,IntPtr key,IntPtr data);
+    [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hwnd);
+    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hwnd,int command);
 }
 '@
     $hwnd=$process.MainWindowHandle
     if ($hwnd -eq 0) { throw 'Missing main window handle' }
+    [void][FieldworkQaWindow]::ShowWindow($hwnd,5)
+    [void][FieldworkQaWindow]::SetForegroundWindow($hwnd)
+    $mainWindow=[System.Windows.Automation.AutomationElement]::FromHandle($hwnd)
+    $mainInput=Find-Control $mainWindow $OidLabel $control::Edit
+    if ($mainInput) { $mainInput.SetFocus() } else { $mainWindow.SetFocus() }
+    Start-Sleep -Milliseconds 150
     [void][FieldworkQaWindow]::PostMessage($hwnd,0x100,[IntPtr]0x77,[IntPtr]0x420001)
     [void][FieldworkQaWindow]::PostMessage($hwnd,0x101,[IntPtr]0x77,[IntPtr](-1069416447))
 }

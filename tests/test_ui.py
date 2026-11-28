@@ -91,7 +91,10 @@ class UiTests(unittest.TestCase):
         QTest.mouseClick(s.halt,Qt.MouseButton.LeftButton)
         wait(lambda:s.task is None)
         self.assertIn("Остановлено",s.status.text())
-        self.assertEqual(w.captures,[])
+        # Partial observations are retained, but can never prove removed OIDs.
+        self.assertEqual(len(w.captures),1)
+        self.assertFalse(w.captures[0].complete)
+        self.assertEqual(w.captures[0].reason,"cancelled")
         s.oid.setText("SNMPv2-MIB::sysDescr.0")
         s.op.setCurrentText("GET")
         QTest.mouseClick(s.go,Qt.MouseButton.LeftButton)

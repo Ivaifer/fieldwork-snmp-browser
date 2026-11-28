@@ -1,0 +1,5 @@
+Repeat run after other UI checks finished. Captured exec stdout, exit code 0:
+PASS: packaged MIB Manager, Russian filter, loaded SNMP-USER-BASED-SM-MIB.
+PASS: native win-x64 EXE, Russian Execute, SNMPv3 authPriv BULK WALK, 7 OIDs, offline dependency import, DPAPI state, F8 polling dialog, repeated GET and Stop.
+
+Initial attempt failed in Invoke-PortablePoll.ps1 (UI Automation invocation). It is retained separately; the cause was not isolated. No production files were changed between attempts.

@@ -1,0 +1,6 @@
+test_ipv6_unexpected_endpoint_and_wrong_pdu_version (tests.test_remediation_extra.RepairTransportTests.test_ipv6_unexpected_endpoint_and_wrong_pdu_version) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.328s
+
+OK

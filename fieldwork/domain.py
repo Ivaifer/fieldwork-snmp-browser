@@ -62,6 +62,7 @@ class Device:
     community: str = field(default="public", repr=False)
     timeout: float = 2.0
     retries: int = 1
+    set_retries: int = 0
     username: str = ""
     level: str = "noAuthNoPriv"
     auth: str = "SHA-256"
@@ -74,7 +75,7 @@ class Device:
     def validate(self):
         if not self.host.strip() or any(c.isspace() for c in self.host):
             raise ValueError(t('error.host'))
-        if not 1 <= self.port <= 65535 or not 0.1 <= self.timeout <= 120 or not 0 <= self.retries <= 10:
+        if not 1 <= self.port <= 65535 or not 0.1 <= self.timeout <= 120 or not 0 <= self.retries <= 10 or not 0 <= self.set_retries <= 10:
             raise ValueError(t('error.port'))
         if self.version not in ("v1", "v2c", "v3"):
             raise ValueError(t('error.version'))

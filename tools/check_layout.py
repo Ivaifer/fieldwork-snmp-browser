@@ -20,7 +20,10 @@ def inspect(dpr, language):
     from tests.test_ui import application
     app=application()
     failures=[]
+    checked=0
     def check(widget, font, view):
+        nonlocal checked
+        checked+=1
         app.processEvents()
         if widget.width()*dpr>2560 or widget.height()*dpr>1440:
             failures.append([font,view,"window",widget.width(),widget.height()])
@@ -73,6 +76,11 @@ def inspect(dpr, language):
                         s.form.version.setCurrentText("v3")
                         s.form.level.setCurrentText("authPriv")
                     check(w,font,page)
+                    if page==0:
+                        previous=s.op.currentText()
+                        s.op.setCurrentText("SET")
+                        check(w,font,"SET policy and readback")
+                        s.op.setCurrentText(previous)
                     if page==4:
                         for i in (1,2):
                             w.diag.pages.setCurrentIndex(i)
@@ -83,6 +91,10 @@ def inspect(dpr, language):
                 w.manager.accept()
                 modal(w.manager.directories,font,"MIB directories")
                 modal(lambda:w.manager.confirm("remove",{"SNMP-USER-BASED-SM-MIB"},{"VENDOR-SECURITY-MIB"}),font,"MIB confirmation")
+                from PySide6.QtWidgets import QInputDialog
+                from fieldwork.i18n import t
+                modal(lambda:QInputDialog.getItem(w,t("mib.resolve"),t("mib.provider",oid="1.3.6.1.4.1.49791.100"),
+                    ["REPAIR-A::conflict","REPAIR-B::conflict"],0,False),font,"OID provider")
                 poll=w.session().open_poll("1.3.6.1.2.1.2.2.1.10.1")
                 check(poll,font,"Polling")
                 poll.close()
@@ -95,7 +107,7 @@ def inspect(dpr, language):
                 modal(lambda:edit_bindings(w,[("1.3.6.1.2.1.1.5.0","OCTET STRING","test")]),font,"SET")
         finally:
             w.close()
-    return {"dpr":dpr,"language":language,"font_dip":[15,16,20,24],"pages":6,"extra_views":["packets","engines","MIB Manager","USM","SET","Polling","Compare snapshots","Compare connections","MIB directories","MIB confirmation"],"issues":failures}
+    return {"dpr":dpr,"language":language,"font_dip":[15,16,20,24],"checked":checked,"pages":6,"extra_views":["packets","engines","MIB Manager","USM","SET","Polling","Compare snapshots","Compare connections","MIB directories","MIB confirmation","SET policy and readback","OID provider"],"issues":failures}
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

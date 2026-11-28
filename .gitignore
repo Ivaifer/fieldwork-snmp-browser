@@ -9,3 +9,5 @@ __pycache__/
 FieldworkData/
 .qa/
 
+assets/build-info.json
+assets/Fieldwork.version

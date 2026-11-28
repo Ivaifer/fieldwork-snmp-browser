@@ -8,3 +8,6 @@ assets/mibs/* linguist-vendored
 assets/catalog.json linguist-generated
 *.png binary
 *.ico binary
+
+# Preserve blank context lines in upstream test diffs.
+*.patch whitespace=-blank-at-eol

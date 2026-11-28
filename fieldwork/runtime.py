@@ -5,6 +5,24 @@ from .i18n import t, explain
 from PySide6.QtCore import QObject, Signal
 
 
+class Job(concurrent.futures.Future):
+    """Cancel the operation, then report its actual outcome after cleanup."""
+    def __init__(self,loop):
+        super().__init__()
+        self.loop,self.operation,self.cancel_requested=loop,None,False
+
+    def cancel(self):
+        if self.done():
+            return False
+        self.cancel_requested=True
+        self.loop.call_soon_threadsafe(self.request_cancel)
+        return True
+
+    def request_cancel(self):
+        if self.operation is not None:
+            self.operation.cancel()
+
+
 class Bridge(QObject):
     delivered = Signal(object)
 
@@ -34,18 +52,25 @@ class Bridge(QObject):
         self.delivered.emit((callback,args))
 
     def submit(self, coroutine, done=None):
-        future=asyncio.run_coroutine_threadsafe(coroutine,self.loop)
-        if done:
-            def finish(task):
-                try:
-                    value = task.result()
-                except concurrent.futures.CancelledError:
-                    self.post(done,None,t("status.stopped"))
-                except Exception as exc:
-                    self.post(done,None,explain(exc))
-                else:
-                    self.post(done,value,"")
-            future.add_done_callback(finish)
+        future=Job(self.loop)
+        def finish(task):
+            try:
+                value=task.result()
+            except asyncio.CancelledError:
+                concurrent.futures.Future.cancel(future)
+                if done:self.post(done,None,t("status.stopped"))
+            except Exception as exc:
+                future.set_exception(exc)
+                if done:self.post(done,None,explain(exc))
+            else:
+                future.set_result(value)
+                if done:self.post(done,value,"")
+        def start():
+            future.operation=self.loop.create_task(coroutine)
+            future.operation.add_done_callback(finish)
+            if future.cancel_requested:
+                future.request_cancel()
+        self.loop.call_soon_threadsafe(start)
         return future
 
     def close(self):

@@ -1,0 +1,19 @@
+AUDIT-TABLE DEFINITIONS ::= BEGIN
+IMPORTS MODULE-IDENTITY, OBJECT-TYPE, Integer32, enterprises FROM SNMPv2-SMI;
+auditTables MODULE-IDENTITY LAST-UPDATED "202611280000Z"
+  ORGANIZATION "Fieldwork tests" CONTACT-INFO "Local laboratory."
+  DESCRIPTION "Original sparse composite table." ::= { enterprises 49791 }
+auditTable OBJECT-TYPE SYNTAX SEQUENCE OF AuditEntry MAX-ACCESS not-accessible
+  STATUS current DESCRIPTION "Two accessible columns." ::= { auditTables 201 }
+auditEntry OBJECT-TYPE SYNTAX AuditEntry MAX-ACCESS not-accessible STATUS current
+  DESCRIPTION "Composite row." INDEX { slot, IMPLIED portName } ::= { auditTable 1 }
+AuditEntry ::= SEQUENCE { slot Integer32, portName OCTET STRING, reading Integer32, state Integer32 }
+slot OBJECT-TYPE SYNTAX Integer32 MAX-ACCESS not-accessible STATUS current
+  DESCRIPTION "Slot." ::= { auditEntry 1 }
+portName OBJECT-TYPE SYNTAX OCTET STRING MAX-ACCESS not-accessible STATUS current
+  DESCRIPTION "Port." ::= { auditEntry 2 }
+reading OBJECT-TYPE SYNTAX Integer32 MAX-ACCESS read-only STATUS current
+  DESCRIPTION "A sparse column." ::= { auditEntry 3 }
+state OBJECT-TYPE SYNTAX Integer32 MAX-ACCESS read-only STATUS current
+  DESCRIPTION "A complete column." ::= { auditEntry 4 }
+END

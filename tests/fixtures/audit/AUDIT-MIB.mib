@@ -1,0 +1,37 @@
+AUDIT-MIB DEFINITIONS ::= BEGIN
+IMPORTS MODULE-IDENTITY, OBJECT-IDENTITY, OBJECT-TYPE, NOTIFICATION-TYPE,
+        enterprises FROM SNMPv2-SMI
+        OBJECT-GROUP, NOTIFICATION-GROUP, MODULE-COMPLIANCE, AGENT-CAPABILITIES FROM SNMPv2-CONF
+        AuditCount, AuditOctets FROM AUDIT-TYPES;
+
+auditModule MODULE-IDENTITY
+  LAST-UPDATED "202611280000Z"
+  ORGANIZATION "Fieldwork local test fixtures"
+  CONTACT-INFO "Local tests only."
+  DESCRIPTION "Synthetic, original audit fixture."
+  REVISION "202611280000Z" DESCRIPTION "Initial fixture."
+  ::= { enterprises 49791 }
+auditIdentity OBJECT-IDENTITY STATUS current
+  DESCRIPTION "Identity metadata." ::= { auditModule 100 }
+auditCount OBJECT-TYPE SYNTAX AuditCount (1..10)
+  UNITS "packets" MAX-ACCESS read-write STATUS current
+  DESCRIPTION "A writable constrained scalar." DEFVAL { 5 }
+  ::= { auditModule 101 }
+auditOctets OBJECT-TYPE SYNTAX AuditOctets
+  MAX-ACCESS read-only STATUS current DESCRIPTION "A binary scalar."
+  ::= { auditModule 102 }
+auditNotice NOTIFICATION-TYPE OBJECTS { auditCount }
+  STATUS current DESCRIPTION "An original notification." ::= { auditModule 103 }
+auditGroup OBJECT-GROUP OBJECTS { auditCount, auditOctets }
+  STATUS current DESCRIPTION "Two scalar objects." ::= { auditModule 104 }
+auditNoticeGroup NOTIFICATION-GROUP NOTIFICATIONS { auditNotice }
+  STATUS current DESCRIPTION "One notification." ::= { auditModule 105 }
+auditCompliance MODULE-COMPLIANCE STATUS current
+  DESCRIPTION "Compliance metadata."
+  MODULE MANDATORY-GROUPS { auditGroup, auditNoticeGroup }
+  ::= { auditModule 106 }
+auditCapabilities AGENT-CAPABILITIES PRODUCT-RELEASE "1"
+  STATUS current DESCRIPTION "Capabilities metadata."
+  SUPPORTS AUDIT-MIB INCLUDES { auditGroup }
+  ::= { auditModule 107 }
+END

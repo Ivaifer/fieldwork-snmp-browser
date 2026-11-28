@@ -4,7 +4,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt, QSignalBlocker
 from PySide6.QtWidgets import (
     QAbstractItemView, QDialog, QFileDialog, QListWidget, QMessageBox, QPlainTextEdit,
-    QPushButton, QMenu, QSplitter, QTabWidget, QVBoxLayout,
+    QPushButton, QMenu, QSplitter, QTabWidget, QVBoxLayout,QInputDialog,
 )
 
 from .browser import restore_split, state_of
@@ -13,7 +13,7 @@ from .mibs import Catalog
 from .widgets import Grid, SortProxy, btn, check, column, combo, guarded, label, line, row, scrolled
 
 
-STATES=("all","manual","automatic","loaded","available","unloaded","error","missing")
+STATES=("all","manual","automatic","loaded","available","unloaded","error","missing","warning","retained")
 
 
 class ModuleFilter(SortProxy):
@@ -56,6 +56,12 @@ class MibManager(QDialog):
         bind(self.base,"setToolTip",t("mib.base_tip"))
         self.base.setChecked(main.standard_mibs)
         self.base.toggled.connect(self.toggle_base)
+        self.validation=combo(("mib.mode.strict","mib.mode.compatibility"))
+        self.validation.setCurrentIndex(int(main.library.state["validation"]=="compatibility"))
+        self.validation.activated.connect(self.change_validation)
+        from .widgets import field
+        validation_row=row(field("mib.validation",self.validation),None,
+                           btn("mib.resolve",guarded(self,self.resolve_conflicts)))
         self.progress=label("status.ready","hint")
         self.progress.setWordWrap(True)
         self.selected_count=label("","hint")
@@ -86,7 +92,7 @@ class MibManager(QDialog):
         menu.aboutToShow.connect(self.build_actions)
         self.actions.setMenu(menu)
         self.action_menu=menu
-        content=column(row(self.import_files,self.import_folder,self.recursive,None,self.reload,self.stop),
+        content=column(row(self.import_files,self.import_folder,self.recursive,None,self.reload,self.stop),validation_row,
                        row((self.search,2),(self.filter,1)),(self.split,1),self.progress,
                        row(self.base,None,self.selected_count),
                        row(self.actions,None,self.load,self.unload,self.remove,btn("action.close",self.accept)))
@@ -117,6 +123,7 @@ class MibManager(QDialog):
 
     def refresh(self):
         library=self.main.library
+        self.validation.setCurrentIndex(int(library.state["validation"]=="compatibility"))
         doc=library.doc or self.main.catalog.doc
         active=self.main.catalog.modules
         manual=set(library.state["roots"])
@@ -129,6 +136,8 @@ class MibManager(QDialog):
                 failures.add("syntax")
             if name in active:
                 state="manual" if name in manual else "loaded" if record.origin=="builtin" and self.main.standard_mibs else "automatic"
+                if failures:state="warning"
+                if any(i["kind"]=="retained" for i in issues):state="retained"
             elif failures:
                 state="missing" if failures&{"missing","dependency","symbol","revision"} else "error"
             else:
@@ -146,7 +155,8 @@ class MibManager(QDialog):
                 self.grid.view.selectionModel().select(self.grid.proxy.index(i,0),QItemSelectionModel.SelectionFlag.Select|QItemSelectionModel.SelectionFlag.Rows)
                 if self.grid.proxy.index(i,0).data()==current_name:
                     self.grid.view.selectionModel().setCurrentIndex(self.grid.proxy.index(i,0),QItemSelectionModel.SelectionFlag.NoUpdate)
-        self.log.setPlainText("\n\n".join(render(library.problem_text(i)) for issues in doc.get("issues",{}).values() for i in issues) or t("status.resolved"))
+        self.log.setPlainText("\n\n".join([*(render(library.problem_text(i)) for issues in doc.get("issues",{}).values() for i in issues),
+            *map(render,self.main.catalog.doc.get("catalog_problem_texts",[]))]) or t("status.resolved"))
         with QSignalBlocker(self.base):
             self.base.setChecked(self.main.standard_mibs)
         self.tabs.setTabText(0,t("mib.details"))
@@ -179,11 +189,31 @@ class MibManager(QDialog):
         self.detail.setPlainText("\n\n".join(map(render,lines)))
 
     def busy(self, value):
+        self.validation.setEnabled(not value)
         for w in (self.import_files,self.import_folder,self.reload,self.load,self.unload,self.remove,self.actions,self.base):
             w.setEnabled(not value)
         self.stop.setEnabled(value)
         if not value:
             bind(self.progress,"setText",t("status.ready"))
+
+    def change_validation(self,index):
+        if not self.main.set_mib_validation(("strict","compatibility")[index]):self.refresh()
+
+    def resolve_conflicts(self):
+        from .domain import dotted
+        from copy import deepcopy
+        catalog=self.main.catalog
+        if not catalog.unresolved:
+            QMessageBox.information(self,t("mib.resolve"),t("mib.provider_none"))
+            return
+        for oid,nodes in list(catalog.unresolved.items()):
+            if not nodes:continue
+            choices=[n.full_name for n in nodes]
+            name,ok=QInputDialog.getItem(self,t("mib.resolve"),t("mib.provider",oid=dotted(oid)),choices,0,False)
+            if not ok:break
+            catalog.choose_provider(oid,name)
+        self.main.library.state["providers"]=deepcopy(catalog.doc.get("providers",{}))
+        self.main.apply_catalog_filters()
 
     def build_actions(self):
         menu=self.action_menu

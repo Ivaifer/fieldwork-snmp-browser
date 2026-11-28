@@ -1,0 +1,20 @@
+AUDIT-EXT DEFINITIONS ::= BEGIN
+IMPORTS MODULE-IDENTITY, enterprises, Integer32 FROM SNMPv2-SMI
+        AGENT-CAPABILITIES, MODULE-COMPLIANCE FROM SNMPv2-CONF;
+auditExt MODULE-IDENTITY LAST-UPDATED "202611280000Z"
+  ORGANIZATION "Fieldwork tests" CONTACT-INFO "Local laboratory."
+  DESCRIPTION "Original conformance fixture."
+  ::= { enterprises 49792 }
+auditCaps AGENT-CAPABILITIES PRODUCT-RELEASE "1" STATUS current
+  DESCRIPTION "Preserves support and variation metadata."
+  SUPPORTS AUDIT-MIB INCLUDES { auditGroup }
+  VARIATION auditCount SYNTAX INTEGER (1..5) WRITE-SYNTAX INTEGER (2..4)
+    ACCESS read-write DEFVAL { 3 } DESCRIPTION "A narrowed count."
+  ::= { auditExt 1 }
+auditRules MODULE-COMPLIANCE STATUS current DESCRIPTION "Conditional and object clauses."
+  MODULE AUDIT-MIB MANDATORY-GROUPS { auditGroup }
+  GROUP auditNoticeGroup DESCRIPTION "Required when emitting notifications."
+  OBJECT auditCount SYNTAX INTEGER (1..5) WRITE-SYNTAX INTEGER (2..4)
+    MIN-ACCESS read-only DESCRIPTION "A narrower requirement."
+  ::= { auditExt 2 }
+END

@@ -8,6 +8,7 @@ from PySide6.QtWidgets import QApplication,QMessageBox
 
 from fieldwork.storage import StateStore
 from fieldwork.window import Window
+from fieldwork import __version__
 
 
 def main():
@@ -18,6 +19,7 @@ def main():
     app=QApplication(sys.argv[:1])
     set_language(system_language())
     app.setApplicationName("Fieldwork SNMP")
+    app.setApplicationVersion(__version__)
     app.setStyle("Fusion")
     root=(Path(sys.executable) if getattr(sys,"frozen",False) else Path(__file__)).resolve().parent
     store=StateStore(args.data_dir or root/"FieldworkData")

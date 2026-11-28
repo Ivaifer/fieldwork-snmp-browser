@@ -1,0 +1,19 @@
+{
+  "version": "0.1.1",
+  "tests": 96,
+  "tests_result": "PASS",
+  "upstream_ber_tests": 469,
+  "layout_checks": 576,
+  "matrix": {
+    "PASS": 55,
+    "NOT TESTED": 11,
+    "N/A": 4
+  },
+  "dependencies": {
+    "pysnmp": "7.1.34",
+    "pyasn1": "0.6.5+fieldwork.1",
+    "pysmi": "2.0.0",
+    "cryptography": "50.0.2",
+    "PySide6-Essentials": "6.12.0"
+  }
+}

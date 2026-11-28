@@ -19,7 +19,7 @@
 | PySide6 Essentials, Shiboken6 | 6.12.0 | Привязки Qt к Python | LGPL-3.0-only из вариантов дистрибутива |
 | PySNMP | 7.1.34 | Менеджер, USM, Trap и Inform | BSD-2-Clause |
 | PySMI | 2.0.0 | Разбор и разрешение MIB | BSD-2-Clause |
-| pyasn1 | 0.6.5 | ASN.1 и BER | BSD-2-Clause |
+| pyasn1 | 0.6.5+fieldwork.1 | ASN.1 и BER | BSD-2-Clause |
 | cryptography | 50.0.2 | Криптографический backend | Apache-2.0 или BSD-3-Clause |
 | OpenSSL | 3.5.7 в CPython, 4.0.3 в cryptography | Нативные криптографические библиотеки | Apache-2.0 |
 | cffi, pycparser | 2.1.1, 3.12 | Нативные привязки и разбор C | MIT-0, BSD-3-Clause соответственно |
@@ -68,3 +68,7 @@
 Для коллекции libsmi включён её COPYING. IEEE разрешает воспроизведение опубликованных MIB для использования по назначению. В поставке сохранена копия страницы с разрешением. [COPYING libsmi](legal/libsmi-COPYING.txt) · [Разрешение IEEE](https://1.ieee802.org/mib-modules/) · [Локальная копия](legal/IEEE-MIB-permission.html)
 
 libsmi 0.5.0 и smidump использовались как независимый тестовый инструмент. Они получены из MSYS2 с проверкой SHA-256. Скрипт их получения находится в исходниках, пакет скачивается в `.tools`. [MSYS2 libsmi](https://packages.msys2.org/packages/mingw-w64-x86_64-libsmi)
+
+## Исправление pyasn1 в 0.1.1
+
+В поставку включён локально сопровождаемый wheel pyasn1 0.6.5+fieldwork.1. Исправлена одна строка определения ширины отрицательного Python INTEGER в существующем helper библиотеки; собственный BER-кодировщик не добавлялся. Исходный официальный wheel, его SHA-256 и метаданные PyPI сохранены в vendor/upstream, исправление и способ воспроизводимой сборки — в [vendor/README.md](vendor/README.md). Исходная BSD-лицензия сохранена в обоих wheel и уведомлениях поставки. Это локальная сборка Fieldwork, а не официальный выпуск pyasn1.

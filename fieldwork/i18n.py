@@ -28,6 +28,10 @@ class Phrase(str):
         item.key,item.params = key,params
         return item
 
+    def __reduce__(self):
+        # Worker snapshots must retain the resource key and nested parameters.
+        return Phrase,(self.key,self.params)
+
 
 def t(key,**params):
     return Phrase(key,params)

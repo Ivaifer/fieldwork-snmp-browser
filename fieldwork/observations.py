@@ -112,18 +112,23 @@ class Snapshot:
     operation: str
     roots: tuple
     values: dict
+    complete: bool = True
+    reason: str = "response"
 
     @classmethod
-    def capture(cls, device, operation, roots, values, timestamp=None):
+    def capture(cls, device, operation, roots, values, timestamp=None,complete=True,reason="response"):
         return cls(timestamp or now(), endpoint(device), device.version, operation,
-                   tuple(roots), {b.oid:b for b in values})
+                   tuple(roots), {b.oid:b for b in values},complete,reason)
 
     def caption(self):
         root = ", ".join(dotted(oid) for oid in self.roots)
-        return f"{self.timestamp}   {self.device}   {self.version}   {self.operation}   {root}"
+        return f"{self.timestamp}   {self.device}   {self.version}   {self.operation}   {root}"+(
+            "   ["+str(t("walk.partial"))+": "+str(t("walk.reason."+self.reason))+"]" if not self.complete else "")
 
 
 def diff_snapshots(left, right):
+    if not left.complete or not right.complete:
+        raise ValueError(t("diff.incomplete"))
     rows, counts = [], Counter()
     labels = {kind:t("diff."+kind) for kind in ("changed","equal","removed","added")}
     for oid in sorted(left.values.keys() | right.values.keys()):
@@ -145,7 +150,8 @@ def diff_snapshots(left, right):
 
 
 def save_snapshot(path, snapshot):
-    doc = {"version":1, "timestamp":snapshot.timestamp, "device":snapshot.device, "snmp":snapshot.version,
+    doc = {"version":2, "timestamp":snapshot.timestamp, "device":snapshot.device, "snmp":snapshot.version,
+           "complete":snapshot.complete,"reason":snapshot.reason,
            "operation":snapshot.operation, "roots":[dotted(o) for o in snapshot.roots],
            "values":[[dotted(b.oid), b.type, b.value, b.raw.hex() if b.raw is not None else None, b.number]
                      for b in snapshot.values.values()]}
@@ -164,7 +170,7 @@ def load_snapshot(path):
         raise ValueError(t("diff.invalid_file"))
     try:
         doc = json.loads(dpapi(raw[len(SNAPSHOT_MAGIC):], False))
-        if (doc["version"] != 1 or doc["snmp"] not in ("v1","v2c","v3")
+        if (doc["version"] not in (1,2) or doc["snmp"] not in ("v1","v2c","v3")
                 or doc["operation"] not in ("GET","WALK","BULK WALK")
                 or not isinstance(doc["values"], list) or len(doc["values"]) > SNAPSHOT_LIMIT):
             raise ValueError()
@@ -178,7 +184,12 @@ def load_snapshot(path):
         roots = tuple(oid_parts(o) for o in doc["roots"])
         if not roots or not all(isinstance(doc[k], str) for k in ("timestamp", "device")):
             raise ValueError()
-        return Snapshot(doc["timestamp"], doc["device"], doc["snmp"], doc["operation"], roots, bindings)
+        if ((doc["version"]==2 and not {"complete","reason"}<=doc.keys()) or
+                type(doc.get("complete",True)) is not bool or doc.get("reason","response") not in {
+                    "response","subtree","end_of_mib","v1_end","empty","exception","time_limit","oid_limit","cancelled","error","legacy_unknown"}):
+            raise ValueError()
+        return Snapshot(doc["timestamp"], doc["device"], doc["snmp"], doc["operation"], roots, bindings,
+                        doc.get("complete",doc["operation"]=="GET"),doc.get("reason","response" if doc["operation"]=="GET" else "legacy_unknown"))
     except (AttributeError, KeyError, TypeError, ValueError) as exc:
         raise ValueError(t("diff.invalid_file")) from exc
 

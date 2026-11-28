@@ -1,0 +1,39 @@
+{
+  "commit": "25a832be718a1cb5b5df590ce0757198c53f56af",
+  "audit_utc": "2026-11-28T16:46:41.104520+00:00",
+  "os": "Windows-11-10.0.26100-SP0",
+  "python": "3.14.6",
+  "architecture": "AMD64",
+  "dependencies": {
+    "pysnmp": "7.1.34",
+    "pyasn1": "0.6.5",
+    "pysmi": "2.0.0",
+    "PySide6-Essentials": "6.12.0",
+    "cryptography": "50.0.2"
+  },
+  "files": {
+    "fieldwork/__init__.py": "7998d4dc7af2beaf433c1db19b4a65a765a1ebfc9a3f8d50070059d455770bc6",
+    "fieldwork/browser.py": "bca90e1187a38127fc0794273f20856dac25d587762c3c170961cc749904db10",
+    "fieldwork/comparison.py": "5b4155c0711648cefddad2e96bb1e6f005ed74124e315ab0fb4bf413d22ff4c4",
+    "fieldwork/diagnostics.py": "ff9115f2656363797cc0b9d69b8ae7fcd01f56a07199b3e5c9111d8f11b5ae4d",
+    "fieldwork/domain.py": "79259badf96b69ea40d3341005f1a67d34afcf8d7a8ca75bbce04fa4338594e1",
+    "fieldwork/i18n.py": "e994463add121f16bc8db5de0cbfb3f3c4767b151022cd528115f45d22b794aa",
+    "fieldwork/management.py": "df43d3f74cafd90944194dec03dfca162801ce294613ab002f814b831127e95c",
+    "fieldwork/mib_library.py": "2ee925c74e36f87ccb414cda04820c629f58a82b1a923100dbabb9e6a347f91f",
+    "fieldwork/mib_manager.py": "aacc403b67ff0496439916b5ab821d95663844b40b0424dfcf21b7f2df904d6a",
+    "fieldwork/mibs.py": "f8c0ff3bcd8cbfd3dfc7837bc6e9eb7b018fb9f8f05262540cbb8bbf86db802b",
+    "fieldwork/network.py": "650dff2aa42aa884b512459afb2ba2fd368adc18cc27d070f279a387b39c062b",
+    "fieldwork/notifications.py": "8b96948dd7c4466a41a94500a8e29f5354587e54ed68d588f6b3fe37dda0c0dc",
+    "fieldwork/observations.py": "ea9762aa2b882497f5db30c5b528934355b3a6bf3e18763d8eca60ba0aad6f64",
+    "fieldwork/polling.py": "23a52328fd49243264786340a09961f6f8067614fc3efb1ef64601a6018bd9b8",
+    "fieldwork/presentation.py": "c39facb86a08cec4091dde6111de7c185147f65679e922f58c2a8add807ee5b3",
+    "fieldwork/runtime.py": "a8eaa2a470b4a91ccc46dc043264af4a37bd75120a764427470ae9af8d3cb2a3",
+    "fieldwork/storage.py": "6f53f7596ed468aaeafd8759424ea25f3320e190704f1215bd514f3627d2ebb6",
+    "fieldwork/style.py": "d9c0e2fc2e90df4544126180f28a9a23f396fd10c7f840aec8a3cdfec1b9052c",
+    "fieldwork/widgets.py": "6f1318640c454862e7ac8b29d48dcf4c9da67e1a972f5a9587c6b26b09515966",
+    "fieldwork/window.py": "08fc413339bc966a79da226eaf6ec5f9c2892c77a4ddfa13ceab0d161f0afc67",
+    "assets/catalog.json": "a151939d47f3e0a657c69ef9fb7bba169371667cd493db90fd720a11260ff2d2",
+    "requirements-lock.txt": "f06553a65a91664228b1e5427401a03c56b6027d39f17d020e1e57fec2c60f89",
+    "release/Fieldwork/Fieldwork.exe": "a46ed02a01f93adb22dd6e6074afee046f5cc1a515eb150e949397b64c399e92"
+  }
+}

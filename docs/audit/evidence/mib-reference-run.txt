@@ -1,0 +1,1 @@
+{'reference': 'libsmi 0.5.0 / smidump', 'modules': 115, 'compared': 115, 'oids': 6340, 'types': 3940, 'indices': 395, 'reference_diagnostics': 28, 'differences': 0}

@@ -1,4 +1,6 @@
 from .i18n import t, bind, render, pack, explain, header
+import asyncio
+import json
 from dataclasses import asdict
 from html import escape
 import time
@@ -9,14 +11,14 @@ from PySide6.QtWidgets import (
     QTreeWidgetItem, QVBoxLayout, QWidget
 )
 from .domain import Device, OPS, SYS_DESCR, dotted, now
-from .network import Client
+from .network import Client,RequestError,OperationResult
 from .observations import SNAPSHOT_BYTES, SNAPSHOT_LIMIT, Snapshot
 from .polling import PollDialog
 from .i18n import CATALOGS
 from .widgets import (check,DeviceForm, Grid, btn, card, column, combo, edit_bindings, field, guarded, label,
                       line, row, spin, tr)
 
-RESULT_COLS = ("Number","Timestamp","Device","OID","Name","Type","Value","Response Time","Status")
+RESULT_COLS = ("Number","Timestamp","Device","OID","Name","Type","Value","Response Time","Status","Complete","Reason")
 TABLE_DEFAULT = "1.3.6.1.2.1.2.2"
 
 
@@ -116,7 +118,7 @@ class MibTree(QWidget):
         node=item.data(0,Qt.ItemDataRole.UserRole)
         if not node:
             return
-        oid=node.info["oid"]
+        oid=node.full_name
         if node.kind=="scalar" and operation not in ("WALK","BULK WALK","TABLE VIEW"):
             oid+=".0"
         self.session.oid.setText(oid)
@@ -152,10 +154,13 @@ class Session(QWidget):
         self.oid=line(s.get("oid",SYS_DESCR),'hint.oid',mono=True)
         self.op=combo(OPS)
         self.non=spin(0,65535,s.get("non",0))
-        self.rep=spin(1,512,s.get("rep",25))
+        self.rep=spin(0,512,s.get("rep",25))
         self.go=btn('action.execute',guarded(self,self.execute),"primary")
         self.halt=btn('action.stop',self.stop)
         self.halt.setEnabled(False)
+        self.readback=btn("set.readback",guarded(self,self.read_back))
+        self.form.write_settings.layout().addWidget(self.readback)
+        self.readback.hide()
         self.nbox=field('label.non',self.non)
         self.rbox=field('label.rep',self.rep)
         self.opbox=field('label.op',self.op)
@@ -168,6 +173,8 @@ class Session(QWidget):
         self.op.setCurrentText(s.get("op","GET"))
         self.oid.returnPressed.connect(guarded(self,self.execute))
         self.details=QTextBrowser()
+        self.details.setOpenLinks(False)
+        self.details.anchorClicked.connect(self.inspect_link)
         self.log=QPlainTextEdit()
         self.log.setReadOnly(True)
         self.log.setProperty("mono",True)
@@ -176,7 +183,7 @@ class Session(QWidget):
         self.log_lines=[]
         self.tree=MibTree(self)
         self.results=Grid(RESULT_COLS,self.result_value)
-        self.results.widths(60,132,150,185,218,150,290,132,95)
+        self.results.widths(60,132,150,185,218,150,290,132,95,145,240)
         self.results.view.selectionModel().currentChanged.connect(self.result_selected)
         self.symbol=check("label.symbols")
         self.hex=check("label.hex")
@@ -233,6 +240,7 @@ class Session(QWidget):
         lay.addWidget(card(column(self.form,command)))
         lay.addWidget(self.views,1)
         self.status=label('status.ready',"hint")
+        self.status.setWordWrap(True)
         lay.addWidget(self.status)
         self.client=None
         self.task=None
@@ -323,6 +331,9 @@ class Session(QWidget):
         op=self.op.currentText()
         self.nbox.setVisible(op=="GETBULK")
         self.rbox.setVisible(op in ("GETBULK","BULK WALK","TABLE VIEW") and not v1)
+        self.form.write_settings.setVisible(op=="SET")
+        self.readback.setVisible(op=="SET")
+        self.rep.setMinimum(0 if op=="GETBULK" else 1)
 
     def switch_view(self,table):
         if bool(self.views.currentIndex()) == table:
@@ -356,12 +367,25 @@ class Session(QWidget):
             f"{r['min']}..{r['max']}" if isinstance(r,dict) and "min" in r else str(r) for r in ranges)
             for k,ranges in constraints.items() if isinstance(ranges,list))
         items["Objects"]=", ".join(obj.get("object","") for obj in info.get("objects",[]) if isinstance(obj,dict))
+        items["DISPLAY-HINT"]=self.main.catalog.effective_hint(node)
+        items["DEFVAL"]=json.dumps(info.get("default"),ensure_ascii=False) if "default" in info else ""
+        items["Status"]=str(items["Status"] or "")+(" — "+str(t("mib.invalid_model")) if node.full_name in self.main.catalog.invalid_objects else "")
         details=" &nbsp; · &nbsp; ".join(f"<b>{escape(header(k))}</b> &nbsp;{escape(str(v))}" for k,v in items.items() if v)
-        self.details.setHtml(f"<b>{escape(node.name)}</b><p>{escape(info.get('description',''))}</p><p>{details}</p>")
+        conformance={k:info[k] for k in ("supports","compliance") if k in info}
+        extra=("<p><b>"+escape(t("mib.conformance"))+"</b></p><pre>"+
+            escape(json.dumps(conformance,ensure_ascii=False,indent=2))+"</pre>") if conformance else ""
+        extra+="<p>"+" · ".join(f'<a href="mib:{escape(name)}">{escape(name)}</a>' for name in info.get("conformance_links",[]))+"</p>"
+        warning=self.main.catalog.presentation_issues.get(node.full_name)
+        if warning:extra+="<p>"+escape(render(warning))+"</p>"
+        self.details.setHtml(f"<b>{escape(node.full_name)}</b><p>{escape(info.get('description',''))}</p><p>{details}</p>{extra}")
+
+    def inspect_link(self,url):
+        name=url.toString().removeprefix("mib:")
+        if node:=self.main.catalog.by_name.get(name):self.inspect(node)
 
     def result_selected(self,current,previous):
         r=self.results.current()
-        if r and (node:=self.main.catalog.lookup(r["_bind"].oid)):
+        if r and (node:=self.main.catalog.lookup(r["_bind"].oid,r.get("_module"))):
             self.inspect(node)
 
     def add_log(self,message):
@@ -371,13 +395,18 @@ class Session(QWidget):
 
     def result_value(self,r,k):
         if k=="Type" and r["_bind"].raw is not None:
-            node=self.main.catalog.lookup(r["_bind"].oid)
+            node=self.main.catalog.lookup(r["_bind"].oid,r.get("_module"))
             if node and self.main.catalog.syntax(node)[0].lower()=="bits":
                 return "BITS"
         if k=="Response Time":
             return t("unit.ms",ms=r["_sort"][k])
         if k=="Value":
-            return self.main.catalog.present(r["_bind"],self.hex.isChecked())
+            catalog=self.main.catalog
+            value=catalog.present(r["_bind"],self.hex.isChecked(),r.get("_module"))
+            node=catalog.lookup(r["_bind"].oid,r.get("_module"))
+            if node and node.full_name in catalog.presentation_issues:
+                r.setdefault("_tips",{})["Value"]=render(catalog.presentation_issues[node.full_name])
+            return value
         if k=="OID" and self.symbol.isChecked():
             return r["Name"] or r["OID"]
         return r.get(k,"")
@@ -423,6 +452,8 @@ class Session(QWidget):
         device=self.form.device().validate()
         cat=self.main.catalog
         roots=[cat.resolve(part) for part in target.split(",")]
+        self.query_modules=[(root,part.strip().split("::",1)[0] if "::" in part else None)
+            for root,part in zip(roots,target.split(","))]
         values=[]
         if op=="SET":
             source=self.set_values if self.set_values and self.set_values[0][0]==target else [(target,"OCTET STRING","")]
@@ -431,12 +462,14 @@ class Session(QWidget):
                 return
             self.set_values=edited
             values=[(cat.resolve(oid),typ,val) for oid,typ,val in edited]
+            self.query_modules=[(root,str(text).split("::",1)[0] if "::" in str(text) else None)
+                for root,(text,_,_) in zip([v[0] for v in values],edited)]
             if not values:
                 raise ValueError(t('error.bind'))
             self.oid.setText(edited[0][0])
             target=edited[0][0]
         if op=="TABLE VIEW":
-            node,self.entry,self.columns=cat.table(roots[0])
+            node,self.entry,self.columns=cat.table(roots[0],self.query_modules[0][1])
             roots=[node.oid]
             self.table_oid=target
             self.table_title.setText(node.full_name)
@@ -448,8 +481,8 @@ class Session(QWidget):
                 self.save_table_header()
                 self.table_schema=schema
                 self.table.model.literal_columns=set(names)
-                self.table.model.replace([],["Index",*names])
-                self.table.widths(190,*[150 for _ in names])
+                self.table.model.replace([],["Index",*names,"Complete","Reason"])
+                self.table.widths(190,*[150 for _ in names],145,240)
                 if saved:=self.table_headers.get(schema):
                     self.table.view.horizontalHeader().restoreState(QByteArray.fromBase64(saved.encode()))
         if self.client and self.client.device!=device:
@@ -482,9 +515,24 @@ class Session(QWidget):
                     else:
                         collected=None
                 self.main.bridge.post(self.receive_page,serial,op,device,page,ms)
-            await client.execute(op,roots,deliver,values,request["non"],request["rep"])
-            return Snapshot.capture(device,op,roots,collected,request["timestamp"]) if collected is not None else None
-        def finish(snapshot,error):
+            problem=""
+            try:
+                result=await client.execute(op,roots,deliver,values,request["non"],request["rep"],
+                    self.main.state.get("walk_limit",100000),self.main.state.get("walk_seconds",900))
+            except (RequestError,asyncio.CancelledError) as exc:
+                if op not in ("WALK","BULK WALK","TABLE VIEW"):
+                    raise
+                result=getattr(exc,"result",OperationResult(len(collected or []),False,
+                    "cancelled" if isinstance(exc,asyncio.CancelledError) else "error"))
+                problem=t("status.stopped") if isinstance(exc,asyncio.CancelledError) else explain(exc)
+            snapshot=Snapshot.capture(device,op,roots,collected,request["timestamp"],result.complete,result.reason) if collected is not None else None
+            return snapshot,problem,result
+        def finish(value,error):
+            snapshot=None
+            result=None
+            if value is not None:
+                snapshot,problem,result=value
+                error=problem or error
             self.task=None
             if self.retired or self.main.closing:
                 return
@@ -495,18 +543,39 @@ class Session(QWidget):
                 self.auto.setChecked(False)
             ms=(time.monotonic()-self.started)*1000
             status=error or t("status.completed")
+            if op=="SET" and error and client.last_outcome=="not_sent":
+                status=t("set.not_sent",detail=error)
             summary=t("status.finish",status=status,count=self.run_count,seconds=ms/1000)
             bind(self.status,"setText",summary)
             self.add_log(summary)
+            complete=bool(result is not None and result.complete)
+            reason=result.reason if result is not None else "error"
+            for row_record in self.results.model.rows:
+                if row_record.get("_serial")==serial:
+                    row_record.update(Complete=t("walk.complete" if complete else "walk.partial"),Reason=t("walk.reason."+reason))
+            self.repaint_results()
             if op=="TABLE VIEW":
-                self.table.model.replace(list(self.table_data.values()))
+                for row_record in self.table_data.values():
+                    row_record.update(Complete=t("walk.complete" if complete else "walk.partial"),Reason=t("walk.reason."+reason))
+                self.table.model.replace([self.table_data[index] for index in sorted(self.table_data)])
                 bind(self.table_count,"setText",t("status.entries",count=len(self.table_data)))
             if snapshot is not None:
                 self.main.add_capture(snapshot)
             elif capture and not error:
                 self.add_log(t("diff.skipped"))
-            self.main.record({**request,"status":pack(status),"count":self.run_count,"elapsed":round(ms,2)})
+            self.main.record({**request,"status":pack(status),"count":self.run_count,"elapsed":round(ms,2),
+                "complete":complete,"reason":reason,
+                "retained":len(self.table_data) if op=="TABLE VIEW" else sum(r.get("_serial")==serial for r in self.results.model.rows),
+                "outcome":client.last_outcome if op=="SET" else "","attempts":client.monitor.set_attempts if op=="SET" else 0})
         self.task=self.main.bridge.submit(perform(),finish)
+
+    def read_back(self):
+        if self.task:
+            return
+        if self.set_values:
+            self.oid.setText(",".join(str(item[0]) for item in self.set_values))
+        self.execute("GET")
+        self.add_log(t("set.readback_note"))
 
     def receive_page(self,serial,op,device,page,ms):
         if self.retired or self.main.closing or serial!=self.serial:
@@ -515,23 +584,30 @@ class Session(QWidget):
         cat=self.main.catalog
         if op=="TABLE VIEW":
             for b in page:
-                node=cat.lookup(b.oid)
+                node=cat.lookup(b.oid,self.entry.module)
                 if node is None or node.oid not in self.column_map:
                     continue
                 suffix=b.oid[len(node.oid):]
                 if suffix not in self.table_data:
                     self.table_data[suffix]={"Index":cat.index_label(self.entry,suffix),"_tips":{"Index":dotted(suffix)},"_sort":{"Index":suffix}}
                 r=self.table_data[suffix]
-                r[node.name]=cat.present(b)
+                r[node.name]=cat.present(b,module=self.entry.module)
                 r["_tips"][node.name]=dotted(b.oid)
                 if b.number is not None:
                     r["_sort"][node.name]=b.number
         else:
             records=[]
-            for b in page:
+            for position,b in enumerate(page):
                 self.row_number+=1
+                query_index=position
+                if op=="GETBULK":
+                    n=min(self.non.value(),len(self.query_modules));r=len(self.query_modules)-n
+                    query_index=position if position<n else n+(position-n)%r if r else -1
+                if op in ("WALK","BULK WALK"):query_index=0
+                module=self.query_modules[query_index][1] if 0<=query_index<len(self.query_modules) else None
                 records.append({"Number":self.row_number,"Timestamp":stamp,"Device":f"{device.host}:{device.port}",
-                    "OID":dotted(b.oid),"Name":cat.label(b.oid),"Type":b.type,
+                    "OID":dotted(b.oid),"Name":cat.label(b.oid,module),"Type":b.type,
+                    "Complete":t("walk.partial"),"Reason":"","_serial":serial,"_module":module,
                     "Response Time":f"{ms:.1f} ms","Status":b.type if b.type in ("NoSuchObject","NoSuchInstance","EndOfMibView") else "OK",
                     "_bind":b,"_sort":{"OID":b.oid,"Response Time":ms,"Value":b.number if b.number is not None else b.value}})
             self.results.model.append(records,100000)

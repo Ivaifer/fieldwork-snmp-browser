@@ -1,6 +1,8 @@
 """One asyncio loop owns the sockets, engines, request caches and receiver."""
 from .i18n import t
 import asyncio
+import copy
+import ipaddress
 from dataclasses import dataclass
 import socket
 import time
@@ -11,7 +13,7 @@ from pysnmp.entity.rfc3413 import cmdgen, ntforg, ntfrcv
 from pysnmp.hlapi.v3arch import asyncio as snmp
 from pysnmp.hlapi.v3arch.asyncio.lcd import CommandGeneratorLcdConfigurator
 from pysnmp.proto.api import v2c
-from pysnmp.proto import errind, rfc1902 as smi
+from pysnmp.proto import errind, rfc1902 as smi, rfc1905 as errors
 
 from .diagnostics import Monitor, REPORTS
 from .domain import (
@@ -23,6 +25,31 @@ class RequestError(Exception):
     pass
 
 
+class OperationResult(int):
+    def __new__(cls, count, complete=True, reason="response"):
+        result=super().__new__(cls,count)
+        result.complete,result.reason=complete,reason
+        return result
+
+
+class IncompleteWalk(RequestError):
+    def __init__(self, count, reason, detail=""):
+        self.result=OperationResult(count,False,reason)
+        super().__init__(t("walk.incomplete",reason=t("walk.reason."+reason),detail=detail))
+
+
+def endpoint_key(address):
+    host=str(address[0])
+    host,_,zone=host.partition("%")
+    ip=ipaddress.ip_address(host)
+    scope=address[3] if len(address)>3 else 0
+    if zone and not scope:
+        scope=int(zone) if zone.isdecimal() else socket.if_nametoindex(zone)
+    if isinstance(ip,ipaddress.IPv6Address) and ip.ipv4_mapped:
+        ip=ip.ipv4_mapped
+    return ip,int(address[1]),scope if ip.version==6 and (ip.is_link_local or ip.is_multicast) else 0
+
+
 class ObservedTransport:
     """Bracket dispatcher delivery so the decrypted PDU and its UDP frame stay paired."""
     def send_message(self, data, address):
@@ -32,6 +59,10 @@ class ObservedTransport:
     def datagram_received(self, data, address):
         monitor = self.monitor
         frame = monitor.frame(data, self.local, address, False)
+        if getattr(self,"peer",None) is not None and endpoint_key(address)!=self.peer:
+            frame["issue"]="Discarded response from an unexpected UDP endpoint."
+            monitor.emit(frame)
+            return
         last_tx = monitor.started
         monitor.incoming, monitor.accepted, monitor.ack = frame, False, False
         before = [int(node.syntax) for node in self.usm_stats]
@@ -108,6 +139,7 @@ class Client:
         self.monitor = Monitor(trace, capture, device.redact)
         self.identity, self.boots = identity, boots
         self.engine = None
+        self.last_outcome="not_sent"
 
     async def open(self):
         if self.engine is not None:
@@ -123,7 +155,8 @@ class Client:
                 local[1] = 0
             engine = authoritative_engine(self.identity, self.boots)
             try:
-                await bind_engine(engine, family, tuple(local), self.monitor)
+                transport=await bind_engine(engine, family, tuple(local), self.monitor)
+                transport.peer=endpoint_key(remote)
                 target_cls = snmp.Udp6TransportTarget if family == socket.AF_INET6 else snmp.UdpTransportTarget
                 host=remote[0]
                 if family==socket.AF_INET6 and remote[3] and "%" not in host:
@@ -132,6 +165,10 @@ class Client:
                 self.context = self.device.context_data()
                 self.target_name, _ = CommandGeneratorLcdConfigurator().configure(
                     engine, self.device.credentials(), target, self.context.contextName)
+                write_target=copy.copy(target)
+                write_target.retries=self.device.set_retries
+                self.set_target_name,_=CommandGeneratorLcdConfigurator().configure(
+                    engine,self.device.credentials(),write_target,self.context.contextName)
             except BaseException:
                 engine.close_dispatcher()
                 raise
@@ -148,6 +185,8 @@ class Client:
             self.engine = None
 
     async def exchange(self, pdu, notification=False):
+        is_set=pdu.tagSet==v2c.SetRequestPDU.tagSet
+        self.last_outcome="not_sent"
         await self.open()
         future = asyncio.get_running_loop().create_future()
         self.monitor.begin_exchange()
@@ -158,27 +197,43 @@ class Client:
 
         sender = ntforg.NotificationOriginator() if notification else cmdgen.CommandGenerator()
         try:
-            handle = sender.send_pdu(self.engine, self.target_name, self.context.contextEngineId, self.context.contextName,
+            handle = sender.send_pdu(self.engine, self.set_target_name if is_set else self.target_name, self.context.contextEngineId, self.context.contextName,
                                      pdu, complete, None)
             if notification and handle is None:
                 return None
-            deadline = 5 + (self.device.retries+1) * self.device.timeout * (4 if self.device.version == "v3" else 1)
+            retries=self.device.set_retries if is_set else self.device.retries
+            deadline = 5 + (retries+1) * self.device.timeout * (4 if self.device.version == "v3" else 1)
             error, reply = await asyncio.wait_for(future, deadline)
         except TimeoutError:
             self.close()
+            if is_set and self.monitor.set_attempts:
+                raise self.unknown_set(t('error.deadline')) from None
             raise RequestError(t('error.deadline')) from None
         except asyncio.CancelledError:
             # Terminate the library's pending retry timers as well as our awaiter.
             self.close()
+            if is_set and self.monitor.set_attempts:
+                raise self.unknown_set(t("status.stopped")) from None
             raise
         except Exception as exc:
+            if is_set and self.monitor.set_attempts:
+                raise self.unknown_set(self.device.redact(str(exc))) from None
             raise RequestError(t("error.protocol",detail=self.device.redact(str(exc)))) from None
         if error:
+            if is_set and self.monitor.set_attempts:
+                raise self.unknown_set(self.monitor.last_problem or self.device.redact(str(error)))
             if error == errind.requestTimedOut:
                 detail = self.monitor.last_problem or t("error.check")
                 raise RequestError(t("error.timeout",host=self.device.host,port=self.device.port,detail=detail))
             raise RequestError(t("error.protocol",detail=self.device.redact(str(error))))
+        self.last_outcome="agent_error" if reply is not None and int(v2c.apiPDU.get_error_status(reply)) else "confirmed"
         return reply
+
+    def unknown_set(self,detail):
+        self.last_outcome="unknown"
+        error=RequestError(t("set.unknown",attempts=self.monitor.set_attempts,detail=detail))
+        error.outcome="unknown"
+        return error
 
     async def request(self, operation, bindings, non_repeaters=0, repetitions=25):
         if operation == "GETBULK" and self.device.version == "v1":
@@ -191,7 +246,7 @@ class Client:
         api = v2c.apiBulkPDU if operation == "GETBULK" else v2c.apiPDU
         api.set_defaults(pdu)
         if operation == "GETBULK":
-            if not 0 <= non_repeaters <= 65535 or not 1 <= repetitions <= 512:
+            if not 0 <= non_repeaters <= 65535 or not 0 <= repetitions <= 512:
                 raise ValueError(t('error.bulk_range'))
             api.set_non_repeaters(pdu, non_repeaters)
             api.set_max_repetitions(pdu, repetitions)
@@ -202,7 +257,10 @@ class Client:
         index = int(v2c.apiPDU.get_error_index(reply, muteErrors=True))
         return int(status), status.prettyPrint(), index, v2c.apiPDU.get_varbinds(reply), (time.monotonic()-start)*1000
 
-    async def execute(self, operation, roots, emit, values=(), non_repeaters=0, repetitions=25):
+    async def execute(self, operation, roots, emit, values=(), non_repeaters=0, repetitions=25,
+                      max_oids=100000,max_seconds=900):
+        if operation=="SET":
+            self.last_outcome="not_sent"
         walk = operation in ("WALK", "BULK WALK", "TABLE VIEW")
         if not roots or (walk and len(roots) != 1):
             raise ValueError(t('error.walk_root'))
@@ -211,35 +269,64 @@ class Client:
         op = operation
         if walk:
             op = "GETNEXT" if operation == "WALK" or (operation == "TABLE VIEW" and self.device.version == "v1") else "GETBULK"
+            if op=="GETBULK" and repetitions<1:
+                raise ValueError(t("walk.positive"))
+            if max_oids<1 or max_seconds<=0:
+                raise ValueError(t("walk.limits_invalid"))
         if operation == "SET":
             if not values:
                 raise ValueError(t('error.at_least_set'))
             bindings = [(oid, typed(kind, text, self.device.version)) for oid, kind, text in values]
         else:
             bindings = [(oid, v2c.Null("")) for oid in roots]
+        started=time.monotonic()
+        reason="response"
         while True:
-            status, message, index, response, elapsed = await self.request(op, bindings, 0 if walk else non_repeaters, repetitions)
+            try:
+                call=self.request(op, bindings, 0 if walk else non_repeaters, repetitions)
+                if walk:
+                    remaining=max_seconds-(time.monotonic()-started)
+                    status,message,index,response,elapsed=await asyncio.wait_for(call,max(.001,remaining))
+                else:
+                    status,message,index,response,elapsed=await call
+            except TimeoutError:
+                raise IncompleteWalk(total,"time_limit") from None
             if status:
                 if walk and self.device.version == "v1" and status == 2:
+                    reason="v1_end"
                     break
-                raise RequestError(t("error.pdu_index",status=message,index=index,oid=f" ({dotted(bindings[index-1][0])})" if 0 < index <= len(bindings) else ""))
+                if 0<index<=len(bindings):
+                    raise RequestError(t("error.pdu_index",status=message,index=index,oid=f" ({dotted(bindings[index-1][0])})"))
+                raise RequestError(t("error.pdu_general",status=message,index=index))
             page, ended = [], False
             for name, value in response:
                 oid = tuple(name)
                 if walk:
-                    if value.tagSet in END_TAGS or oid[:len(base)] != base:
+                    if value.tagSet==errors.EndOfMibView.tagSet or oid[:len(base)] != base:
                         ended = True
+                        reason="end_of_mib" if value.tagSet in END_TAGS else "subtree"
                         break
+                    if value.tagSet in END_TAGS:
+                        if page:
+                            emit(page,elapsed)
+                            total+=len(page)
+                        raise IncompleteWalk(total,"exception",value.prettyPrint())
                     if oid <= cursor:
                         if page:
                             emit(page, elapsed)
                         raise RequestError(t("error.order",oid=dotted(oid),previous=dotted(cursor)))
                     cursor = oid
                 page.append(Binding.from_wire(name, value))
+                if walk and total+len(page)>=max_oids:
+                    emit(page,elapsed)
+                    total+=len(page)
+                    raise IncompleteWalk(total,"oid_limit")
             if page:
                 emit(page, elapsed)
                 total += len(page)
-            if not walk or ended or not page:
+            if walk and not ended and not page:
+                raise IncompleteWalk(total,"empty")
+            if not walk or ended:
                 break
             bindings = [(cursor, v2c.Null(""))]
             try:
@@ -247,7 +334,7 @@ class Client:
             except asyncio.CancelledError:
                 self.close()
                 raise
-        return total
+        return OperationResult(total,True,reason)
 
     async def notify(self, kind, oid, uptime, values=(), agent="0.0.0.0", enterprise=""):
         if kind not in ("Trap", "Inform") or (self.device.version == "v1" and kind == "Inform"):

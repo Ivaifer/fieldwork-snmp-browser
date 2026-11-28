@@ -1,8 +1,10 @@
-# Fieldwork SNMP Browser
+# Fieldwork SNMP Browser 0.1.1
 
 Portable SNMP browser for Windows x64 with SNMPv1/v2c/v3, offline MIB management, Trap/Inform tools and English/Russian UI.
 
 [Download portable build](https://github.com/Ivaifer/fieldwork-snmp-browser/releases/latest) · [Build instructions](BUILD.md) · [Testing report](TESTING.md)
+
+[Проверка исправлений 0.1.1](docs/verification/v0.1.1/REPORT.md) · [Аудит RFC/MIB от 28.11.2026](docs/audit/REPORT.md): зафиксированы открытые дефекты и непроверенные аспекты версии v0.1.0, включая BER отрицательных INTEGER. Матрица и воспроизведения приведены в отчёте.
 
 Собственный код Fieldwork распространяется по лицензии MIT. Сторонние библиотеки и MIB распространяются на условиях их правообладателей. [MIT](LICENSE) · [Сторонние компоненты и уведомления](THIRD-PARTY.md)
 
@@ -10,7 +12,7 @@ Portable SNMP browser for Windows x64 with SNMPv1/v2c/v3, offline MIB management
 
 ## Запуск и первый GET
 
-1. Распакуйте **весь** архив `Fieldwork-windows-x64.zip` в доступную для записи папку. Запустите `Fieldwork/Fieldwork.exe`. Папка `_internal` должна находиться рядом с EXE.
+1. Распакуйте **весь** архив `Fieldwork-0.1.1-windows-x64.zip` в доступную для записи папку. Запустите `Fieldwork/Fieldwork.exe`. Папка `_internal` должна находиться рядом с EXE.
 2. На вкладке **Браузер MIB / MIB Browser** введите адрес своего устройства, порт и версию SNMP. Для v1/v2c укажите community, для v3 заполните открывшиеся поля пользователя USM.
 3. Оставьте исходный OID `1.3.6.1.2.1.1.1.0`, выберите **GET** и нажмите **Выполнить / Execute** или **F5**. В столбце значения появится ответ `sysDescr.0`. Для следующего запроса достаточно изменить OID и нажать Enter в его поле.
 4. Для обхода системной группы введите `1.3.6.1.2.1.1` и выберите **WALK** или **BULK WALK**. Строки и счётчик обновляются во время обхода. **Esc** останавливает запрос.
@@ -113,3 +115,11 @@ Fieldwork хранит состояние в `FieldworkData/workspace.dat` ря�
 
 [Сборка из исходников](BUILD.md) · [Испытания](TESTING.md) · [Ограничения](LIMITATIONS.md) · [Библиотеки и лицензии](THIRD-PARTY.md) · [Английский интерфейс](docs/screenshots/browser-en.png)
 
+
+## Изменения 0.1.1
+
+Исправлены девять находок аудита: BER отрицательных INTEGER, проверка UDP endpoint, неизвестный исход SET, полнота WALK, конфликты OID, DISPLAY-HINT, conformance metadata, строгая проверка MIB и GETBULK с max-repetitions=0. [Отчёт и ограничения](docs/verification/v0.1.1/REPORT.md).
+
+SET по умолчанию отправляется без повторов. Отдельная настройка SET retries появляется при выборе SET; неизвестный исход сопровождается пояснением и действием проверки через GET. Неполные WALK сохраняются с признаком неполноты и не используются как доказательство удаления OID при сравнении. В MIB Manager и Settings доступны Strict/Compatibility; старые рабочие области сохраняют Compatibility, новые используют Strict. Выбор определения конфликтующего OID выполняется в MIB Manager и сохраняется.
+
+Перед миграцией старого workspace автоматически сохраняется зашифрованная копия workspace.v0.backup.dat. Для обновления можно заменить файлы приложения, сохранив FieldworkData. Новые снимки имеют версию формата 2; при чтении старого WALK-снимка без признака полноты она считается неизвестной.

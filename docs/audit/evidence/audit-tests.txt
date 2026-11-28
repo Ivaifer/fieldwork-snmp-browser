@@ -1,0 +1,30 @@
+test_F03_display_hint_is_applied (tests.audit_protocol.CodecAudit.test_F03_display_hint_is_applied) ... expected failure
+test_F04_oid_conflict_has_diagnostic (tests.audit_protocol.CodecAudit.test_F04_oid_conflict_has_diagnostic) ... expected failure
+test_F07_negative_integer_minimal_ber (tests.audit_protocol.CodecAudit.test_F07_negative_integer_minimal_ber) ... expected failure
+test_F08_capabilities_supports_is_preserved (tests.audit_protocol.CodecAudit.test_F08_capabilities_supports_is_preserved) ... expected failure
+test_F09_reversed_range_is_diagnosed (tests.audit_protocol.CodecAudit.test_F09_reversed_range_is_diagnosed) ... expected failure
+test_ambiguous_names_are_rejected (tests.audit_protocol.CodecAudit.test_ambiguous_names_are_rejected) ... ok
+test_ber_limits_and_binary (tests.audit_protocol.CodecAudit.test_ber_limits_and_binary) ... ok
+test_custom_mib_metadata_constraints_and_conformance_headers (tests.audit_protocol.CodecAudit.test_custom_mib_metadata_constraints_and_conformance_headers) ... ok
+test_mib_metadata_and_tc_base (tests.audit_protocol.CodecAudit.test_mib_metadata_and_tc_base) ... ok
+test_oid_long_form_length_and_large_subidentifier (tests.audit_protocol.CodecAudit.test_oid_long_form_length_and_large_subidentifier) ... ok
+test_F01_bulk_zero_repetitions (tests.audit_protocol.ProtocolAudit.test_F01_bulk_zero_repetitions) ... expected failure
+test_F02_set_lost_reply_has_unknown_outcome (tests.audit_protocol.ProtocolAudit.test_F02_set_lost_reply_has_unknown_outcome) ... expected failure
+test_F05_empty_walk_is_not_reported_complete (tests.audit_protocol.ProtocolAudit.test_F05_empty_walk_is_not_reported_complete) ... expected failure
+test_F06_unexpected_source_is_discarded (tests.audit_protocol.ProtocolAudit.test_F06_unexpected_source_is_discarded) ... expected failure
+test_F07_negative_integer_independent_decoder (tests.audit_protocol.ProtocolAudit.test_F07_negative_integer_independent_decoder) ... expected failure
+test_error_status_index_and_too_big (tests.audit_protocol.ProtocolAudit.test_error_status_index_and_too_big) ... ok
+test_get_exceptions_are_distinct (tests.audit_protocol.ProtocolAudit.test_get_exceptions_are_distinct) ... ok
+test_loss_duplicate_reorder_late_and_parallel (tests.audit_protocol.ProtocolAudit.test_loss_duplicate_reorder_late_and_parallel) ... ok
+test_malformed_receiver_flood_then_inform (tests.audit_protocol.ProtocolAudit.test_malformed_receiver_flood_then_inform) ... ok
+test_notification_wire_order_ack_and_authority (tests.audit_protocol.ProtocolAudit.test_notification_wire_order_ack_and_authority) ... ok
+test_short_bulk_multiple_columns (tests.audit_protocol.ProtocolAudit.test_short_bulk_multiple_columns) ... ok
+test_snmp4j_independent_client_and_counter64 (tests.audit_protocol.ProtocolAudit.test_snmp4j_independent_client_and_counter64) ... ok
+test_v1_missing_is_pdu_error (tests.audit_protocol.ProtocolAudit.test_v1_missing_is_pdu_error) ... ok
+test_walk_bounds_and_bad_order (tests.audit_protocol.ProtocolAudit.test_walk_bounds_and_bad_order) ... ok
+test_wrong_ids_community_and_malformed_then_valid (tests.audit_protocol.ProtocolAudit.test_wrong_ids_community_and_malformed_then_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 16.775s
+
+OK (expected failures=10)

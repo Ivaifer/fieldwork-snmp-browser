@@ -9,6 +9,7 @@ from pathlib import Path
 import tempfile
 
 MAGIC = b"FWS1"
+STATE_SCHEMA=2
 class Blob(ct.Structure):
     _fields_ = [("size", wintypes.DWORD), ("data", ct.POINTER(ct.c_ubyte))]
 
@@ -61,10 +62,29 @@ class StateStore:
         blob = self.path.read_bytes()
         if not blob.startswith(MAGIC):
             raise ValueError(t('error.state'))
-        return json.loads(dpapi(blob[len(MAGIC):], False))
+        data=json.loads(dpapi(blob[len(MAGIC):], False))
+        if not isinstance(data,dict) or ("mib_library" in data and not isinstance(data["mib_library"],dict)):
+            raise ValueError(t("error.state"))
+        version=data.get("schema_version",0)
+        if type(version) is not int or not 0<=version<=STATE_SCHEMA:
+            raise ValueError(t("error.state_version"))
+        if version<STATE_SCHEMA:
+            backup=self.root/f"workspace.v{version}.backup.dat"
+            if not backup.exists():atomic_write(backup,blob)
+            def migrate(value):
+                if isinstance(value,dict):
+                    if "host" in value and "version" in value and "community" in value:
+                        value.setdefault("set_retries",0)
+                    for item in value.values():migrate(item)
+                elif isinstance(value,list):
+                    for item in value:migrate(item)
+            migrate(data)
+            if "mib_library" in data:data["mib_library"].setdefault("validation","compatibility")
+            data["schema_version"]=STATE_SCHEMA
+        return data
 
     def save(self, data):
-        atomic_write(self.path, MAGIC + dpapi(json.dumps(data, ensure_ascii=False).encode("utf-8"), True))
+        atomic_write(self.path, MAGIC + dpapi(json.dumps({**data,"schema_version":STATE_SCHEMA}, ensure_ascii=False).encode("utf-8"), True))
 
 
 def export_profiles(path, profiles, include_secrets):
