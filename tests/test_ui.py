@@ -1,0 +1,395 @@
+"""Qt controls exercise the production request path against a separate SNMP4J process."""
+import os
+os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
+import json
+from pathlib import Path
+import string
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QFontDatabase
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication,QLabel,QPushButton, QWidget
+from fieldwork import i18n
+from fieldwork.domain import Device
+from fieldwork.storage import StateStore
+from fieldwork.window import Window
+from tests.peer import Peer,compile_peer
+
+APP=None
+
+
+def application():
+    global APP
+    if APP is None:
+        APP=QApplication.instance() or QApplication([])
+        if APP.platformName()=="offscreen":
+            for name in ("segoeui.ttf","segoeuib.ttf","seguisb.ttf","consola.ttf","consolab.ttf"):
+                QFontDatabase.addApplicationFont(str(Path(os.environ["WINDIR"])/"Fonts"/name))
+        APP.setStyle("Fusion")
+    return APP
+
+
+def wait(predicate,timeout=12):
+    app=application()
+    end=time.monotonic()+timeout
+    while not predicate():
+        app.processEvents()
+        if time.monotonic()>end:
+            raise AssertionError("Timed out waiting for UI operation")
+        time.sleep(.01)
+    app.processEvents()
+
+
+class UiTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        application()
+        compile_peer()
+        cls.peer=Peer(count=20000)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.peer.close()
+
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.store=StateStore(self.tmp.name)
+        self.w=Window(self.store,{"language":"en"})
+        self.w.resize(1550,1000)
+        self.w.show()
+        application().processEvents()
+
+    def tearDown(self):
+        self.w.close()
+        application().processEvents()
+        self.w.deleteLater()
+        self.tmp.cleanup()
+        i18n.set_language("en")
+
+    def test_live_language_mid_walk_and_restart(self):
+        w=self.w
+        s=w.session()
+        s.form.port.setValue(self.peer.port)
+        s.oid.setText("1.3.6.1.4.1.8072.9999.1")
+        s.op.setCurrentText("WALK")
+        QTest.mouseClick(s.go,Qt.MouseButton.LeftButton)
+        wait(lambda:s.run_count>=2)
+        w.navigate(5)
+        index=w.settings.language.findData("ru")
+        w.settings.language.setCurrentIndex(index)
+        w.settings.language.activated.emit(index)
+        self.assertEqual(w.nav.tabText(5),"Настройки")
+        self.assertEqual(s.go.text(),"Выполнить")
+        self.assertEqual(w.diag.pages.tabText(1),"Журнал пакетов")
+        self.assertEqual(s.results.model.headerData(4,Qt.Orientation.Horizontal),"Имя")
+        self.assertTrue(s.task)
+        w.navigate(0)
+        QTest.mouseClick(s.halt,Qt.MouseButton.LeftButton)
+        wait(lambda:s.task is None)
+        self.assertIn("Остановлено",s.status.text())
+        self.assertEqual(w.captures,[])
+        s.oid.setText("SNMPv2-MIB::sysDescr.0")
+        s.op.setCurrentText("GET")
+        QTest.mouseClick(s.go,Qt.MouseButton.LeftButton)
+        wait(lambda:s.task is None)
+        self.assertIn("SNMP4J",s.results.model.rows[-1]["_bind"].value)
+        self.assertIn("SNMPv2-MIB::sysDescr",s.results.model.rows[-1]["Name"])
+        w.save()
+        state=self.store.load()
+        self.assertEqual(state["language"],"ru")
+        other=Window(self.store,state)
+        try:
+            self.assertEqual(other.session().go.text(),"Выполнить")
+            self.assertEqual(other.session().form.port.value(),self.peer.port)
+            other.change_language("en")
+            self.assertEqual(other.session().go.text(),"Execute")
+            self.assertIn("Completed",other.diag.requests.model.value(other.diag.requests.model.rows[0],"Status"))
+        finally:
+            other.close()
+
+    def test_table_refresh_sparse_cells_numeric_without_mibs(self):
+        w=self.w
+        s=w.session()
+        s.form.port.setValue(self.peer.port)
+        w.navigate(1)
+        s.go.click()
+        wait(lambda:s.task is None)
+        rows=s.table.model.rows
+        self.assertEqual(len(rows),4,s.status.text())
+        self.assertEqual(rows[0]["ifType"],"ethernetCsmacd (6)")
+        self.assertNotIn("ifOperStatus",rows[2])
+        self.assertEqual(rows[2]["_tips"]["ifDescr"],"1.3.6.1.2.1.2.2.1.2.3")
+        s.table.view.setColumnWidth(1,227)
+        s.interval.setValue(1)
+        s.auto.setChecked(True)
+        wait(lambda:len(w.history)>=2)
+        s.auto.setChecked(False)
+        self.assertFalse(s.refresh.isActive())
+        self.assertEqual(s.table.view.columnWidth(1),227)
+        w.navigate(0)
+        w.standard_mibs=False
+        w.apply_catalog_filters()
+        self.assertFalse(w.catalog.nodes)
+        s.oid.setText("1.3.6.1.2.1.1.1.0")
+        s.op.setCurrentText("GET")
+        s.go.click()
+        wait(lambda:s.task is None)
+        self.assertEqual(s.results.model.rows[-1]["Name"],"")
+
+    def test_oid_bookmarks_menu_and_encrypted_restart(self):
+        s=self.w.session()
+        s.oid.setText("SNMPv2-MIB::sysDescr.0")
+        s.build_tools()
+        menu=s.tools_menu.actions()[0].menu()
+        with patch("fieldwork.browser.QInputDialog.getText",return_value=("Rack description",True)):
+            menu.actions()[0].trigger()
+        number="1.3.6.1.2.1.1.1.0"
+        self.assertEqual(self.store.load()["bookmarks"][number],"Rack description")
+        s.oid.clear()
+        s.build_tools()
+        s.tools_menu.actions()[0].menu().actions()[-1].trigger()
+        self.assertEqual(s.oid.text(),number)
+        other=Window(self.store,self.store.load())
+        try:
+            other.change_language("ru")
+            tab=other.session()
+            tab.build_tools()
+            menu=tab.tools_menu.actions()[0].menu()
+            self.assertIn("Заклад",menu.title())
+            self.assertIn("Rack description",menu.actions()[-1].text())
+            menu.actions()[1].trigger()
+            self.assertEqual(self.store.load()["bookmarks"],{})
+        finally:
+            other.close()
+
+    def test_live_oid_poll_chart_language_and_stop(self):
+        peer=Peer()
+        try:
+            peer.sample(920,1000,50)
+            s=self.w.session()
+            s.form.port.setValue(peer.port)
+            oid="1.3.6.1.2.1.2.2.1.10.1"
+            poll=s.open_poll(oid)
+            poll.interval.setValue(1)
+            poll.start.click()
+            wait(lambda:len(poll.grid.model.rows)==1)
+            self.assertEqual(poll.grid.model.rows[0]["_number"],920)
+            peer.sample(1040,1100,50)
+            self.w.change_language("ru")
+            self.assertEqual(poll.windowTitle(),str(i18n.t("poll.title")))
+            self.assertEqual(poll.grid.model.headerData(3,Qt.Orientation.Horizontal),str(i18n.t("col.rate")))
+            s2=self.w.new_session()
+            s2.form.port.setValue(self.peer.port)
+            s2.go.click()
+            wait(lambda:s2.task is None)
+            self.assertGreater(s2.run_count,0)
+            wait(lambda:len(poll.grid.model.rows)>=2)
+            a,b=poll.grid.model.rows[:2]
+            self.assertAlmostEqual(b["_rate"]*(b["_at"]-a["_at"]),120)
+            poll.mode.setCurrentIndex(1)
+            self.assertFalse(poll.chart.grab().isNull())
+            peer.sample(2,1200,1199)
+            wait(lambda:len(poll.grid.model.rows)>=3)
+            last=poll.grid.model.rows[2]
+            self.assertIsNone(last["_rate"])
+            self.assertTrue(last["_break"])
+            self.assertEqual(last["Type"],"Counter32")
+            poll.stop.click()
+            count=len(poll.grid.model.rows)
+            QTest.qWait(1150)
+            self.assertEqual(len(poll.grid.model.rows),count)
+            self.w.change_language("en")
+            self.assertEqual(poll.grid.model.value(last,"Status"),str(i18n.t("poll.discontinuity")))
+            poll.close()
+            self.w.save()
+            self.assertEqual(self.store.load()["sessions"][0]["poll_settings"]["interval"],1)
+            s.open_poll("1.3.6.1.2.1.1.1.0")
+            self.assertFalse(poll.grid.model.rows)
+            poll.start.click()
+            wait(lambda:bool(poll.grid.model.rows))
+            self.assertIn("SNMP4J",poll.grid.model.rows[0]["Value"])
+            self.assertIsNone(poll.grid.model.rows[0]["_number"])
+            poll.close()
+        finally:
+            peer.close()
+
+    def test_compare_walks_and_two_live_connections(self):
+        peer=Peer()
+        peer2=Peer()
+        try:
+            peer.sample(100,1000,0)
+            peer2.sample(125,1000,0)
+            s=self.w.session()
+            s.form.port.setValue(peer.port)
+            for op in ("WALK","BULK WALK"):
+                if op=="BULK WALK":
+                    comp=self.w.open_comparison()
+                    peer.sample(150,1100,0)
+                s.oid.setText("1.3.6.1.2.1.2.2.1.10")
+                s.op.setCurrentText(op)
+                s.go.click()
+                wait(lambda:s.task is None)
+            self.assertEqual(len(self.w.captures),2)
+            self.assertIsNot(comp.left.currentData(),comp.right.currentData())
+            comp.go.click()
+            wait(lambda:comp.task is None)
+            self.assertEqual(len(comp.rows),4)
+            self.assertEqual(len(comp.grid.model.rows),1)
+            delta=comp.grid.model.rows[0]
+            self.assertEqual((delta["Left value"],delta["Right value"]),("100","150"))
+            comp.only.setChecked(False)
+            self.assertEqual(len(comp.grid.model.rows),4)
+            self.w.change_language("ru")
+            self.assertIn("Изменено 1",comp.status.text())
+            self.assertEqual(comp.grid.model.value(delta,"Status"),"Изменено")
+            file=Path(self.tmp.name)/"walk.fwsnap"
+            with patch("fieldwork.comparison.QFileDialog.getSaveFileName",return_value=(str(file),"")):
+                comp.save_file(comp.right)
+                wait(lambda:comp.task is None)
+            self.assertTrue(file.exists())
+            with patch("fieldwork.comparison.QFileDialog.getOpenFileName",return_value=(str(file),"")):
+                comp.open_file()
+                wait(lambda:comp.task is None)
+            comp.go.click()
+            wait(lambda:comp.task is None)
+            self.assertEqual(sum(r["_kind"]=="changed" for r in comp.rows),1)
+            s2=self.w.new_session()
+            s2.form.port.setValue(peer2.port)
+            comp.prepare()
+            comp.mode.setCurrentIndex(1)
+            comp.first_device.setCurrentIndex(0)
+            comp.second_device.setCurrentIndex(1)
+            comp.oid.setText("1.3.6.1.2.1.2.2.1.10.1, 1.3.6.1.2.1.1.5.0")
+            comp.go.click()
+            wait(lambda:comp.task is None)
+            self.assertEqual(len(comp.rows),2)
+            delta=next(r for r in comp.rows if r["_kind"]=="changed")
+            self.assertEqual((delta["Left value"],delta["Right value"]),("150","125"))
+            self.assertEqual(self.w.captures[-1].device,f"127.0.0.1:{peer2.port}")
+            self.assertEqual(self.w.captures[-2].device,f"127.0.0.1:{peer.port}")
+            self.w.close_session(1)
+            self.assertIsNone(comp.second_device.currentData())
+        finally:
+            peer2.close()
+            peer.close()
+
+    def test_cancel_poll_and_comparison_and_recover_after_error(self):
+        s=self.w.session()
+        s.form.port.setValue(self.peer.port)
+        poll=s.open_poll("1.3.6.1.2.1.99.99.0")
+        poll.start.click()
+        wait(lambda:bool(poll.grid.model.rows))
+        self.assertIsNone(poll.grid.model.rows[0]["_number"])
+        self.assertIn("NoSuchInstance",str(poll.grid.model.rows[0]["Status"]))
+        poll.stop.click()
+        poll.oid.setText("1.3.6.1.2.1.1.1.0")
+        poll.start.click()
+        wait(lambda:bool(poll.grid.model.rows))
+        self.assertIn("SNMP4J",poll.grid.model.rows[0]["Value"])
+        poll.close()
+        other=self.w.new_session()
+        other.form.port.setValue(9)
+        comp=self.w.open_comparison()
+        comp.mode.setCurrentIndex(1)
+        comp.first_device.setCurrentIndex(0)
+        comp.second_device.setCurrentIndex(1)
+        comp.oid.setText("1.3.6.1.2.1.1.1.0")
+        comp.go.click()
+        self.assertIsNotNone(comp.task)
+        comp.stop.click()
+        QTest.qWait(250)
+        self.assertFalse(comp.rows)
+        self.assertEqual(self.w.captures,[])
+        other.form.port.setValue(self.peer.port)
+        comp.go.click()
+        wait(lambda:comp.task is None)
+        self.assertEqual([r["_kind"] for r in comp.rows],["equal"])
+        self.w.close_session(1)
+
+    def test_resources_and_defaults(self):
+        self.assertEqual(set(i18n.CATALOGS["en"]),set(i18n.CATALOGS["ru"]))
+        for key,text in i18n.CATALOGS["en"].items():
+            fields=lambda s:{v for _,v,_,_ in string.Formatter().parse(s) if v}
+            self.assertEqual(fields(text),fields(i18n.CATALOGS["ru"][key]),key)
+        with patch("ctypes.windll.kernel32.GetUserDefaultUILanguage",return_value=0x0419):
+            self.assertEqual(i18n.system_language(),"ru")
+        with patch("ctypes.windll.kernel32.GetUserDefaultUILanguage",return_value=0x0411):
+            self.assertEqual(i18n.system_language(),"en")
+        with tempfile.TemporaryDirectory() as directory:
+            store=StateStore(directory)
+            with patch("fieldwork.window.system_language",return_value="ru"):
+                first=Window(store,{})
+                first.close()
+            self.assertEqual(store.load()["language"],"ru")
+            with patch("fieldwork.window.system_language",return_value="en"):
+                restored=Window(store,store.load())
+                try:
+                    self.assertEqual(restored.session().go.text(),"Выполнить")
+                finally:
+                    restored.close()
+        self.w.change_language("ru")
+        self.w.session().form.version.setCurrentText("v3")
+        self.w.session().form.level.setCurrentText("authPriv")
+        self.w.session().form.username.setText("reader")
+        self.w.session().form.auth.setCurrentIndex(self.w.session().form.auth.findData("MD5 (legacy)"))
+        self.assertIn("устар.",self.w.session().form.auth.currentText())
+        self.assertEqual(self.w.session().form.device().auth,"MD5 (legacy)")
+        with self.assertRaisesRegex(ValueError,"пароль"):
+            self.w.session().form.device().validate()
+
+    def test_virtual_grid_receives_20000_live_values(self):
+        s=self.w.session()
+        s.form.port.setValue(self.peer.port)
+        s.rep.setValue(128)
+        s.op.setCurrentText("BULK WALK")
+        s.oid.setText("1.3.6.1.4.1.8072.9999.1")
+        s.go.click()
+        wait(lambda:s.run_count>0)
+        s.filter.setText("Counter64")
+        wait(lambda:s.task is None,90)
+        self.assertEqual(s.results.proxy.rowCount(),20000)
+        s.results.view.scrollToBottom()
+        last=s.results.model.rows[-1]
+        self.assertEqual(last["_bind"].number,20000*10000000001)
+        self.assertEqual(s.run_count,20000)
+
+    def test_receiver_sender_controls_and_template(self):
+        from dataclasses import asdict
+        from unittest.mock import patch
+        import socket
+        w=self.w
+        with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as probe:
+            probe.bind(("127.0.0.1",0))
+            port=probe.getsockname()[1]
+        r=w.receiver
+        r.address.setCurrentText("127.0.0.1")
+        r.port.setValue(port)
+        r.start.click()
+        wait(lambda:r.stop.isEnabled())
+        w.navigate(3)
+        sender=w.sender
+        sender.form.port.setValue(port)
+        sender.kind.setCurrentText("Inform")
+        sender.times.setValue(2)
+        sender.delay.setValue(.1)
+        sender.editor.add("1.3.6.1.2.1.1.5.0","OCTET STRING","network test")
+        with patch("fieldwork.notifications.QInputDialog.getText",return_value=("rack alert",True)):
+            sender.save_template()
+        sender.oid.clear()
+        sender.load_template(sender.templates.findText("rack alert"))
+        self.assertTrue(sender.oid.text())
+        sender.go.click()
+        wait(lambda:sender.task is None and r.grid.model.rowCount()==2)
+        self.assertEqual(r.totals,[2,0,2])
+        self.assertEqual([str(x["Status"]) for x in sender.output.model.rows],["Acknowledged","Acknowledged"])
+        r.filters[-1].setText("unmatched-test")
+        self.assertEqual(r.grid.model.rowCount(),0)
+        r.filters[-1].setText("network test")
+        self.assertEqual(r.grid.model.rowCount(),2)
+        r.stop.click()
+        self.assertTrue(r.start.isEnabled())
+

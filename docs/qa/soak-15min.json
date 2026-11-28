@@ -1,0 +1,8 @@
+{
+  "requests": 19356,
+  "bindings": 135492,
+  "informs": 2151,
+  "acknowledged": 2151,
+  "elapsed_seconds": 900.09,
+  "retained_frames": 1500
+}

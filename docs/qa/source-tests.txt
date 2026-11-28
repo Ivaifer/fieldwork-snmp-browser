@@ -1,0 +1,19 @@
+test_composite_indices (tests.test_core.CoreTests.test_composite_indices) ... ok
+test_csv_json_and_txt_roundtrip (tests.test_core.CoreTests.test_csv_json_and_txt_roundtrip) ... ok
+test_dpapi_and_transportable_profiles (tests.test_core.CoreTests.test_dpapi_and_transportable_profiles) ... ok
+test_engine_changes_and_duplicates (tests.test_core.CoreTests.test_engine_changes_and_duplicates) ... ok
+test_offline_dependencies_errors_and_cache (tests.test_core.CoreTests.test_offline_dependencies_errors_and_cache) ... ok
+test_raw_capture_pcap_and_redaction (tests.test_core.CoreTests.test_raw_capture_pcap_and_redaction) ... ok
+test_standard_smi1_smi2_table_and_numeric_only (tests.test_core.CoreTests.test_standard_smi1_smi2_table_and_numeric_only) ... ok
+test_types_and_bounds (tests.test_core.CoreTests.test_types_and_bounds) ... ok
+test_counter64_precision_and_single_rollover (tests.test_observations.ObservationTests.test_counter64_precision_and_single_rollover) ... ok
+test_diff_twenty_thousand_typed_observations (tests.test_observations.ObservationTests.test_diff_twenty_thousand_typed_observations) ... ok
+test_no_rate_across_failures_resets_or_missing_continuity (tests.test_observations.ObservationTests.test_no_rate_across_failures_resets_or_missing_continuity) ... ok
+test_save_and_load_protected_snapshots (tests.test_observations.ObservationTests.test_save_and_load_protected_snapshots) ... ok
+test_snmp4j_poll_v1_fallback_and_v2_continuity (tests.test_observations.ObservationTests.test_snmp4j_poll_v1_fallback_and_v2_continuity) ... ok
+test_typed_snapshot_diff_orders_numerically_and_distinguishes_raw_bytes (tests.test_observations.ObservationTests.test_typed_snapshot_diff_orders_numerically_and_distinguishes_raw_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.666s
+
+OK

@@ -1,0 +1,194 @@
+[
+  {
+    "dpr": 1.0,
+    "language": "ru",
+    "font_dip": [
+      15,
+      16,
+      20,
+      24
+    ],
+    "pages": 6,
+    "extra_views": [
+      "packets",
+      "engines",
+      "MIB Manager",
+      "USM",
+      "SET",
+      "Polling",
+      "Compare snapshots",
+      "Compare connections",
+      "MIB directories",
+      "MIB confirmation"
+    ],
+    "issues": []
+  },
+  {
+    "dpr": 1.0,
+    "language": "en",
+    "font_dip": [
+      15,
+      16,
+      20,
+      24
+    ],
+    "pages": 6,
+    "extra_views": [
+      "packets",
+      "engines",
+      "MIB Manager",
+      "USM",
+      "SET",
+      "Polling",
+      "Compare snapshots",
+      "Compare connections",
+      "MIB directories",
+      "MIB confirmation"
+    ],
+    "issues": []
+  },
+  {
+    "dpr": 1.25,
+    "language": "ru",
+    "font_dip": [
+      15,
+      16,
+      20,
+      24
+    ],
+    "pages": 6,
+    "extra_views": [
+      "packets",
+      "engines",
+      "MIB Manager",
+      "USM",
+      "SET",
+      "Polling",
+      "Compare snapshots",
+      "Compare connections",
+      "MIB directories",
+      "MIB confirmation"
+    ],
+    "issues": []
+  },
+  {
+    "dpr": 1.25,
+    "language": "en",
+    "font_dip": [
+      15,
+      16,
+      20,
+      24
+    ],
+    "pages": 6,
+    "extra_views": [
+      "packets",
+      "engines",
+      "MIB Manager",
+      "USM",
+      "SET",
+      "Polling",
+      "Compare snapshots",
+      "Compare connections",
+      "MIB directories",
+      "MIB confirmation"
+    ],
+    "issues": []
+  },
+  {
+    "dpr": 1.5,
+    "language": "ru",
+    "font_dip": [
+      15,
+      16,
+      20,
+      24
+    ],
+    "pages": 6,
+    "extra_views": [
+      "packets",
+      "engines",
+      "MIB Manager",
+      "USM",
+      "SET",
+      "Polling",
+      "Compare snapshots",
+      "Compare connections",
+      "MIB directories",
+      "MIB confirmation"
+    ],
+    "issues": []
+  },
+  {
+    "dpr": 1.5,
+    "language": "en",
+    "font_dip": [
+      15,
+      16,
+      20,
+      24
+    ],
+    "pages": 6,
+    "extra_views": [
+      "packets",
+      "engines",
+      "MIB Manager",
+      "USM",
+      "SET",
+      "Polling",
+      "Compare snapshots",
+      "Compare connections",
+      "MIB directories",
+      "MIB confirmation"
+    ],
+    "issues": []
+  },
+  {
+    "dpr": 2.0,
+    "language": "ru",
+    "font_dip": [
+      15,
+      16,
+      20,
+      24
+    ],
+    "pages": 6,
+    "extra_views": [
+      "packets",
+      "engines",
+      "MIB Manager",
+      "USM",
+      "SET",
+      "Polling",
+      "Compare snapshots",
+      "Compare connections",
+      "MIB directories",
+      "MIB confirmation"
+    ],
+    "issues": []
+  },
+  {
+    "dpr": 2.0,
+    "language": "en",
+    "font_dip": [
+      15,
+      16,
+      20,
+      24
+    ],
+    "pages": 6,
+    "extra_views": [
+      "packets",
+      "engines",
+      "MIB Manager",
+      "USM",
+      "SET",
+      "Polling",
+      "Compare snapshots",
+      "Compare connections",
+      "MIB directories",
+      "MIB confirmation"
+    ],
+    "issues": []
+  }
+]

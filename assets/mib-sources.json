@@ -1,0 +1,577 @@
+{
+  "AGENTX-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/AGENTX-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "63d1dc9e8033c7ed1c575990d9a28bb00ebbdedfc55b70a173f0e13f3e0263db"
+  },
+  "BRIDGE-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/BRIDGE-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "1e18de882086fca7be165e367d3b8e141379f5181fcaa3af0efe63f6710440da"
+  },
+  "DISMAN-EVENT-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/DISMAN-EVENT-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "cfd3844be03da97b2082d6b433f55d157f70f632bd3bdb269d60e4732c550c8a"
+  },
+  "DISMAN-EXPRESSION-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/DISMAN-EXPRESSION-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "2a10b4cdb2e01bb6d18b182ff1d97293a3fceb2576b3c651efea3db80a7df9b8"
+  },
+  "DISMAN-NSLOOKUP-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/DISMAN-NSLOOKUP-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "aa1270f62b484e3339be46cca161a86f7f457fc9b596534b1da47455d67b49f4"
+  },
+  "DISMAN-PING-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/DISMAN-PING-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "b895fea11da5a144a6f7e4634b2b8b492062146ad78b2e835dcca638e3855a54"
+  },
+  "DISMAN-SCHEDULE-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/DISMAN-SCHEDULE-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "48f9274278d5699ee23f8cec194692ac4b8bfaa3a1665e3b4ea2ecfe79c0c018"
+  },
+  "DISMAN-SCRIPT-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/DISMAN-SCRIPT-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "ba5e353ad92060a78361f05d3f603e9e5ea202218b61046a22b9b9346cc849e8"
+  },
+  "DISMAN-TRACEROUTE-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/DISMAN-TRACEROUTE-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "dc72a85acb0ea8390ce2af861bc153a5d688438b0cd9a4be44841be87eba8142"
+  },
+  "EtherLike-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/EtherLike-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "5873ed55dd3fa77fd26d4d22997290fe3a76769afe79489e4a44b63df5cfdfc3"
+  },
+  "HCNUM-TC": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/HCNUM-TC.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "c8d21522e37294169277cab9a9e6e0dae85ce2a106af3e64429ece8f35b6835c"
+  },
+  "HOST-RESOURCES-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/HOST-RESOURCES-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "0406b893dcfacc370a1ae04ccfe6ffdecb15f93e3377a1a5ded2bbde5d944165"
+  },
+  "HOST-RESOURCES-TYPES": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/HOST-RESOURCES-TYPES.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "be189dd823a76cd93bd26d7fe2e85672ac9f359121420339b7236f40896fbd0f"
+  },
+  "IANA-ADDRESS-FAMILY-NUMBERS-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/IANA-ADDRESS-FAMILY-NUMBERS-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "801a32eb53519658d74cb133b07935d693980af27d2450ce9217b8ab9b06b2d0"
+  },
+  "IANA-LANGUAGE-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/IANA-LANGUAGE-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "f20c9bc56da6392d99c38df56006a1c5ed7b9f8e06f1657db129e5ec524cb88c"
+  },
+  "IANA-RTPROTO-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/IANA-RTPROTO-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "8848bde6c0141fa6b63a16bc78b6484a15b66b55c80d1c76f8c3cff453b98b87"
+  },
+  "IANAifType-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/IANAifType-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "ab12e9414b91b401cc427702ef368a9c07dc5ff2f3c964a2897311fd625bbfdf"
+  },
+  "IF-INVERTED-STACK-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/IF-INVERTED-STACK-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "db6451e604e87d355f7ea77b8addc1a71252212022e4df7dcecb142500986cac"
+  },
+  "IF-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/IF-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "a41d2d0414bd6e1b3249257d0d035ea11554624c525b830f6910195b72b0c297"
+  },
+  "INET-ADDRESS-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/INET-ADDRESS-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "2cec7722aa39eb8facf105b26e93d0bce4ca9f097638c094b0a4f247c86843dc"
+  },
+  "IP-FORWARD-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/IP-FORWARD-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "6b55a19e712c0012cd2ac9813c5cddb10c93fdfa01e2e87c2c2fe14c41bd2a04"
+  },
+  "IP-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/IP-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "6a6ec284b2de6f21a4d090927dba474a131c777d1c0b5a80a57fe21a7dd4a3d3"
+  },
+  "IPV6-FLOW-LABEL-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/IPV6-FLOW-LABEL-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "d104ca2df5b3f71a827b6ad5b6d16e14afb4c36189e3a1ae6d400c340a9e8faa"
+  },
+  "IPV6-ICMP-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/IPV6-ICMP-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "76865966aa67074e6a854e84987da0b82f27ac02b59065d527fafad614f40c90"
+  },
+  "IPV6-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/IPV6-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "086657f4e08c24dcf4f4b182eba130a60d961c07e70b0638d2ec790c674207a8"
+  },
+  "IPV6-TC": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/IPV6-TC.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "4ce05d7b8acbe4d593b61fbe67690acd234065b09e95d659704de95a4e8c5621"
+  },
+  "IPV6-TCP-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/IPV6-TCP-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "19edbd363ae8954fd09a8be568a5959aae1eaa4a192859f45ce42977a356b2b8"
+  },
+  "IPV6-UDP-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/IPV6-UDP-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "8491681d1852ced04df5a27aa0db67481be52341e59d72f4716bb84271a82d6a"
+  },
+  "LM-SENSORS-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/LM-SENSORS-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "95026d904789871177203c83b0c7d164f930fba75df77acd60a21a15a6c61db2"
+  },
+  "MTA-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/MTA-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "71cd2de9fd771c0234603c98cd5dc544fe5fa288135bb1c1d4c308b1974a1801"
+  },
+  "NET-SNMP-AGENT-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/NET-SNMP-AGENT-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "028439714ce4774c7ec4fc03225249b185aa17a6920de5857f052b3eba5c1ad7"
+  },
+  "NET-SNMP-EXAMPLES-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/NET-SNMP-EXAMPLES-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "ebb99136429fc5e75208928333e9ec44437a63bedb396b807c53d0372f7b9099"
+  },
+  "NET-SNMP-EXTEND-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/NET-SNMP-EXTEND-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "ad05abc5ec39107a140d46e4e62e3fc0cf38eb26c1abe634fd7e9a7c7715e64e"
+  },
+  "NET-SNMP-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/NET-SNMP-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "b0460053145ec563a026ccc7e792ab9ebb370c6aab3d57a9f95f3964cdd9d399"
+  },
+  "NET-SNMP-MONITOR-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/NET-SNMP-MONITOR-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "a37b33bdf17f27b071880246b8889ee9fd84014443b1d2477ea942a1ea2587bc"
+  },
+  "NET-SNMP-PERIODIC-NOTIFY-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/NET-SNMP-PERIODIC-NOTIFY-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "f89bf9d0e8bc91ede16f1403b053d7b88ea49153925ab57eace87b9ad9e29007"
+  },
+  "NET-SNMP-SYSTEM-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/NET-SNMP-SYSTEM-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "5d85781828d215922fec813523de16c6d160db17edbca0c687153cdbd8ea97a7"
+  },
+  "NET-SNMP-TC": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/NET-SNMP-TC.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "bf111deffcc7c36262d2e47ff8fd7d49eee8a3f1bdad6236367660da6854a233"
+  },
+  "NET-SNMP-VACM-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/NET-SNMP-VACM-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "b484c6887ce4c06be4ae9c6365ea8b111d65ce2f8c1eb5c9b80f23762759a738"
+  },
+  "NETWORK-SERVICES-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/NETWORK-SERVICES-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "70c59fa73612b353afc41361da5c1af67931a9da579fcedcfe85bd4d63c15636"
+  },
+  "NOTIFICATION-LOG-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/NOTIFICATION-LOG-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "21d9fdfeb2c9a44954dfdcbe1aeb4749aea9a7ae971d32f5f666ba5495a1fa44"
+  },
+  "RFC-1215": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/RFC-1215.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "dbd38e3a42cb0b391e9dafa606a5ee11ff2dcdd4c6781cb42ae1cd6185bcc4e2"
+  },
+  "RFC1155-SMI": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/RFC1155-SMI.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "070e8c1cbcb015132d900cfd4f4c946bc14a873c9433483caf2f4ecfa007f72d"
+  },
+  "RFC1213-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/RFC1213-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "b21ec8c8f5a3169a07a54ad1f023e2fa56e6c38f43459a6e6029131f315a0f5f"
+  },
+  "RMON-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/RMON-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "dcb729079c88a3aa5e8bb4ab2890c388337794e0da95c6867bb69e45ff30c936"
+  },
+  "SCTP-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SCTP-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "7703537e4d02241cf39634a934956fb7cf55150b9273be00d7472cf960997a86"
+  },
+  "SMUX-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SMUX-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "698a9af6404e465905ab9d6f70979c688330db7596a95cb5a7803a985fbfcf02"
+  },
+  "SNMP-COMMUNITY-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMP-COMMUNITY-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "1078bd93301897aae9a903948690b6495f83ffe40b338b945534396dc3e7e2a2"
+  },
+  "SNMP-FRAMEWORK-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMP-FRAMEWORK-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "0b61ecae73be7eb8e7983f16ab8387f19574b671b9d53967e4058fb73ef7bcbb"
+  },
+  "SNMP-MPD-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMP-MPD-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "a0c422e1b95ae118af3501047fa0cade5d0e546a0e4cbb428a9910883f971834"
+  },
+  "SNMP-NOTIFICATION-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMP-NOTIFICATION-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "d077b79cf60c1496a29c76b16ca95c0077e301bb3409a06c6b91d237bb294e59"
+  },
+  "SNMP-PROXY-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMP-PROXY-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "e32347542654e4c3f02832ba137ccb093d6f723cfc4c1dfd0ec11482c8fa6404"
+  },
+  "SNMP-SSH-TM-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMP-SSH-TM-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "33bd82d8c5d1edde0743592564c40a3250d06e47d8e7be9df37998bd065914b8"
+  },
+  "SNMP-TARGET-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMP-TARGET-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "58551454d6f89f7d63a240505fee761550e7dc21ff4d3a77f6544066e58c5ff5"
+  },
+  "SNMP-TLS-TM-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMP-TLS-TM-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "52f53b879c2e1787c34045242a9a5d5ac87f21476a1423d2e9e9d08fff5e97e5"
+  },
+  "SNMP-TSM-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMP-TSM-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "8b6c954c8a4e84c622104e88fc3f430ca4529fa8f131acc21c347f963287ae82"
+  },
+  "SNMP-USER-BASED-SM-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMP-USER-BASED-SM-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "018e45be2956eae9129e3d93d183e37ef34c079dbe02557956606d2402dc75be"
+  },
+  "SNMP-USM-AES-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMP-USM-AES-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "504a08b07edf530d34189bf89193caeab0531af8166f2c58583b0b724b92ec12"
+  },
+  "SNMP-USM-DH-OBJECTS-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMP-USM-DH-OBJECTS-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "a03463894675087eec3a5c5a54f16ddfcd1ad0538c8aba968dd7149075b9af16"
+  },
+  "SNMP-USM-HMAC-SHA2-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMP-USM-HMAC-SHA2-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "80fca1c359f260da4fcdece21172a4321f0764694472f55a78976b659b05b618"
+  },
+  "SNMP-VIEW-BASED-ACM-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMP-VIEW-BASED-ACM-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "602ad67a3074135a6be3666059263db64d257dd655f827b138f7ba8a36eb2f54"
+  },
+  "SNMPv2-CONF": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMPv2-CONF.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "b3e90ba682e10c76f6de90e65a0013143f0ec531b0ed546b2b8aa5ad5c0001eb"
+  },
+  "SNMPv2-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMPv2-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "b4f8ef130f580b86d2b6bc890564e46100785f589431df76954e878a7b166e11"
+  },
+  "SNMPv2-SMI": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMPv2-SMI.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "ece2355fc8b6140af702f86d77bd3f7398d80375fc6278c3e30ff3a31b53e0b7"
+  },
+  "SNMPv2-TC": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMPv2-TC.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "c1379575e6a0ad25b2d7da68294153c1fd79750827376f2aa6323d072d73f0b8"
+  },
+  "SNMPv2-TM": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/SNMPv2-TM.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "43a11edec89a2879e72dd1476a8f209793c8b0ad335e8bacbb9cdd8228557be4"
+  },
+  "TCP-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/TCP-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "513be8f929389f20c6e203598e4b2a4e9b85a45fe6d4b816445bc143eeb2f6c6"
+  },
+  "TRANSPORT-ADDRESS-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/TRANSPORT-ADDRESS-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "ba8c4741986a0bd4eb5c37281fa869c4b5bdb1faa2179cf943fae372c7c3f5fe"
+  },
+  "TUNNEL-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/TUNNEL-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "f750f7653b30bf0b4dcbec5e5480ff873004b75ce5dde96768630fde86dd2084"
+  },
+  "UCD-DEMO-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/UCD-DEMO-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "beec022a6249db64b52a075583260a9533bc9410aacc0a10a8ee8d9b8e4010ff"
+  },
+  "UCD-DISKIO-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/UCD-DISKIO-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "8b21cceebb67846d9949bef85f1c884c391e8aac17fee8d52f5fd065a3804daf"
+  },
+  "UCD-DLMOD-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/UCD-DLMOD-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "dd338b316f49db70a54febdc3d62a3993644497dc83289bc8f45736e4d8f098a"
+  },
+  "UCD-IPFILTER-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/UCD-IPFILTER-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "b246f5fd93fc20f087dcbec67824c0cfd949cfa9698c08e3198becdb8d79bd8e"
+  },
+  "UCD-IPFWACC-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/UCD-IPFWACC-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "9d53b4077f2aba8fd3f40c7367526abcb1d25069fcfe1433d004b2afb9a20b09"
+  },
+  "UCD-SNMP-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/UCD-SNMP-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "7ee1e98fc2554475bf2c8fb11885e6eb8a54c2d55dc492bd9226723de26ff9fd"
+  },
+  "UDP-MIB": {
+    "source": "https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.4/mibs/UDP-MIB.txt",
+    "license": "Net-SNMP COPYING and original MIB notices",
+    "sha256": "cb2ca5e2dfef1b0b8828918e3424af6f9120c654cf10ab882e288f04cc6db374"
+  },
+  "INTEGRATED-SERVICES-GUARANTEED-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/INTEGRATED-SERVICES-GUARANTEED-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "8f1aa5c4098b09a190f970ef8231a389d11f7f10845b0031823fdc3111bf72ea"
+  },
+  "INTEGRATED-SERVICES-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/INTEGRATED-SERVICES-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "22e6a05aa39530ebf52f648e7771d7ace8513e4765a62b8b4a49358a647ec27d"
+  },
+  "RSVP-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/RSVP-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "d3018a03b0495daf051ba59f7bb842a429494687573c31dddfcf3312761cd4d9"
+  },
+  "DIFFSERV-DSCP-TC": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/DIFFSERV-DSCP-TC",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "8b2f0df9f3ac448a7a9f3d20897fde4509a8d78d5dcf4a2c01f419dab66e7e6a"
+  },
+  "DIFFSERV-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/DIFFSERV-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "7d4d38ff3a214b3f58444ae7027fc0a27d927d86c20ad3a18e843a78044865d8"
+  },
+  "MPLS-TE-STD-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/MPLS-TE-STD-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "3934d66d13c41f77822335c7d333b4dd27617fb71c5bcd4fa3253d0b46af4d05"
+  },
+  "MPLS-TC-STD-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/MPLS-TC-STD-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "1c528acc10b75c800d798e061a4b94ddfaceb688dd478b9c226327d1a50b42b0"
+  },
+  "MPLS-LSR-STD-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/MPLS-LSR-STD-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "8ba71b88b9de3907dc4e3ed462d06c9f1ef2e974012c79663618e8cc83349944"
+  },
+  "VRRP-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/VRRP-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "e4c940e5917a2193be4147dd8db3b5d238581f5d425c5b459894bbeb5ba4eb36"
+  },
+  "MAU-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/MAU-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "4665b2e0a6fce3d4f35df91c9414eeae475bc8146ca2ba6bbed2d8d5c3ee864c"
+  },
+  "IANA-MAU-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/iana/IANA-MAU-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "8a23b05984c0004b4d5f6fe8946a340e844d96f6f2eb92bf72ab40c4802955d4"
+  },
+  "IANA-PRINTER-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/iana/IANA-PRINTER-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "f651d868c9e26f9e4b8efd364a5617a374962f2ea120b2a88f78eac6be09e709"
+  },
+  "IANA-CHARSET-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/iana/IANA-CHARSET-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "14e59aa875992e189b239d891b65f86700ff158d92a4298948f7f5dd8438d93d"
+  },
+  "IANA-ENTITY-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/iana/IANA-ENTITY-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "b881872630f419b72e5558df53e96e8d0a91d8f739a14bb21bcfcf6a927617a4"
+  },
+  "SNMP-REPEATER-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/SNMP-REPEATER-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "b15d99654b52a3e1511be8611eedad9d7c0971607f8452418d7a3513b0fb99af"
+  },
+  "PerfHist-TC-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/PerfHist-TC-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "ca3810af711543e649dbbef9950965502bd208ac58f91c8dda392dbed0fa8838"
+  },
+  "Printer-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/Printer-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "974e9145573a4e4912d1e4008d6b471723b8f72f64b33966130420fb1887bf56"
+  },
+  "UPS-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/UPS-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "95296d79ace069cecf91b5fe69e85e987ee4fbbd67e36f930af0f370dcfd0511"
+  },
+  "POWER-ETHERNET-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/POWER-ETHERNET-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "55da60f6e7ef41c103ae4247a23eb5dc109c6610630f6b962c7a26a48c6fd714"
+  },
+  "TOKEN-RING-RMON-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/TOKEN-RING-RMON-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "830fb570bb284cd6d124dc77f2a458bbed70d461f16f7a687d871ebc137924ea"
+  },
+  "RFC1271-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/RFC1271-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "ba04a5788aa04670e976d84d2e4ffc95b017bafdb10fee8646c57d97f0b2e483"
+  },
+  "RMON2-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/RMON2-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "13ded5addbf2f54cece54c63ed6f34f5e0bfea6c09887a2bc5dce99916d43f8c"
+  },
+  "RIPv2-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/RIPv2-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "132d1635ebead99a17820e72268791cc4943d76595c9c9ef7b1618dd1f6e74f0"
+  },
+  "OSPF-TRAP-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/OSPF-TRAP-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "ef4b8f6cd7e45ea84fc007b91d47eca9fccf1c96bd9f62f8d2fe0ad1249445df"
+  },
+  "OSPF-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/OSPF-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "8acab59776c3e0dc94d02419329706ce9fe1abce2b302b40202d81b1e36c40d1"
+  },
+  "BGP4-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/BGP4-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "61fc96b685559f44f15c2211de55aa9da4b203242d314503ad2098b4cda8d21a"
+  },
+  "Q-BRIDGE-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/Q-BRIDGE-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "7c89bcd1830251189afd6b326650f2b6eb2f31c4a04c3f82d45453bd2c194fbb"
+  },
+  "P-BRIDGE-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/P-BRIDGE-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "6dc239385992f51c08aca390749ed1af5ac16449394b33b19a98b9873f78d74e"
+  },
+  "ENTITY-STATE-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/ENTITY-STATE-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "f08e0096d0c3132632322c4e0beac2546aa8d7795f2ebe6ff0e49508ef7b6798"
+  },
+  "ENTITY-STATE-TC-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/ENTITY-STATE-TC-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "ec822b4d7749b066b2d99950593d7a9a5c31c81ca928e8c242e8cc8d9342dfd1"
+  },
+  "ENTITY-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/ENTITY-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "392ea286cf4251f4039a8a12e593ca0374263504a9843053374172666d6bb9e0"
+  },
+  "UUID-TC-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/UUID-TC-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "7c30999e1e38066e5f909b19422c74b03d06f8110409c2fcd8b3d9faa5061e20"
+  },
+  "ENTITY-SENSOR-MIB": {
+    "source": "https://raw.githubusercontent.com/nt74/snmpb-linux/main/libsmi/mibs/ietf/ENTITY-SENSOR-MIB",
+    "license": "libsmi COPYING and original MIB notices",
+    "sha256": "dc2487f33b32ebf560d7ccd38eeacc691e4c103bd3470fc9422cf643306fd493"
+  },
+  "RFC-1212": {
+    "source": "RFC 1212 section 4",
+    "license": "RFC original notices",
+    "sha256": "d4123cdde7a81564a62b43a45fd8df8f449bff252294c2e4d3219281539e523d"
+  },
+  "LLDP-EXT-DOT1-MIB": {
+    "source": "https://www.ieee802.org/1/files/public/MIBs/LLDP-EXT-DOT1-MIB-200505060000Z.mib",
+    "sha256": "730a51485cd342ffba2dfdc270b8621080729e178cafe8cf391410a69f74e337",
+    "license": "IEEE MIB copyright release, legal/IEEE-MIB-permission.html"
+  },
+  "LLDP-EXT-DOT3-MIB": {
+    "source": "https://www.ieee802.org/1/files/public/MIBs/LLDP-EXT-DOT3-MIB-200505060000Z.mib",
+    "sha256": "f25645cd3ba80b9351425dd7890e5df236aa3566c72d8ed3c6f9a808bdf3dbd2",
+    "license": "IEEE MIB copyright release, legal/IEEE-MIB-permission.html"
+  },
+  "LLDP-MIB": {
+    "source": "https://www.ieee802.org/1/files/public/MIBs/LLDP-MIB-200505060000Z.mib",
+    "sha256": "f6f6d1f00632bfccde4afabc6fd7d94fb47fa29665d9df175ced60b509e77695",
+    "license": "IEEE MIB copyright release, legal/IEEE-MIB-permission.html"
+  },
+  "LLDP-V2-MIB": {
+    "source": "https://www.ieee802.org/1/files/public/MIBs/LLDP-V2-MIB-200906080000Z.mib",
+    "sha256": "911065898f7fc446aa79d85239a2e8a729ed033e7946761df4320f2be5de75b1",
+    "license": "IEEE MIB copyright release, legal/IEEE-MIB-permission.html"
+  },
+  "LLDP-V2-TC-MIB": {
+    "source": "https://www.ieee802.org/1/files/public/MIBs/LLDP-V2-TC-MIB-200906080000Z.mib",
+    "sha256": "4eaa36a345a20a72de83d9f896aff75fc10c81f91386589a828c3e9951c40e26",
+    "license": "IEEE MIB copyright release, legal/IEEE-MIB-permission.html"
+  }
+}

@@ -1,0 +1,10 @@
+* text=auto
+*.py text eol=lf
+*.ps1 text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+assets/mibs/* -text
+assets/mibs/* linguist-vendored
+assets/catalog.json linguist-generated
+*.png binary
+*.ico binary

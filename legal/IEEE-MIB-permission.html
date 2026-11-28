@@ -1,0 +1,991 @@
+<!DOCTYPE html><html lang="en-US" xmlns:og="http://opengraphprotocol.org/schema/" xmlns:fb="http://www.facebook.com/2008/fbml"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10.0, user-scalable=yes"/><title>Management Information Base (MIB) Modules | </title>
+<meta name="description" content="IEEE 802.1 - " /><link rel="pingback" href="https://1.ieee802.org/xmlrpc.php"><script src="https://s3-us-west-2.amazonaws.com/ieeeshutpages/gdpr/settings.js"></script>
+<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.0.3/cookieconsent.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.0.3/cookieconsent.min.js"></script>
+<script>
+window.addEventListener("load", function(){
+ window.cookieconsent.initialise(json)
+});
+</script>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-158031678-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+ 
+  gtag('config', 'UA-158031678-1');
+</script>
+
+
+
+
+
+
+
+
+<meta name='robots' content='max-image-preview:large' />
+<link rel="alternate" type="application/rss+xml" title="IEEE 802.1 &raquo; Feed" href="https://1.ieee802.org/feed/" />
+<link rel="alternate" type="application/rss+xml" title="IEEE 802.1 &raquo; Comments Feed" href="https://1.ieee802.org/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://1.ieee802.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2F1.ieee802.org%2Fmib-modules%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://1.ieee802.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2F1.ieee802.org%2Fmib-modules%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='toc-screen-css' href='https://1.ieee802.org/wp-content/plugins/table-of-contents-plus/assets/screen.min.css?ver=202609.1' media='all' />
+<link rel='stylesheet' id='bootstrap-style-css' href='https://1.ieee802.org/wp-content/themes/wikiwp/css/bootstrap.min.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='theme_style-css' href='https://1.ieee802.org/wp-content/themes/wikiwp/style.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='navigation-side-style-css' href='https://1.ieee802.org/wp-content/themes/wikiwp/css/navigation-side.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='wiki-style-css' href='https://1.ieee802.org/wp-content/themes/wikiwp/css/wiki.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='tablepress-default-css' href='https://1.ieee802.org/wp-content/plugins/tablepress/css/build/default.css?ver=3.5' media='all' />
+<link rel='stylesheet' id='simcal-qtip-css' href='https://1.ieee802.org/wp-content/plugins/google-calendar-events/assets/generated/vendor/jquery.qtip.min.css?ver=4.3.1' media='all' />
+<link rel='stylesheet' id='simcal-default-calendar-common-css' href='https://1.ieee802.org/wp-content/plugins/google-calendar-events/assets/generated/default-calendar-common.min.css?ver=4.3.1' media='all' />
+<link rel='stylesheet' id='simcal-default-calendar-grid-css' href='https://1.ieee802.org/wp-content/plugins/google-calendar-events/assets/generated/default-calendar-grid.min.css?ver=4.3.1' media='all' />
+<link rel='stylesheet' id='simcal-default-calendar-list-css' href='https://1.ieee802.org/wp-content/plugins/google-calendar-events/assets/generated/default-calendar-list.min.css?ver=4.3.1' media='all' />
+<script id="jquery-core-js" src="https://1.ieee802.org/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://1.ieee802.org/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="functions-script-js" src="https://1.ieee802.org/wp-content/themes/wikiwp/js/functions.js?ver=7.1.5"></script>
+<link rel="https://api.w.org/" href="https://1.ieee802.org/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://1.ieee802.org/wp-json/wp/v2/pages/638" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://1.ieee802.org/xmlrpc.php?rsd" />
+<link rel="canonical" href="https://1.ieee802.org/mib-modules/" />
+<link rel='shortlink' href='https://1.ieee802.org/?p=638' />
+<style id="custom-background-css">
+body.custom-background { background-color: #f0f0f0; }
+</style>
+<link rel="icon" href="https://1.ieee802.org/wp-content/uploads/2024/06/IEEE-802-1-Logo-White-Bkgnd-100x100.png" sizes="32x32" />
+<link rel="icon" href="https://1.ieee802.org/wp-content/uploads/2024/06/IEEE-802-1-Logo-White-Bkgnd-300x300.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://1.ieee802.org/wp-content/uploads/2024/06/IEEE-802-1-Logo-White-Bkgnd-300x300.png" />
+<meta name="msapplication-TileImage" content="https://1.ieee802.org/wp-content/uploads/2024/06/IEEE-802-1-Logo-White-Bkgnd-300x300.png" />
+<style id="wp-custom-css">
+/*
+You can add your own CSS here.
+
+Click the help icon above to learn more.
+*/
+
+/* John's infobox creates a box at the
+   right hand side of your page body
+ */
+.infobox {
+  border: solid 1px;
+  float: right;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
+  background: #CCFFFF;
+}
+
+div.tl-timenav {
+	font-size: small;
+	color: blue;
+}
+
+
+/* Alternative selector for IEEE 802 theme */
+.postid-11020 .aside-container, 
+.postid-11020 aside#secondary {
+    display: none !important;
+}
+
+</style>
+
+
+
+
+
+
+
+<!-- v ieee cookie banner v --><script src="https://cmp.osano.com/AzyzptTmRlqVd2LRf/5f1031ed-fdff-4af0-a280-dd0b03ddc52e/osano.js"></script><link rel="stylesheet" href="https://cookie-consent.ieee.org/ieee-cookie-banner.css" type="text/css"/><!-- ^ ieee cookie banner ^ --></head><body class="wp-singular page-template-default page page-id-638 custom-background wp-theme-wikiwp body"><header class="headerMain"><div class="header-content"><div id="logo"><a href="https://1.ieee802.org/" id="site-logo" title="IEEE 802.1" rel="home"><img class="logo-img" src="https://1.ieee802.org/wp-content/uploads/2024/06/IEEE-802-1-Logo-Transparent-Bkgnd-Square.png" alt="IEEE 802.1"></a></div></div></header><div class="container-fluid"><div class="meta clearfix"><div class="meta-search-form"><form role="search" method="get" class="search-form" action="https://1.ieee802.org/"><label><input type="search" class="search-field" placeholder="Search" value="" name="s" title="Search" /></label><input type="submit" class="search-submit" value="Search" /></form></div></div><div class="navMenuButton">
+    <header class="navMenuButtonTitle">Menu</header>
+    <div class="navMenuButtonContent">
+        <hr>
+        <hr>
+        <hr>
+    </div>
+</div>
+
+<div class="primary-menu primary-menu-side">
+    <div class="primary-menu-container">
+        <nav class="nav-container">
+            <div class="menu-main-menu-container"><ul class="main-menu"><li id="menu-item-57" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-57"><a href="https://1.ieee802.org/rules/">Working Group Policies and Procedures</a>
+<ul class="sub-menu">
+	<li id="menu-item-219" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-219"><a href="https://1.ieee802.org/email-lists/">802.1 Email Lists</a></li>
+	<li id="menu-item-2352" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2352"><a href="https://1.ieee802.org/wg-leadership/">802.1 Working Group Leadership</a></li>
+	<li id="menu-item-154" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-154"><a href="https://1.ieee802.org/rules/wg-membership/">802.1 Working Group Membership</a></li>
+</ul>
+</li>
+<li id="menu-item-70" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-70"><a href="https://1.ieee802.org/meetings/">Future Sessions</a></li>
+<li id="menu-item-458" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-ancestor current-menu-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-458"><a href="https://1.ieee802.org/documents/">Documents</a>
+<ul class="sub-menu">
+	<li id="menu-item-367" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-367"><a href="http://www.ieee802.org/1/files/public/">Public Documents</a></li>
+	<li id="menu-item-368" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-368"><a href="http://www.ieee802.org/1/files/private/">Committee Documents</a></li>
+	<li id="menu-item-220" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-220"><a href="https://1.ieee802.org/active-ballots/">Active Ballots</a></li>
+	<li id="menu-item-4768" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4768"><a href="https://1.ieee802.org/liaisons/liaisontable/">Incoming and Outgoing Liaisons</a></li>
+	<li id="menu-item-942" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-638 current_page_item menu-item-942"><a href="https://1.ieee802.org/mib-modules/" aria-current="page">Management Information Base (MIB) Modules</a></li>
+	<li id="menu-item-2867" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2867"><a href="https://1.ieee802.org/yang-modules/">YANG Modules</a></li>
+	<li id="menu-item-82" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-82"><a href="https://1.ieee802.org/assigned-numbers/">Assigned Numbers</a></li>
+	<li id="menu-item-1634" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1634"><a href="https://1.ieee802.org/filenaming-conventions/">Upload and Filenaming conventions</a></li>
+</ul>
+</li>
+<li id="menu-item-56" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-56"><a href="https://1.ieee802.org/tsn/">Time-Sensitive Networking (TSN) Task Group</a>
+<ul class="sub-menu">
+	<li id="menu-item-3321" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3321"><a href="https://1.ieee802.org/tsn/tsn-tg-meetings/">TSN TG Meetings</a></li>
+	<li id="menu-item-1112" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1112"><a href="https://1.ieee802.org/tsn/iec-ieee-60802/">IEC/IEEE 60802 TSN Profile for Industrial Automation</a></li>
+	<li id="menu-item-9471" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9471"><a href="https://1.ieee802.org/tsn/802-1dd/">P802.1DD – Resource Allocation Protocol</a></li>
+	<li id="menu-item-7922" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7922"><a href="https://1.ieee802.org/tsn/802-1du/">P802.1DU – Cut-Through Forwarding</a></li>
+	<li id="menu-item-12257" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12257"><a href="https://1.ieee802.org/tsn/802-1eh/">P802.1EH – Telemetry Tagging</a></li>
+	<li id="menu-item-12256" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12256"><a href="https://1.ieee802.org/tsn/802-1ej/">P802.1EJ – Backward Notification</a></li>
+	<li id="menu-item-4860" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4860"><a href="https://1.ieee802.org/tsn/802-1qdq/">P802.1Qdq – Shaper Parameter Settings for Bursty Traffic Requiring Bounded Latency</a></li>
+	<li id="menu-item-7001" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7001"><a href="https://1.ieee802.org/tsn/802-1qdt/">P802.1Qdt – PFC Enhancements</a></li>
+	<li id="menu-item-10446" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10446"><a href="https://1.ieee802.org/tsn/802-1qee/">P802.1Qee – TE for Wireless</a></li>
+	<li id="menu-item-9213" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9213"><a href="https://1.ieee802.org/tsn/802-1aseb/">P802.1ASeb – Optional Use of Announce</a></li>
+	<li id="menu-item-9913" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9913"><a href="https://1.ieee802.org/tsn/802-1cbec/">P802.1CBec – Sequence Recovery Configuration</a></li>
+	<li id="menu-item-12258" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12258"><a href="https://1.ieee802.org/tsn/802-1dgei/">P802.1DGei – Automotive Time Synchronization</a></li>
+</ul>
+</li>
+<li id="menu-item-113" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-113"><a href="https://1.ieee802.org/security/">Security Task Group</a>
+<ul class="sub-menu">
+	<li id="menu-item-10510" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10510"><a href="https://1.ieee802.org/p802-1ae-2018-rev/">P802.1AE-2018-Rev: MAC Security</a></li>
+	<li id="menu-item-10694" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10694"><a href="https://1.ieee802.org/p802-1aeef/">P802.1AEef Ascon Cipher Suite</a></li>
+	<li id="menu-item-10509" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10509"><a href="https://1.ieee802.org/p802-1ar-2018-rev/">P802.1AR-2018-Rev: Secure Device Identity</a></li>
+	<li id="menu-item-10713" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10713"><a href="https://1.ieee802.org/p802-1areg/">P802.1AReg Support for ML-DSA</a></li>
+	<li id="menu-item-10508" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10508"><a href="https://1.ieee802.org/p802-1x-2020-rev/">P802.1X-2020-Rev: Port-Based Network Access Control</a></li>
+	<li id="menu-item-7010" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7010"><a href="https://1.ieee802.org/tsn/802-1qdt/">802.1Qdt &#8211; PFC Enhancements</a></li>
+</ul>
+</li>
+<li id="menu-item-304" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-304"><a href="https://1.ieee802.org/maintenance/">Maintenance Task Group</a>
+<ul class="sub-menu">
+	<li id="menu-item-8087" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-8087"><a href="https://1.ieee802.org/maintenance/802-1q-2022-rev/">802.1Q-2022-Revision – Bridges and Bridged Networks</a></li>
+	<li id="menu-item-8719" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-8719"><a href="https://1.ieee802.org/maintenance/p802-1acea-media-access-control-mac-service-definition-amendment-support-for-ieee-std-802-15-6/">802.1ACea – MAC Service Definition Amendment: Support for IEEE Std 802.15.6</a></li>
+	<li id="menu-item-9907" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9907"><a href="https://1.ieee802.org/maintenance/p802-1cb-2017-revision-frame-replication-and-elimination-for-reliability/">802.1CB-2017-Revision &#8211; Frame Replication and Elimination for Reliability</a></li>
+	<li id="menu-item-11141" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11141"><a href="https://1.ieee802.org/maintenance/802-1as-2025-revision-timing-and-synchronization-for-time-sensitive-applications/">802.1AS-2025-Revision &#8211; Timing and Synchronization for Time-Sensitive Applications</a></li>
+</ul>
+</li>
+<li id="menu-item-222" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-222"><a href="https://1.ieee802.org/yangsters/">YANGsters</a>
+<ul class="sub-menu">
+	<li id="menu-item-223" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-223"><a href="https://1.ieee802.org/yangsters/yangsters-call-information/">YANGsters Electronic Meetings Information</a></li>
+</ul>
+</li>
+<li id="menu-item-276" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-276"><a href="https://1.ieee802.org/802-nendica/">&#8220;802 Network Enhancement For the Next Decade&#8221; Industry Connections Activity (802 Nendica)</a></li>
+<li id="menu-item-12540" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12540"><a href="https://1.ieee802.org/mac-data-security-sg/">MAC Data Security Study Group</a></li>
+<li id="menu-item-5519" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5519"><a href="https://1.ieee802.org/technical-plenary/">802 Technical Plenary</a></li>
+<li id="menu-item-345" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-345"><a href="https://1.ieee802.org/archives/">Archived Activities</a>
+<ul class="sub-menu">
+	<li id="menu-item-138" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-138"><a href="https://1.ieee802.org/omniran/">OmniRAN Task Group</a></li>
+	<li id="menu-item-61" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-61"><a href="https://1.ieee802.org/dcb/">Addressing and Data Center Bridging (DCB)</a></li>
+	<li id="menu-item-58" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-58"><a href="https://1.ieee802.org/archives/lasg/">Local Address Study Group</a></li>
+</ul>
+</li>
+<li id="menu-item-384" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-384"><a href="http://www.ieee802.org/">IEEE 802</a></li>
+<li id="menu-item-383" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-383"><a href="http://standards.ieee.org/">IEEE SA</a></li>
+</ul></div>
+        </nav>
+
+        <div class="dynamic-sidebar dynamic-sidebar-navigation">
+            <div class="row sidebarContent">
+                <div class="col-md-12">
+                                    </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="pageContainer">
+	<article class="entry entryTypePost">
+    <header class="entryHeader">
+        <h1 class="entryTitle">
+            Management Information Base (MIB) Modules        </h1>
+    </header>
+
+    <div class="entryContent">
+        <h2>Management Information Base (MIB) Modules</h2>
+<p>Copyright release for MIB modules: Users may freely reproduce the MIB modules contained under <a href="https://1.ieee802.org/mib-modules/">https://1.ieee802.org/mib-modules/</a> so that they can be used for their intended purpose.</p>
+
+<table id="tablepress-38" class="tablepress tablepress-id-38">
+<thead>
+<tr class="row-1">
+	<th class="column-1">Date (dd/mm/yyyy)</th><th class="column-2">Standard</th><th class="column-3">Filename</th><th class="column-4">Notes</th>
+</tr>
+</thead>
+<tbody class="row-striping row-hover">
+<tr class="row-2">
+	<td class="column-1">16/01/2001</td><td class="column-2">802.1X-2001</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PAE-MIB-200101160000Z.mib">IEEE8021-PAE-MIB-200101160000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-3">
+	<td class="column-1">22/06/2004</td><td class="column-2">802.1X-2004</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PAE-MIB-200406220000Z.mib">IEEE8021-PAE-MIB-200406220000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-4">
+	<td class="column-1">06/05/2005</td><td class="column-2">802.1AB-2005</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-MIB-200505060000Z.mib">LLDP-MIB-200505060000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-5">
+	<td class="column-1">06/05/2005</td><td class="column-2">802.1AB-2005</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-EXT-DOT1-MIB-200505060000Z.mib">LLDP-EXT-DOT1-MIB-200505060000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-6">
+	<td class="column-1">06/05/2005</td><td class="column-2">802.1AB-2005</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-EXT-DOT3-MIB-200505060000Z.mib">LLDP-EXT-DOT3-MIB-200505060000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-7">
+	<td class="column-1">15/10/2008</td><td class="column-2">802.1Q, 2008 ed</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-BRIDGE-MIB-200810150000Z.mib">IEEE8021-BRIDGE-MIB-200810150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-8">
+	<td class="column-1">15/10/2008</td><td class="column-2">802.1Q, 2008 ed</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-CFM-MIB-200810150000Z.mib">IEEE8021-CFM-MIB-200810150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-9">
+	<td class="column-1">15/10/2008</td><td class="column-2">802.1Q, 2008 ed</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-CFM-V2-MIB-200810150000Z.mib">IEEE8021-CFM-V2-MIB-200810150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-10">
+	<td class="column-1">15/10/2008</td><td class="column-2">802.1Q, 2008 ed</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-MSTP-MIB-200810150000Z.mib">IEEE8021-MSTP-MIB-200810150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-11">
+	<td class="column-1">15/10/2008</td><td class="column-2">802.1Q, 2008 ed</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PBB-MIB-200810150000Z.mib">IEEE8021-PBB-MIB-200810150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-12">
+	<td class="column-1">15/10/2008</td><td class="column-2">802.1Q, 2008 ed</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PB-MIB-200810150000Z.mib">IEEE8021-PB-MIB-200810150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-13">
+	<td class="column-1">15/10/2008</td><td class="column-2">802.1Q, 2008 ed</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-Q-BRIDGE-MIB-200810150000Z.mib">IEEE8021-Q-BRIDGE-MIB-200810150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-14">
+	<td class="column-1">15/10/2008</td><td class="column-2">802.1Q, 2008 ed</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SPANNING-TREE-MIB-200810150000Z.mib">IEEE8021-SPANNING-TREE-MIB-200810150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-15">
+	<td class="column-1">15/10/2008</td><td class="column-2">802.1Q, 2008 ed</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-TC-MIB-200810150000Z.mib">IEEE8021-TC-MIB-200810150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-16">
+	<td class="column-1">10/01/2006</td><td class="column-2">802.1AE-2006</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SECY-MIB-200601100000Z.mib">IEEE8021-SECY-MIB-200601100000Z.mib</a></td><td class="column-4">Has a syntax error</td>
+</tr>
+<tr class="row-17">
+	<td class="column-1">02/10/2006</td><td class="column-2">-</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SECY-MIB-200610020000Z.mib">IEEE8021-SECY-MIB-200610020000Z.mib</a></td><td class="column-4">See <a href="http://www.ieee802.org/1/pages/interpretations.html">Interpretation 3</a></td>
+</tr>
+<tr class="row-18">
+	<td class="column-1">08/06/2009</td><td class="column-2">802.1AB-2009</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-EXT-DOT1-V2-MIB-200906080000Z.mib">LLDP-EXT-DOT1-V2-MIB-200906080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-19">
+	<td class="column-1">08/06/2009</td><td class="column-2">802.1AB-2009</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-EXT-DOT3-V2-MIB-200906080000Z.mib">LLDP-EXT-DOT3-V2-MIB-200906080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-20">
+	<td class="column-1">08/06/2009</td><td class="column-2">802.1AB-2009</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-V2-MIB-200906080000Z.mib">LLDP-V2-MIB-200906080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-21">
+	<td class="column-1">08/06/2009</td><td class="column-2">802.1AB-2009</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-V2-TC-MIB-200906080000Z.mib">LLDP-V2-TC-MIB-200906080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-22">
+	<td class="column-1">25/06/2009</td><td class="column-2">802.1AR-2009</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-DEVID-MIB-200906250000Z.mib">IEEE8021-DEVID-MIB-200906250000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-23">
+	<td class="column-1">18/12/2009</td><td class="column-2">802.1Qau-2010</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-CN-MIB-200912180000Z.mib">IEEE8021-CN-MIB-200912180000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-24">
+	<td class="column-1">13/07/2011</td><td class="column-2">802.1AS-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-AS-MIB-201011110000.mib">IEEE8021-AS-MIB-201011110000.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-25">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-TC-MIB-201102270000Z.mib">IEEE8021-TC-MIB-201102270000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-26">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-EXT-DOT1-V2-MIB-201103230000Z.mib">LLDP-EXT-DOT1-V2-MIB-201103230000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-27">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-TPMR-MIB-201102270000Z.mib">IEEE8021-TPMR-MIB-201102270000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-28">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SRP-MIB-201102270000Z.mib">IEEE8021-SRP-MIB-201102270000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-29">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-FQTSS-MIB-201102270000Z.mib">IEEE8021-FQTSS-MIB-201102270000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-30">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-DDCFM-MIB-201102270000Z.mib">IEEE8021-DDCFM-MIB-201102270000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-31">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-CN-MIB-201102270000Z.mib">IEEE8021-CN-MIB-201102270000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-32">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-CFM-V2-MIB-201102270000Z.mib">IEEE8021-CFM-V2-MIB-201102270000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-33">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-CFM-MIB-201102270000Z.mib">IEEE8021-CFM-MIB-201102270000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-34">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-BRIDGE-MIB-201102270000Z.mib">IEEE8021-BRIDGE-MIB-201102270000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-35">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SPANNING-TREE-MIB-201103240000Z.mib">IEEE8021-SPANNING-TREE-MIB-201103240000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-36">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-Q-BRIDGE-MIB-201102270000Z.mib">IEEE8021-Q-BRIDGE-MIB-201102270000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-37">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PB-MIB-201102270000Z.mib">IEEE8021-PB-MIB-201102270000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-38">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PBBTE-MIB-201102270000Z.mib">IEEE8021-PBBTE-MIB-201102270000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-39">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PBB-MIB-201102270000Z.mib">IEEE8021-PBB-MIB-201102270000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-40">
+	<td class="column-1">02/12/2011</td><td class="column-2">802.1Q-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-MSTP-MIB-201103230000Z.mib">IEEE8021-MSTP-MIB-201103230000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-41">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1Qbe-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-MIRP-MIB-201104050000Z.mib">IEEE8021-MIRP-MIB-201104050000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-42">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1Qbe-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-MVRPX-MIB-201104050000Z.mib">IEEE8021-MVRPX-MIB-201104050000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-43">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1Qbc-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-TC-MIB-201104060000Z.mib">IEEE8021-TC-MIB-201104060000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-44">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1Qbc-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-BRIDGE-MIB-201104060000Z.mib">IEEE8021-BRIDGE-MIB-201104060000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-45">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1Qbc-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PB-MIB-201104060000Z.mib">IEEE8021-PB-MIB-201104060000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-46">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1Qbb-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PFC-MIB-201002080000Z.mib">IEEE8021-PFC-MIB-201002080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-47">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1Qaz-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-EXT-DOT1-V2-MIB-201103250000Z.mib">LLDP-EXT-DOT1-V2-MIB-201103250000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-48">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1Qbf-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-TEIPS-MIB-201108170000Z.mib">IEEE8021-TEIPS-MIB-201108170000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-49">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1Qbf-2011</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-TC-MIB-201108230000Z.mib">IEEE8021-TC-MIB-201108230000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-50">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1aq-2012</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SPB-MIB-201202030000Z.mib">IEEE8021-SPB-MIB-201202030000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-51">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1aq-2012</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-MSTP-MIB-201112120000Z.mib">IEEE8021-MSTP-MIB-201112120000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-52">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1aq-2012</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PB-MIB-201202100000Z.mib">IEEE8021-PB-MIB-201202100000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-53">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1aq-2012</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-Q-BRIDGE-MIB-201112120000Z.mib">IEEE8021-Q-BRIDGE-MIB-201112120000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-54">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1Qbg-2012</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-EXT-DOT1-EVB-EXTENSIONS-MIB-201202150000Z.mib">LLDP-EXT-DOT1-EVB-EXTENSIONS-MIB-201202150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-55">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1Qbg-2012</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-BRIDGE-MIB-201202150000Z.mib">IEEE8021-BRIDGE-MIB-201202150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-56">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1Qbg-2012</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-EVB-MIB-201202150000Z.mib">IEEE8021-EVB-MIB-201202150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-57">
+	<td class="column-1">21/03/2012</td><td class="column-2">802.1Qbg-2012</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-TC-MIB-201202150000Z.mib">IEEE8021-TC-MIB-201202150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-58">
+	<td class="column-1">11/04/2012</td><td class="column-2">802.1X-2010</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021X-PAE-MIB-200910011650Z.mib">IEEE8021X-PAE-MIB-200910011650Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-59">
+	<td class="column-1">05/07/2012</td><td class="column-2">802.1BR-2012</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PE-MIB-201201220000Z.mib">IEEE8021-PE-MIB-201201220000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-60">
+	<td class="column-1">05/07/2012</td><td class="column-2">802.1BR-2012</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-EXT-DOT1-PE-MIB-201201230000Z.mib">LLDP-EXT-DOT1-PE-MIB-201201230000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-61">
+	<td class="column-1">10/07/2012</td><td class="column-2">802.1AXbk-2012</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8023-LAG-MIB-201201160000Z.mib">IEEE8023-LAG-MIB-201201160000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-62">
+	<td class="column-1">23/10/2012</td><td class="column-2">802.1Q-2011 Cor 2-2012</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-BRIDGE-MIB-201208100000Z.mib">IEEE8021-BRIDGE-MIB-201208100000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-63">
+	<td class="column-1">23/10/2012</td><td class="column-2">802.1Q-2011 Cor 2-2012</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-MSTP-MIB-201208100000Z.mib">IEEE8021-MSTP-MIB-201208100000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-64">
+	<td class="column-1">12/12/2012</td><td class="column-2">802.1AS-2011 Cor 1-2013</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-AS-MIB-201212120000Z.mib">IEEE8021-AS-MIB-201212120000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-65">
+	<td class="column-1">10/12/2014</td><td class="column-2">802.1Xbx-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021X-PAE-MIB-201404101619Z.mib">IEEE8021X-PAE-MIB-201404101619Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-66">
+	<td class="column-1">10/12/2014</td><td class="column-2">802.1AX-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8023-LAG-MIB-201412180000Z.mib">IEEE8023-LAG-MIB-201412180000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-67">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-BRIDGE-MIB-201412150000Z.mib">IEEE8021-BRIDGE-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-68">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-CFM-MIB-201412150000Z.mib">IEEE8021-CFM-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-69">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-CFM-V2-MIB-201412150000Z.mib">IEEE8021-CFM-V2-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-70">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-CN-MIB-201412150000Z.mib">IEEE8021-CN-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-71">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-DDCFM-MIB-201412150000Z.mib">IEEE8021-DDCFM-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-72">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-ECMP-MIB-201412150000Z.mib">IEEE8021-ECMP-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-73">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-EVB-MIB-201412150000Z.mib">IEEE8021-EVB-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-74">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-FQTSS-MIB-201412150000Z.mib">IEEE8021-FQTSS-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-75">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-LLDP-EXT-DOT1-EVB-EXTENSIONS-MIB-201412150000Z.mib">IEEE8021-LLDP-EXT-DOT1-EVB-EXTENSIONS-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-76">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-LLDP-EXT-DOT1-V2-MIB-201412150000Z.mib">IEEE8021-LLDP-EXT-DOT1-V2-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-77">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-MIRP-MIB-201412150000Z.mib">IEEE8021-MIRP-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-78">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-MSTP-MIB-201412150000Z.mib">IEEE8021-MSTP-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-79">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-MVRPX-MIB-201412150000Z.mib">IEEE8021-MVRPX-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-80">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PBB-MIB-201412150000Z.mib">IEEE8021-PBB-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-81">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PBBTE-MIB-201412150000Z.mib">IEEE8021-PBBTE-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-82">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PB-MIB-201412150000Z.mib">IEEE8021-PB-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-83">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PFC-MIB-201412150000Z.mib">IEEE8021-PFC-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-84">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-Q-BRIDGE-MIB-201412150000Z.mib">IEEE8021-Q-BRIDGE-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-85">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SPANNING-TREE-MIB-201412150000Z.mib">IEEE8021-SPANNING-TREE-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-86">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SPB-MIB-201412150000Z.mib">IEEE8021-SPB-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-87">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SRP-MIB-201412150000Z.mib">IEEE8021-SRP-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-88">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-TC-MIB-201412150000Z.mib">IEEE8021-TC-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-89">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-TEIPS-V2-MIB-201412150000Z.mib">IEEE8021-TEIPS-V2-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-90">
+	<td class="column-1">03/11/2014</td><td class="column-2">802.1Q-2014</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-TPMR-MIB-201412150000Z.mib">IEEE8021-TPMR-MIB-201412150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-91">
+	<td class="column-1">16/02/2015</td><td class="column-2">802.1AB-2009 Cor-2-2015</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-V2-MIB-201502160000Z.mib">LLDP-V2-MIB-201502160000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-92">
+	<td class="column-1">16/02/2015</td><td class="column-2">802.1Qcd-2015</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-LLDP-EXT-DOT1-V2-MIB-201502160000Z.mib">IEEE8021-LLDP-EXT-DOT1-V2-MIB-201502160000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-93">
+	<td class="column-1">03/09/2015</td><td class="column-2">802.1Qca-2015</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SPB-MIB-201506230000Z.mib">IEEE8021-SPB-MIB-201506230000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-94">
+	<td class="column-1">15/12/2015</td><td class="column-2">802.1Qbv-2015</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-ST-MIB-201602190000Z.mib">IEEE8021-ST-MIB-201602190000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-95">
+	<td class="column-1">29/01/2016</td><td class="column-2">802.1AB-2016</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-V2-MIB-201603110000Z.mib">LLDP-V2-MIB-201603110000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-96">
+	<td class="column-1">29/01/2016</td><td class="column-2">802.1AB-2016</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-V2-TC-MIB-201603110000Z.mib">LLDP-V2-TC-MIB-201603110000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-97">
+	<td class="column-1">30/06/2016</td><td class="column-2">802.1Qbu-2016</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-ST-MIB-201608150000Z.mib">IEEE8021-ST-MIB-201608150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-98">
+	<td class="column-1">30/06/2016</td><td class="column-2">802.1Qbu-2016</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-Preemption-MIB-201608150000Z.mib">IEEE8021-Preemption-MIB-201608150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-99">
+	<td class="column-1">14/02/2017</td><td class="column-2">802.1AX-2014-Cor1</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8023-LAG-MIB-201610120000Z.mib">IEEE8023-LAG-MIB-201610120000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-100">
+	<td class="column-1">14/02/2017</td><td class="column-2">802.1AEcg-2017</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SECY-MIB-201605102049Z.mib">IEEE8021-SECY-MIB-201605102049Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-101">
+	<td class="column-1">14/02/2017</td><td class="column-2">802.1Qci-2017</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PSFP-MIB-201709080000Z.mib">IEEE8021-PSFP-MIB-201709080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-102">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-BRIDGE-MIB-201806210000Z.mib">IEEE8021-BRIDGE-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-103">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-CFM-MIB-201806210000Z.mib">IEEE8021-CFM-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-104">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-CFM-V2-MIB-201806210000Z.mib">IEEE8021-CFM-V2-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-105">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-CN-MIB-201806210000Z.mib">IEEE8021-CN-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-106">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-DDCFM-MIB-201806210000Z.mib">IEEE8021-DDCFM-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-107">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-ECMP-MIB-201806210000Z.mib">IEEE8021-ECMP-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-108">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-EVB-MIB-201806210000Z.mib">IEEE8021-EVB-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-109">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-FQTSS-MIB-201806210000Z.mib">IEEE8021-FQTSS-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-110">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-MIRP-MIB-201806210000Z.mib">IEEE8021-MIRP-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-111">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-MSTP-MIB-201806210000Z.mib">IEEE8021-MSTP-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-112">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-MVRPX-MIB-201806210000Z.mib">IEEE8021-MVRPX-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-113">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PBB-MIB-201806210000Z.mib">IEEE8021-PBB-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-114">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PBBTE-MIB-201806210000Z.mib">IEEE8021-PBBTE-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-115">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PB-MIB-201806210000Z.mib">IEEE8021-PB-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-116">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PFC-MIB-201806210000Z.mib">IEEE8021-PFC-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-117">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-Preemption-MIB-201806210000Z.mib">IEEE8021-Preemption-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-118">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-PSFP-MIB-201806210000Z.mib">IEEE8021-PSFP-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-119">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-Q-BRIDGE-MIB-201806210000Z.mib">IEEE8021-Q-BRIDGE-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-120">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SPANNING-TREE-MIB-201806210000Z.mib">IEEE8021-SPANNING-TREE-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-121">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SPB-MIB-201806210000Z.mib">IEEE8021-SPB-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-122">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SRP-MIB-201806210000Z.mib">IEEE8021-SRP-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-123">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-ST-MIB-201806210000Z.mib">IEEE8021-ST-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-124">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-TC-MIB-201806210000Z.mib">IEEE8021-TC-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-125">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-TEIPS-V2-MIB-201806210000Z.mib">IEEE8021-TEIPS-V2-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-126">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-TPMR-MIB-201806210000Z.mib">IEEE8021-TPMR-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-127">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-EXT-DOT1-EVB-EXTENSIONS-MIB-201806210000Z.mib">LLDP-EXT-DOT1-EVB-EXTENSIONS-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-128">
+	<td class="column-1">07/05/2018</td><td class="column-2">802.1Q-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/LLDP-EXT-DOT1-V2-MIB-201806210000Z.mib">LLDP-EXT-DOT1-V2-MIB-201806210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-129">
+	<td class="column-1">14/06/2018</td><td class="column-2">802.1Qcc-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-FQTSS-MIB-201810040000Z.mib">IEEE8021-FQTSS-MIB-201810040000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-130">
+	<td class="column-1">14/06/2018</td><td class="column-2">802.1Qcc-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SRP-MIB-201810040000Z.mib">IEEE8021-SRP-MIB-201810040000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-131">
+	<td class="column-1">14/06/2018</td><td class="column-2">802.1Qcc-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-TSN-REMOTE-MANAGEMENT-MIB-201810040000Z.mib">IEEE8021-TSN-REMOTE-MANAGEMENT-MIB-201810040000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-132">
+	<td class="column-1">14/07/2018</td><td class="column-2">802.1AR-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-DEVID-MIB-201807151904Z.mib">IEEE8021-DEVID-MIB-201807151904Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-133">
+	<td class="column-1">27/09/2018</td><td class="column-2">802.1AE-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-SECY-MIB-201712070000Z.mib">IEEE8021-SECY-MIB-201712070000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-134">
+	<td class="column-1">27/09/2018</td><td class="column-2">802.1Xck-2018</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021X-PAE-MIB-201710280000Z.mib">IEEE8021X-PAE-MIB-201710280000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-135">
+	<td class="column-1">30/01/2020</td><td class="column-2">802.1AX-2020</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-AX-MIB-202005290000Z.mib">IEEE8021-AX-MIB-202005290000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-136">
+	<td class="column-1">30/01/2020</td><td class="column-2">802.1X-2020</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021X-PAE-MIB-202002181507Z.mib">IEEE8021X-PAE-MIB-202002181507Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-137">
+	<td class="column-1">30/01/2020</td><td class="column-2">802.1AS-2020</td><td class="column-3"><a href="http://www.ieee802.org/1/files/public/MIBs/IEEE8021-AS-V2-MIB-202006080000Z.mib">IEEE8021-AS-V2-MIB-202006080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-138">
+	<td class="column-1">24/09/2020</td><td class="column-2">802.1Qcr-2020</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-PSFP-MIB-202011060000Z.mib">IEEE8021-PSFP-MIB-202011060000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-139">
+	<td class="column-1">03/12/2020</td><td class="column-2">802.1CS-2020</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/LRP-TC-MIB-202012030000Z.mib">LRP-TC-MIB-202012030000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-140">
+	<td class="column-1">03/12/2020</td><td class="column-2">802.1CS-2020</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/LRP-MIB-202012030000Z.mib">LRP-MIB-202012030000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-141">
+	<td class="column-1">03/12/2020</td><td class="column-2">802.1CS-2020</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/LLDP-V2-LRP-EXT-MIB-202012030000Z.mib">LLDP-V2-LRP-EXT-MIB-202012030000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-142">
+	<td class="column-1">08/12/2021</td><td class="column-2">802.1CBcv-2021</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-STREAM-IDENTIFICATION-MIB-202112080000Z.mib">IEEE8021-STREAM-IDENTIFICATION-MIB-202112080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-143">
+	<td class="column-1">08/12/2021</td><td class="column-2">802.1CBcv-2021</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-FRER-MIB-202112080000Z.mib">IEEE8021-FRER-MIB-202112080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-144">
+	<td class="column-1">08/12/2021</td><td class="column-2">802.1CBdb-2021</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-STREAM-IDENTIFICATION-MIB-202112090000Z.mib">IEEE8021-STREAM-IDENTIFICATION-MIB-202112090000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-145">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-BRIDGE-MIB-202211080000Z.mib">IEEE8021-BRIDGE-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-146">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-CFM-MIB-202211080000Z.mib">IEEE8021-CFM-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-147">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-CFM-V2-MIB-202211080000Z.mib">IEEE8021-CFM-V2-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-148">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-CN-MIB-202211080000Z.mib">IEEE8021-CN-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-149">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-DDCFM-MIB-202211080000Z.mib">IEEE8021-DDCFM-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-150">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-ECMP-MIB-202211080000Z.mib">IEEE8021-ECMP-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-151">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-EVB-MIB-202211080000Z.mib">IEEE8021-EVB-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-152">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-FQTSS-MIB-202211080000Z.mib">IEEE8021-FQTSS-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-153">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-LLDP-EXT-DOT1-EVB-EXTENSIONS-MIB-202211080000Z.mib">IEEE8021-LLDP-EXT-DOT1-EVB-EXTENSIONS-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-154">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-LLDP-EXT-DOT1-V2-MIB-202211080000Z.mib">IEEE8021-LLDP-EXT-DOT1-V2-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-155">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-MIRP-MIB-202211080000Z.mib">IEEE8021-MIRP-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-156">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-MSTP-MIB-202211080000Z.mib">IEEE8021-MSTP-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-157">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-MVRPX-MIB-202103050000Z.mib">IEEE8021-MVRPX-MIB-202103050000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-158">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-PB-MIB-202211080000Z.mib">IEEE8021-PB-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-159">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-PBB-MIB-202211080000Z.mib">IEEE8021-PBB-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-160">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-PBBTE-MIB-202211080000Z.mib">IEEE8021-PBBTE-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-161">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-PFC-MIB-202103050000Z.mib">IEEE8021-PFC-MIB-202103050000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-162">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-PSFP-MIB-202201130000Z.mib">IEEE8021-PSFP-MIB-202201130000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-163">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-Preemption-MIB-202211080000Z.mib">IEEE8021-Preemption-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-164">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-Q-BRIDGE-MIB-202211080000Z.mib">IEEE8021-Q-BRIDGE-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-165">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-SPANNING-TREE-MIB-202211080000Z.mib">IEEE8021-SPANNING-TREE-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-166">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-SPB-MIB-202211080000Z.mib">IEEE8021-SPB-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-167">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-SRP-MIB-202211080000Z.mib">IEEE8021-SRP-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-168">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-ST-MIB-202211080000Z.mib">IEEE8021-ST-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-169">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-TC-MIB-202211080000Z.mib">IEEE8021-TC-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-170">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-TEIPS-V2-MIB-202211080000Z.mib">IEEE8021-TEIPS-V2-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-171">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-TPMR-MIB-202211080000Z.mib">IEEE8021-TPMR-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-172">
+	<td class="column-1">21/09/2022</td><td class="column-2">802.1Q-2022</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-TSN-REMOTE-MANAGEMENT-MIB-202211080000Z.mib">IEEE8021-TSN-REMOTE-MANAGEMENT-MIB-202211080000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-173">
+	<td class="column-1">05/06/2023</td><td class="column-2">802.1AEdk-2023</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-PRY-MIB-202210310000Z.mib">IEEE8021-PRY-MIB-202210310000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-174">
+	<td class="column-1">05/06/2023</td><td class="column-2">802.1AEdk-2023</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-SECY-MIB-202206060000Z.mib">IEEE8021-SECY-MIB-202206060000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-175">
+	<td class="column-1">05/06/2023</td><td class="column-2">802.1Qcz-2023</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-LLDP-EXT-DOT1-V2-MIB-202306050000Z.mib">IEEE8021-LLDP-EXT-DOT1-V2-MIB-202306050000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-176">
+	<td class="column-1">21/09/2023</td><td class="column-2">802.1Qcw-2023</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-PSFP-MIB-202309260000Z.mib">IEEE8021-PSFP-MIB-202309260000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-177">
+	<td class="column-1">21/09/2023</td><td class="column-2">802.1Qcw-2023</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-SRP-MIB-202309260000Z.mib">IEEE8021-SRP-MIB-202309260000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-178">
+	<td class="column-1">21/09/2023</td><td class="column-2">802.1Qcw-2023</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-ST-MIB-202309260000Z.mib">IEEE8021-ST-MIB-202309260000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-179">
+	<td class="column-1">21/09/2023</td><td class="column-2">802.1Qcj-2023</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-LLDP-EXT-DOT1-EVB-EXTENSIONS-MIB-202309210000Z.mib">IEEE8021-LLDP-EXT-DOT1-EVB-EXTENSIONS-MIB-202309210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-180">
+	<td class="column-1">21/09/2023</td><td class="column-2">802.1Qcj-2023</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-PBBN-AA-MIB-202309210000Z.mib">IEEE8021-PBBN-AA-MIB-202309210000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-181">
+	<td class="column-1">14/02/2024</td><td class="column-2">802.1CS-2020/Cor1</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/LLDP-V2-LRP-EXT-MIB-202402150000Z.mib">LLDP-V2-LRP-EXT-MIB-202402150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-182">
+	<td class="column-1">14/02/2024</td><td class="column-2">802.1CS-2020/Cor1</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/LRP-MIB-202402150000Z.mib">LRP-MIB-202402150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-183">
+	<td class="column-1">14/02/2024</td><td class="column-2">802.1CS-2020/Cor1</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/LRP-TC-MIB-202402150000Z.mib">LRP-TC-MIB-202402150000Z.mib</a></td><td class="column-4"></td>
+</tr>
+<tr class="row-184">
+	<td class="column-1">10/12/2025</td><td class="column-2">802.1AS-2025</td><td class="column-3"><a href="https://www.ieee802.org/1/files/public/MIBs/IEEE8021-AS-V3-MIB-202512100000Z.mib">IEEE8021-AS-V3-MIB-202512100000Z.mib</a></td><td class="column-4"></td>
+</tr>
+</tbody>
+</table>
+
+    </div>
+
+    <footer class="entryMeta">
+            </footer>
+</article></div>
+
+<div class="asideMenuButton">
+    <header class="asideMenuButtonTitle">Sidebar</header>
+    <div class="asideMenuButtonContent">
+        <hr>
+        <hr>
+        <hr>
+    </div>
+</div>
+
+<aside>
+    <div class="aside-container container-full">
+        <div class="customSidebar">
+                            <div class="row sidebarContent">
+                    <div class="col-md-12">
+                                            </div>
+                </div>
+                        </div>
+
+        <div class="dynamicSidebar">
+            <div class="row sidebarContent">
+                <div class="col-md-12">
+                    <div class="widget_text widget"><div class="textwidget custom-html-widget"><style>
+table, th, td {
+  border: 0px solid white;
+  border-collapse: collapse;
+}
+</style>
+<table border="0" height="25%" width="25%" >
+<tbody>
+	<tr>
+		<th style="text-align:center"><a href="https://www.linkedin.com/company/ieee802" target="_blank"><img src="https://1.ieee802.org/wp-content/uploads/2020/12/LinkedIn.jpg" alt="Linkedin-802"></a></th>
+</tr>
+</tbody>
+</table>
+</div></div><div class="widget"><form role="search" method="get" class="search-form" action="https://1.ieee802.org/"><label><input type="search" class="search-field" placeholder="Search" value="" name="s" title="Search" /></label><input type="submit" class="search-submit" value="Search" /></form></div><div class="widget"><a href="https://listserv.ieee.org/cgi-bin/wa?A0=STDS-802-1-MINUTES">Agendas and Minutes List Archive</a></div>
+		<div class="widget">
+		<h4 class="widgetTitle">Recent Posts</h4>
+		<ul>
+											<li>
+					<a href="https://1.ieee802.org/yangsters-electronic-meeting-agenda-december-1-2026/">YANGsters Electronic Meeting Agenda – December 1, 2026</a>
+									</li>
+											<li>
+					<a href="https://1.ieee802.org/802-nendica-agenda-2026-12-10/">Draft Agenda: IEEE 802 Nendica Meeting 2026-12-10</a>
+									</li>
+											<li>
+					<a href="https://1.ieee802.org/yangsters-electronic-meeting-agenda-november-3-2026/">YANGsters Electronic Meeting Agenda – November 3, 2026</a>
+									</li>
+											<li>
+					<a href="https://1.ieee802.org/maintenance-tg-electronic-meeting-agenda-november-3-2026/">Maintenance TG Electronic Meeting Agenda – November 3, 2026</a>
+									</li>
+											<li>
+					<a href="https://1.ieee802.org/november-10-2026-802-1-plenary-session-ieee-802-yang-sc-agenda-bangkok/">November 10 2026 802.1 Plenary Session – IEEE 802 YANG SC Agenda (Bangkok)</a>
+									</li>
+											<li>
+					<a href="https://1.ieee802.org/november-10-2026-802-1-plenary-session-yangsters-agenda-bangkok/">November 10 2026 802.1 Plenary Session – YANGsters Agenda (Bangkok)</a>
+									</li>
+											<li>
+					<a href="https://1.ieee802.org/november-2026-plenary-session-maintenance-tg-agenda/">November 2026 Plenary Session – Maintenance TG Agenda</a>
+									</li>
+					</ul>
+
+		</div><div class="widget"><h4 class="widgetTitle">Categories</h4>
+			<ul>
+					<li class="cat-item cat-item-182"><a href="https://1.ieee802.org/category/joint-wg-agendas/">Joint WG Agendas</a>
+</li>
+	<li class="cat-item cat-item-165"><a href="https://1.ieee802.org/category/latest-news/">Latest News</a>
+</li>
+	<li class="cat-item cat-item-144"><a href="https://1.ieee802.org/category/maintenance-tg-agenda/">Maintenance TG Agendas</a>
+</li>
+	<li class="cat-item cat-item-133"><a href="https://1.ieee802.org/category/nendicagenda/">Nendica Agendas</a>
+</li>
+	<li class="cat-item cat-item-152"><a href="https://1.ieee802.org/category/security-tg-agenda/">Security TG Agendas</a>
+</li>
+	<li class="cat-item cat-item-179"><a href="https://1.ieee802.org/category/technical-plenary/">Technical Plenary</a>
+</li>
+	<li class="cat-item cat-item-116"><a href="https://1.ieee802.org/category/tsn-tg-agenda/">TSN TG Agendas</a>
+</li>
+	<li class="cat-item cat-item-147"><a href="https://1.ieee802.org/category/wg-minutes/">WG Minutes</a>
+</li>
+	<li class="cat-item cat-item-146"><a href="https://1.ieee802.org/category/ieee-8021-agenda/">WG Opening Reports and Plenary Slides</a>
+</li>
+	<li class="cat-item cat-item-151"><a href="https://1.ieee802.org/category/wg-schedule/">WG Schedules</a>
+</li>
+	<li class="cat-item cat-item-158"><a href="https://1.ieee802.org/category/yangsters-agenda/">YANGsters Agendas</a>
+</li>
+			</ul>
+
+			</div><div class="widget"><h4 class="widgetTitle">Tags</h4><div class="tagcloud"><a href="https://1.ieee802.org/tag/1ae/" class="tag-cloud-link tag-link-208 tag-link-position-1" style="font-size: 10.8405797101pt;" aria-label="1AE (7 items)">1AE</a>
+<a href="https://1.ieee802.org/tag/1ar/" class="tag-cloud-link tag-link-207 tag-link-position-2" style="font-size: 11.5169082126pt;" aria-label="1AR (9 items)">1AR</a>
+<a href="https://1.ieee802.org/tag/1x/" class="tag-cloud-link tag-link-63 tag-link-position-3" style="font-size: 13.4106280193pt;" aria-label="1X (18 items)">1X</a>
+<a href="https://1.ieee802.org/tag/802-15/" class="tag-cloud-link tag-link-188 tag-link-position-4" style="font-size: 13.2753623188pt;" aria-label="802.15 (17 items)">802.15</a>
+<a href="https://1.ieee802.org/tag/60802/" class="tag-cloud-link tag-link-194 tag-link-position-5" style="font-size: 9.48792270531pt;" aria-label="60802 (4 items)">60802</a>
+<a href="https://1.ieee802.org/tag/agenda/" class="tag-cloud-link tag-link-162 tag-link-position-6" style="font-size: 22pt;" aria-label="agenda (350 items)">agenda</a>
+<a href="https://1.ieee802.org/tag/as-2020-rev/" class="tag-cloud-link tag-link-196 tag-link-position-7" style="font-size: 9.48792270531pt;" aria-label="AS-2020-REV (4 items)">AS-2020-REV</a>
+<a href="https://1.ieee802.org/tag/award/" class="tag-cloud-link tag-link-171 tag-link-position-8" style="font-size: 10.8405797101pt;" aria-label="award (7 items)">award</a>
+<a href="https://1.ieee802.org/tag/bridging/" class="tag-cloud-link tag-link-70 tag-link-position-9" style="font-size: 10.0289855072pt;" aria-label="Bridging (5 items)">Bridging</a>
+<a href="https://1.ieee802.org/tag/call-for-comments/" class="tag-cloud-link tag-link-114 tag-link-position-10" style="font-size: 8.8115942029pt;" aria-label="Call for Comments (3 items)">Call for Comments</a>
+<a href="https://1.ieee802.org/tag/cn/" class="tag-cloud-link tag-link-9 tag-link-position-11" style="font-size: 8pt;" aria-label="CN (2 items)">CN</a>
+<a href="https://1.ieee802.org/tag/congestion/" class="tag-cloud-link tag-link-16 tag-link-position-12" style="font-size: 10.0289855072pt;" aria-label="Congestion (5 items)">Congestion</a>
+<a href="https://1.ieee802.org/tag/ctf/" class="tag-cloud-link tag-link-172 tag-link-position-13" style="font-size: 14.9661835749pt;" aria-label="CTF (31 items)">CTF</a>
+<a href="https://1.ieee802.org/tag/data-center/" class="tag-cloud-link tag-link-100 tag-link-position-14" style="font-size: 10.0289855072pt;" aria-label="Data Center (5 items)">Data Center</a>
+<a href="https://1.ieee802.org/tag/dcb/" class="tag-cloud-link tag-link-5 tag-link-position-15" style="font-size: 12.2608695652pt;" aria-label="DCB (12 items)">DCB</a>
+<a href="https://1.ieee802.org/tag/devid/" class="tag-cloud-link tag-link-64 tag-link-position-16" style="font-size: 12.8695652174pt;" aria-label="DevID (15 items)">DevID</a>
+<a href="https://1.ieee802.org/tag/drni/" class="tag-cloud-link tag-link-61 tag-link-position-17" style="font-size: 8.8115942029pt;" aria-label="DRNI (3 items)">DRNI</a>
+<a href="https://1.ieee802.org/tag/ella/" class="tag-cloud-link tag-link-174 tag-link-position-18" style="font-size: 15.1690821256pt;" aria-label="ELLA (34 items)">ELLA</a>
+<a href="https://1.ieee802.org/tag/ets/" class="tag-cloud-link tag-link-8 tag-link-position-19" style="font-size: 8.8115942029pt;" aria-label="ETS (3 items)">ETS</a>
+<a href="https://1.ieee802.org/tag/evb/" class="tag-cloud-link tag-link-10 tag-link-position-20" style="font-size: 8pt;" aria-label="EVB (2 items)">EVB</a>
+<a href="https://1.ieee802.org/tag/fronthaul/" class="tag-cloud-link tag-link-34 tag-link-position-21" style="font-size: 10.5024154589pt;" aria-label="Fronthaul (6 items)">Fronthaul</a>
+<a href="https://1.ieee802.org/tag/iot/" class="tag-cloud-link tag-link-47 tag-link-position-22" style="font-size: 9.48792270531pt;" aria-label="IoT (4 items)">IoT</a>
+<a href="https://1.ieee802.org/tag/link-aggregation/" class="tag-cloud-link tag-link-60 tag-link-position-23" style="font-size: 8.8115942029pt;" aria-label="Link Aggregation (3 items)">Link Aggregation</a>
+<a href="https://1.ieee802.org/tag/lldcn/" class="tag-cloud-link tag-link-112 tag-link-position-24" style="font-size: 8.8115942029pt;" aria-label="LLDCN (3 items)">LLDCN</a>
+<a href="https://1.ieee802.org/tag/lldp/" class="tag-cloud-link tag-link-7 tag-link-position-25" style="font-size: 8.8115942029pt;" aria-label="LLDP (3 items)">LLDP</a>
+<a href="https://1.ieee802.org/tag/lossless-data-center-networks/" class="tag-cloud-link tag-link-108 tag-link-position-26" style="font-size: 8.8115942029pt;" aria-label="Lossless Data Center Networks (3 items)">Lossless Data Center Networks</a>
+<a href="https://1.ieee802.org/tag/macsec/" class="tag-cloud-link tag-link-54 tag-link-position-27" style="font-size: 15.7777777778pt;" aria-label="MACsec (42 items)">MACsec</a>
+<a href="https://1.ieee802.org/tag/maintenance/" class="tag-cloud-link tag-link-145 tag-link-position-28" style="font-size: 19.2946859903pt;" aria-label="Maintenance (140 items)">Maintenance</a>
+<a href="https://1.ieee802.org/tag/membership/" class="tag-cloud-link tag-link-65 tag-link-position-29" style="font-size: 8.8115942029pt;" aria-label="Membership (3 items)">Membership</a>
+<a href="https://1.ieee802.org/tag/nendica/" class="tag-cloud-link tag-link-106 tag-link-position-30" style="font-size: 20.309178744pt;" aria-label="Nendica (200 items)">Nendica</a>
+<a href="https://1.ieee802.org/tag/pbb/" class="tag-cloud-link tag-link-12 tag-link-position-31" style="font-size: 8pt;" aria-label="PBB (2 items)">PBB</a>
+<a href="https://1.ieee802.org/tag/pfc/" class="tag-cloud-link tag-link-6 tag-link-position-32" style="font-size: 10.0289855072pt;" aria-label="PFC (5 items)">PFC</a>
+<a href="https://1.ieee802.org/tag/privacy/" class="tag-cloud-link tag-link-131 tag-link-position-33" style="font-size: 10.0289855072pt;" aria-label="Privacy (5 items)">Privacy</a>
+<a href="https://1.ieee802.org/tag/reservation/" class="tag-cloud-link tag-link-23 tag-link-position-34" style="font-size: 8.8115942029pt;" aria-label="Reservation (3 items)">Reservation</a>
+<a href="https://1.ieee802.org/tag/security/" class="tag-cloud-link tag-link-55 tag-link-position-35" style="font-size: 16.2512077295pt;" aria-label="Security (49 items)">Security</a>
+<a href="https://1.ieee802.org/tag/sfi/" class="tag-cloud-link tag-link-149 tag-link-position-36" style="font-size: 8.8115942029pt;" aria-label="SFI (3 items)">SFI</a>
+<a href="https://1.ieee802.org/tag/spb/" class="tag-cloud-link tag-link-14 tag-link-position-37" style="font-size: 8pt;" aria-label="SPB (2 items)">SPB</a>
+<a href="https://1.ieee802.org/tag/study-item/" class="tag-cloud-link tag-link-128 tag-link-position-38" style="font-size: 8.8115942029pt;" aria-label="Study Item (3 items)">Study Item</a>
+<a href="https://1.ieee802.org/tag/synchronization/" class="tag-cloud-link tag-link-25 tag-link-position-39" style="font-size: 10.5024154589pt;" aria-label="Synchronization (6 items)">Synchronization</a>
+<a href="https://1.ieee802.org/tag/technical-plenary/" class="tag-cloud-link tag-link-183 tag-link-position-40" style="font-size: 8.8115942029pt;" aria-label="technical plenary (3 items)">technical plenary</a>
+<a href="https://1.ieee802.org/tag/timing/" class="tag-cloud-link tag-link-24 tag-link-position-41" style="font-size: 8.8115942029pt;" aria-label="Timing (3 items)">Timing</a>
+<a href="https://1.ieee802.org/tag/tsn/" class="tag-cloud-link tag-link-15 tag-link-position-42" style="font-size: 18.2801932367pt;" aria-label="TSN (99 items)">TSN</a>
+<a href="https://1.ieee802.org/tag/tutorial/" class="tag-cloud-link tag-link-175 tag-link-position-43" style="font-size: 12.2608695652pt;" aria-label="tutorial (12 items)">tutorial</a>
+<a href="https://1.ieee802.org/tag/webinar/" class="tag-cloud-link tag-link-176 tag-link-position-44" style="font-size: 12.0579710145pt;" aria-label="webinar (11 items)">webinar</a>
+<a href="https://1.ieee802.org/tag/yang/" class="tag-cloud-link tag-link-36 tag-link-position-45" style="font-size: 13.0724637681pt;" aria-label="YANG (16 items)">YANG</a></div>
+</div><div class="widget"><h4 class="widgetTitle">Meta</h4>
+		<ul>
+						<li><a href="https://1.ieee802.org/wp-login.php">Log in</a></li>
+			<li><a href="https://1.ieee802.org/feed/">Entries feed</a></li>
+			<li><a href="https://1.ieee802.org/comments/feed/">Comments feed</a></li>
+
+			<li><a href="https://wordpress.org/">WordPress.org</a></li>
+		</ul>
+
+		</div>                </div>
+            </div>
+        </div>
+    </div>
+</aside></div><footer class="container-fluid"><div class="content clearfix"><div class="col-md-12 copyright"><p><strong>&copy;&nbsp;&nbsp;<a href="https://1.ieee802.org">IEEE 802.1</a></strong>&nbsp;&nbsp;|&nbsp;&nbsp;<a class="footer-rss-link" href="https://1.ieee802.org/feed/" title="RSS Feed">RSS</a></p></div></div></footer>
+
+
+
+
+
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/wikiwp/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="toc-front-js-extra">
+var tocplus = {"smooth_scroll":"1","visibility_show":"show","visibility_hide":"hide","toggle_style":"brackets","width":"Auto"};
+//# sourceURL=toc-front-js-extra
+</script>
+<script id="toc-front-js" src="https://1.ieee802.org/wp-content/plugins/table-of-contents-plus/assets/front.min.js?ver=202609.1"></script>
+<script id="simcal-qtip-js" src="https://1.ieee802.org/wp-content/plugins/google-calendar-events/assets/generated/vendor/jquery.qtip.min.js?ver=4.3.1"></script>
+<script id="simcal-default-calendar-js-extra">
+var simcal_default_calendar = {"ajax_url":"/wp-admin/admin-ajax.php","nonce":"ef73d8c28c","locale":"en_US","text_dir":"ltr","months":{"full":["January","February","March","April","May","June","July","August","September","October","November","December"],"short":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]},"days":{"full":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"short":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]},"meridiem":{"AM":"AM","am":"am","PM":"PM","pm":"pm"},"expand_events":"Show more events","collapse_events":"Hide additional events","sc_event":{"start_required":"Start datetime is required.","end_required":"End datetime is required.","end_after_start":"End datetime must be greater than the start datetime.","location_no_results":"No matching locations found.","location_search_error":"Could not look up locations. Please try again."}};
+//# sourceURL=simcal-default-calendar-js-extra
+</script>
+<script id="simcal-default-calendar-js" src="https://1.ieee802.org/wp-content/plugins/google-calendar-events/assets/generated/default-calendar.min.js?ver=4.3.1"></script>
+<script id="simplecalendar-imagesloaded-js" src="https://1.ieee802.org/wp-content/plugins/google-calendar-events/assets/generated/vendor/imagesloaded.pkgd.min.js?ver=4.3.1"></script>
+<script id="tablepress-datatables-js" src="https://1.ieee802.org/wp-content/plugins/tablepress/js/jquery.datatables.min.js?ver=3.5"></script>
+<script id="tablepress-datatables-js-after">
+var DT_TP = {};
+jQuery(($)=>{
+var DT_language={"en_US":{}};
+DT_TP['38'] = new DataTable('#tablepress-38',{language:DT_language['en_US'],order:[],orderClasses:false,paging:false});
+});
+//# sourceURL=tablepress-datatables-js-after
+</script>
+<script id="tablepress-datatables-sorting-plugins-js" src="https://1.ieee802.org/wp-content/plugins/tablepress-datatables-sorting-plugins/jquery.datatables.sorting-plugins.min.js?ver=1.0"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://1.ieee802.org/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://1.ieee802.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+
+
+
+
+
+
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61264101a949d5b',t:'MTc5NTc5NTY5OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61264101a949d5b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>

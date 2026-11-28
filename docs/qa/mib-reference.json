@@ -1,0 +1,1047 @@
+{
+  "reference": "libsmi 0.5.0 / smidump",
+  "modules": 115,
+  "compared": 115,
+  "oids": 6340,
+  "types": 3940,
+  "indices": 395,
+  "reference_diagnostics": 28,
+  "differences": 0,
+  "results": [
+    {
+      "module": "AGENTX-MIB",
+      "returncode": 0,
+      "oids": 41,
+      "types": 24,
+      "indices": 3,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "BGP4-MIB",
+      "returncode": 0,
+      "oids": 68,
+      "types": 47,
+      "indices": 3,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "BRIDGE-MIB",
+      "returncode": 0,
+      "oids": 80,
+      "types": 47,
+      "indices": 5,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "DIFFSERV-DSCP-TC",
+      "returncode": 0,
+      "oids": 1,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "DIFFSERV-MIB",
+      "returncode": 0,
+      "oids": 187,
+      "types": 114,
+      "indices": 15,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "DISMAN-EVENT-MIB",
+      "returncode": 0,
+      "oids": 116,
+      "types": 78,
+      "indices": 9,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "DISMAN-EXPRESSION-MIB",
+      "returncode": 0,
+      "oids": 58,
+      "types": 37,
+      "indices": 4,
+      "differences": [],
+      "diagnostic": "assets/mibs/DISMAN-EXPRESSION-MIB.txt:1046: range limit exceeds underlying basetype\nassets/mibs/DISMAN-EXPRESSION-MIB.txt:984: index element `expValueInstance' of row `expValueEntry' should but cannot have a size restriction\nsmidump: module `assets/mibs/DISMAN-EXPRESSION-MIB.txt' contains errors, expect flawed output"
+    },
+    {
+      "module": "DISMAN-NSLOOKUP-MIB",
+      "returncode": 0,
+      "oids": 25,
+      "types": 13,
+      "indices": 2,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "DISMAN-PING-MIB",
+      "returncode": 0,
+      "oids": 65,
+      "types": 39,
+      "indices": 3,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "DISMAN-SCHEDULE-MIB",
+      "returncode": 0,
+      "oids": 37,
+      "types": 22,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "DISMAN-SCRIPT-MIB",
+      "returncode": 0,
+      "oids": 91,
+      "types": 58,
+      "indices": 6,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "DISMAN-TRACEROUTE-MIB",
+      "returncode": 0,
+      "oids": 81,
+      "types": 55,
+      "indices": 4,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "ENTITY-MIB",
+      "returncode": 0,
+      "oids": 68,
+      "types": 32,
+      "indices": 5,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "ENTITY-SENSOR-MIB",
+      "returncode": 0,
+      "oids": 17,
+      "types": 8,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "ENTITY-STATE-MIB",
+      "returncode": 0,
+      "oids": 17,
+      "types": 6,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "ENTITY-STATE-TC-MIB",
+      "returncode": 0,
+      "oids": 1,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "EtherLike-MIB",
+      "returncode": 0,
+      "oids": 76,
+      "types": 35,
+      "indices": 5,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "HCNUM-TC",
+      "returncode": 0,
+      "oids": 1,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "HOST-RESOURCES-MIB",
+      "returncode": 0,
+      "oids": 104,
+      "types": 61,
+      "indices": 10,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "HOST-RESOURCES-TYPES",
+      "returncode": 0,
+      "oids": 55,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "IANA-ADDRESS-FAMILY-NUMBERS-MIB",
+      "returncode": 0,
+      "oids": 1,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "IANA-CHARSET-MIB",
+      "returncode": 0,
+      "oids": 1,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "IANA-ENTITY-MIB",
+      "returncode": 0,
+      "oids": 1,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "IANA-LANGUAGE-MIB",
+      "returncode": 0,
+      "oids": 8,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "IANA-MAU-MIB",
+      "returncode": 0,
+      "oids": 80,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "IANA-PRINTER-MIB",
+      "returncode": 0,
+      "oids": 1,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "IANA-RTPROTO-MIB",
+      "returncode": 0,
+      "oids": 1,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "IANAifType-MIB",
+      "returncode": 0,
+      "oids": 1,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "IF-INVERTED-STACK-MIB",
+      "returncode": 0,
+      "oids": 10,
+      "types": 1,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "IF-MIB",
+      "returncode": 0,
+      "oids": 89,
+      "types": 56,
+      "indices": 3,
+      "differences": [],
+      "diagnostic": "assets/mibs/IF-MIB.txt:1065: index element `ifRcvAddressAddress' of row `ifRcvAddressEntry' must have a size restriction"
+    },
+    {
+      "module": "INET-ADDRESS-MIB",
+      "returncode": 0,
+      "oids": 1,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "INTEGRATED-SERVICES-GUARANTEED-MIB",
+      "returncode": 0,
+      "oids": 14,
+      "types": 4,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": "assets/mibs/INTEGRATED-SERVICES-GUARANTEED-MIB.txt:26: revision for last update is missing"
+    },
+    {
+      "module": "INTEGRATED-SERVICES-MIB",
+      "returncode": 0,
+      "oids": 46,
+      "types": 32,
+      "indices": 2,
+      "differences": [],
+      "diagnostic": "assets/mibs/INTEGRATED-SERVICES-MIB.txt:34: revision for last update is missing\nassets/mibs/INTEGRATED-SERVICES-MIB.txt:703: refined object `intSrvFlowFlowId' not listed in a mandatory or optional group\nassets/mibs/INTEGRATED-SERVICES-MIB.txt:745: refined object `intSrvFlowMaxTU' not listed in a mandatory or optional group"
+    },
+    {
+      "module": "IP-FORWARD-MIB",
+      "returncode": 0,
+      "oids": 69,
+      "types": 52,
+      "indices": 3,
+      "differences": [],
+      "diagnostic": "assets/mibs/IP-FORWARD-MIB.txt:214: index element `inetCidrRoutePolicy' of row `inetCidrRouteEntry' should but cannot have a size restriction"
+    },
+    {
+      "module": "IP-MIB",
+      "returncode": 0,
+      "oids": 293,
+      "types": 232,
+      "indices": 14,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "IPV6-FLOW-LABEL-MIB",
+      "returncode": 0,
+      "oids": 1,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "IPV6-ICMP-MIB",
+      "returncode": 0,
+      "oids": 43,
+      "types": 34,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "IPV6-MIB",
+      "returncode": 0,
+      "oids": 90,
+      "types": 68,
+      "indices": 5,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "IPV6-TC",
+      "returncode": 0,
+      "oids": 0,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": "assets/mibs/IPV6-TC.txt:84: missing MODULE-IDENTITY clause in SMIv2 MIB\nsmidump: module `assets/mibs/IPV6-TC.txt' contains errors, expect flawed output"
+    },
+    {
+      "module": "IPV6-TCP-MIB",
+      "returncode": 0,
+      "oids": 15,
+      "types": 6,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "IPV6-UDP-MIB",
+      "returncode": 0,
+      "oids": 12,
+      "types": 3,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "LLDP-EXT-DOT1-MIB",
+      "returncode": 0,
+      "oids": 56,
+      "types": 20,
+      "indices": 8,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "LLDP-EXT-DOT3-MIB",
+      "returncode": 0,
+      "oids": 57,
+      "types": 27,
+      "indices": 8,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "LLDP-MIB",
+      "returncode": 0,
+      "oids": 104,
+      "types": 63,
+      "indices": 9,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "LLDP-V2-MIB",
+      "returncode": 0,
+      "oids": 124,
+      "types": 79,
+      "indices": 11,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "LLDP-V2-TC-MIB",
+      "returncode": 0,
+      "oids": 2,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "LM-SENSORS-MIB",
+      "returncode": 0,
+      "oids": 22,
+      "types": 12,
+      "indices": 4,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "MAU-MIB",
+      "returncode": 0,
+      "oids": 87,
+      "types": 45,
+      "indices": 6,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "MPLS-LSR-STD-MIB",
+      "returncode": 0,
+      "oids": 108,
+      "types": 73,
+      "indices": 6,
+      "differences": [],
+      "diagnostic": "assets/mibs/MPLS-LSR-STD-MIB.txt:1687: index element `mplsInSegmentMapLabelPtrIndex' of row `mplsInSegmentMapEntry' should but cannot have a size restriction"
+    },
+    {
+      "module": "MPLS-TC-STD-MIB",
+      "returncode": 0,
+      "oids": 2,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "MPLS-TE-STD-MIB",
+      "returncode": 0,
+      "oids": 129,
+      "types": 98,
+      "indices": 6,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "MTA-MIB",
+      "returncode": 0,
+      "oids": 81,
+      "types": 51,
+      "indices": 4,
+      "differences": [],
+      "diagnostic": "assets/mibs/MTA-MIB.txt:894: subtyping not allowed\nsmidump: module `assets/mibs/MTA-MIB.txt' contains errors, expect flawed output"
+    },
+    {
+      "module": "NET-SNMP-AGENT-MIB",
+      "returncode": 0,
+      "oids": 51,
+      "types": 23,
+      "indices": 5,
+      "differences": [],
+      "diagnostic": "assets/mibs/NET-SNMP-AGENT-MIB.txt:114: index element `nsCachedOID' of row `nsCacheEntry' should but cannot have a size restriction\nassets/mibs/NET-SNMP-AGENT-MIB.txt:422: index element `nsmRegistrationPoint' of row `nsModuleEntry' should but cannot have a size restriction"
+    },
+    {
+      "module": "NET-SNMP-EXAMPLES-MIB",
+      "returncode": 0,
+      "oids": 24,
+      "types": 14,
+      "indices": 2,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "NET-SNMP-EXTEND-MIB",
+      "returncode": 0,
+      "oids": 27,
+      "types": 16,
+      "indices": 2,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "NET-SNMP-MIB",
+      "returncode": 0,
+      "oids": 14,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "NET-SNMP-MONITOR-MIB",
+      "returncode": 0,
+      "oids": 5,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "NET-SNMP-PERIODIC-NOTIFY-MIB",
+      "returncode": 0,
+      "oids": 10,
+      "types": 3,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "NET-SNMP-SYSTEM-MIB",
+      "returncode": 0,
+      "oids": 6,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "NET-SNMP-TC",
+      "returncode": 0,
+      "oids": 29,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": "assets/mibs/NET-SNMP-TC.txt:28: revision for last update is missing"
+    },
+    {
+      "module": "NET-SNMP-VACM-MIB",
+      "returncode": 0,
+      "oids": 8,
+      "types": 5,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "NETWORK-SERVICES-MIB",
+      "returncode": 0,
+      "oids": 44,
+      "types": 22,
+      "indices": 2,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "NOTIFICATION-LOG-MIB",
+      "returncode": 0,
+      "oids": 55,
+      "types": 34,
+      "indices": 3,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "OSPF-MIB",
+      "returncode": 0,
+      "oids": 246,
+      "types": 175,
+      "indices": 16,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "OSPF-TRAP-MIB",
+      "returncode": 0,
+      "oids": 14,
+      "types": 4,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": "assets/mibs/OSPF-TRAP-MIB.txt:539: group 'ospfTrapControlGroup' is both mandatory and optional in `ospfTrapCompliance'"
+    },
+    {
+      "module": "P-BRIDGE-MIB",
+      "returncode": 0,
+      "oids": 65,
+      "types": 24,
+      "indices": 5,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "POWER-ETHERNET-MIB",
+      "returncode": 0,
+      "oids": 41,
+      "types": 21,
+      "indices": 3,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "PerfHist-TC-MIB",
+      "returncode": 0,
+      "oids": 1,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "Printer-MIB",
+      "returncode": 0,
+      "oids": 234,
+      "types": 156,
+      "indices": 16,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "Q-BRIDGE-MIB",
+      "returncode": 0,
+      "oids": 129,
+      "types": 71,
+      "indices": 14,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "RFC-1212",
+      "returncode": 0,
+      "oids": 0,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": "assets/mibs/RFC-1212.txt:5: identifier `ObjectSyntax' cannot be imported from module `RFC1155-SMI'\nsmidump: module `assets/mibs/RFC-1212.txt' contains errors, expect flawed output"
+    },
+    {
+      "module": "RFC-1215",
+      "returncode": 0,
+      "oids": 0,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "RFC1155-SMI",
+      "returncode": 0,
+      "oids": 6,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": "assets/mibs/RFC1155-SMI.txt:100: range limit exceeds underlying basetype\nassets/mibs/RFC1155-SMI.txt:100: range limits must be `lower-bound .. upper-bound'\nassets/mibs/RFC1155-SMI.txt:104: range limit exceeds underlying basetype\nassets/mibs/RFC1155-SMI.txt:104: range limits must be `lower-bound .. upper-bound'\nassets/mibs/RFC1155-SMI.txt:108: range limit exceeds underlying basetype\nassets/mibs/RFC1155-SMI.txt:108: range limits must be `lower-bound .. upper-bound'\nsmidump: module `assets/mibs/RFC1155-SMI.txt' contains errors, expect flawed output"
+    },
+    {
+      "module": "RFC1213-MIB",
+      "returncode": 0,
+      "oids": 200,
+      "types": 174,
+      "indices": 8,
+      "differences": [],
+      "diagnostic": "assets/mibs/RFC1213-MIB.txt:258: index element `ifIndex' of row `ifEntry' must have a range restriction\nassets/mibs/RFC1213-MIB.txt:606: index element `atIfIndex' of row `atEntry' must have a range restriction\nassets/mibs/RFC1213-MIB.txt:1298: index element `ipNetToMediaIfIndex' of row `ipNetToMediaEntry' must have a range restriction\nsmidump: module `assets/mibs/RFC1213-MIB.txt' contains errors, expect flawed output"
+    },
+    {
+      "module": "RFC1271-MIB",
+      "returncode": 0,
+      "oids": 213,
+      "types": 167,
+      "indices": 18,
+      "differences": [],
+      "diagnostic": "assets/mibs/RFC1271-MIB.txt:657: index element `etherHistorySampleIndex' of row `etherHistoryEntry' must have a range restriction\nassets/mibs/RFC1271-MIB.txt:1317: index element `hostAddress' of row `hostEntry' must have a size restriction\nassets/mibs/RFC1271-MIB.txt:2040: index element `matrixSDSourceAddress' of row `matrixSDEntry' must have a size restriction\nassets/mibs/RFC1271-MIB.txt:2048: index element `matrixSDDestAddress' of row `matrixSDEntry' must have a size restriction\nassets/mibs/RFC1271-MIB.txt:2138: index element `matrixDSDestAddress' of row `matrixDSEntry' must have a size restriction\nassets/mibs/RFC1271-MIB.txt:2130: index element `matrixDSSourceAddress' of row `matrixDSEntry' must have a size restriction\nassets/mibs/RFC1271-MIB.txt:3042: index element `captureBufferIndex' of row `captureBufferEntry' must have a range restriction\nassets/mibs/RFC1271-MIB.txt:3320: index element `logIndex' of row `logEntry' must have a range restriction\nsmidump: module `assets/mibs/RFC1271-MIB.txt' contains errors, expect flawed output"
+    },
+    {
+      "module": "RIPv2-MIB",
+      "returncode": 0,
+      "oids": 38,
+      "types": 22,
+      "indices": 3,
+      "differences": [],
+      "diagnostic": "assets/mibs/RIPv2-MIB.txt:33: revision for last update is missing\nassets/mibs/RIPv2-MIB.txt:465: group 'rip2GlobalGroup' is both mandatory and optional in `rip2Compliance'\nassets/mibs/RIPv2-MIB.txt:468: group 'rip2IfStatGroup' is both mandatory and optional in `rip2Compliance'\nassets/mibs/RIPv2-MIB.txt:471: group 'rip2IfConfGroup' is both mandatory and optional in `rip2Compliance'\nassets/mibs/RIPv2-MIB.txt:474: group 'rip2PeerGroup' is both mandatory and optional in `rip2Compliance'"
+    },
+    {
+      "module": "RMON-MIB",
+      "returncode": 0,
+      "oids": 230,
+      "types": 167,
+      "indices": 18,
+      "differences": [],
+      "diagnostic": "assets/mibs/RMON-MIB.txt:1614: index element `hostAddress' of row `hostEntry' must have a size restriction\nassets/mibs/RMON-MIB.txt:2364: index element `matrixSDSourceAddress' of row `matrixSDEntry' must have a size restriction\nassets/mibs/RMON-MIB.txt:2372: index element `matrixSDDestAddress' of row `matrixSDEntry' must have a size restriction\nassets/mibs/RMON-MIB.txt:2466: index element `matrixDSDestAddress' of row `matrixDSEntry' must have a size restriction\nassets/mibs/RMON-MIB.txt:2458: index element `matrixDSSourceAddress' of row `matrixDSEntry' must have a size restriction"
+    },
+    {
+      "module": "RMON2-MIB",
+      "returncode": 0,
+      "oids": 296,
+      "types": 200,
+      "indices": 24,
+      "differences": [],
+      "diagnostic": "assets/mibs/RMON2-MIB.txt:1287: index element `addressMapSource' of row `addressMapEntry' should but cannot have a size restriction"
+    },
+    {
+      "module": "RSVP-MIB",
+      "returncode": 0,
+      "oids": 163,
+      "types": 133,
+      "indices": 7,
+      "differences": [],
+      "diagnostic": "assets/mibs/RSVP-MIB.txt:44: revision for last update is missing\nassets/mibs/RSVP-MIB.txt:588: range limit exceeds underlying basetype\nassets/mibs/RSVP-MIB.txt:1383: range limit exceeds underlying basetype\nassets/mibs/RSVP-MIB.txt:1447: range limit exceeds underlying basetype\nassets/mibs/RSVP-MIB.txt:1841: range limit exceeds underlying basetype\nassets/mibs/RSVP-MIB.txt:1902: range limit exceeds underlying basetype\nassets/mibs/RSVP-MIB.txt:2509: refined object `rsvpSenderFlowId' not listed in a mandatory or optional group\nassets/mibs/RSVP-MIB.txt:2671: refined object `rsvpResvFlowId' not listed in a mandatory or optional group\nassets/mibs/RSVP-MIB.txt:2683: refined object `rsvpResvFwdFlowId' not listed in a mandatory or optional group\nsmidump: module `assets/mibs/RSVP-MIB.txt' contains errors, expect flawed output"
+    },
+    {
+      "module": "SCTP-MIB",
+      "returncode": 0,
+      "oids": 87,
+      "types": 58,
+      "indices": 8,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "SMUX-MIB",
+      "returncode": 0,
+      "oids": 14,
+      "types": 8,
+      "indices": 2,
+      "differences": [],
+      "diagnostic": "assets/mibs/SMUX-MIB.txt:125: length of hexadecimal string `07fffffff' is not a multiple of 2\nassets/mibs/SMUX-MIB.txt:44: index element `smuxPindex' of row `smuxPeerEntry' must have a range restriction\nassets/mibs/SMUX-MIB.txt:116: index element `smuxTsubtree' of row `smuxTreeEntry' should but cannot have a size restriction\nsmidump: module `assets/mibs/SMUX-MIB.txt' contains errors, expect flawed output"
+    },
+    {
+      "module": "SNMP-COMMUNITY-MIB",
+      "returncode": 0,
+      "oids": 25,
+      "types": 12,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "SNMP-FRAMEWORK-MIB",
+      "returncode": 0,
+      "oids": 15,
+      "types": 4,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "SNMP-MPD-MIB",
+      "returncode": 0,
+      "oids": 12,
+      "types": 3,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "SNMP-NOTIFICATION-MIB",
+      "returncode": 0,
+      "oids": 29,
+      "types": 13,
+      "indices": 3,
+      "differences": [],
+      "diagnostic": "assets/mibs/SNMP-NOTIFICATION-MIB.txt:319: index element `snmpNotifyFilterSubtree' of row `snmpNotifyFilterEntry' should but cannot have a size restriction"
+    },
+    {
+      "module": "SNMP-PROXY-MIB",
+      "returncode": 0,
+      "oids": 18,
+      "types": 9,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "SNMP-REPEATER-MIB",
+      "returncode": 0,
+      "oids": 149,
+      "types": 84,
+      "indices": 13,
+      "differences": [],
+      "diagnostic": "assets/mibs/SNMP-REPEATER-MIB.txt:113: revision for last update is missing"
+    },
+    {
+      "module": "SNMP-SSH-TM-MIB",
+      "returncode": 0,
+      "oids": 18,
+      "types": 8,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "SNMP-TARGET-MIB",
+      "returncode": 0,
+      "oids": 32,
+      "types": 19,
+      "indices": 2,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "SNMP-TLS-TM-MIB",
+      "returncode": 0,
+      "oids": 59,
+      "types": 29,
+      "indices": 3,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "SNMP-TSM-MIB",
+      "returncode": 0,
+      "oids": 15,
+      "types": 5,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "SNMP-USER-BASED-SM-MIB",
+      "returncode": 0,
+      "oids": 36,
+      "types": 20,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "SNMP-USM-AES-MIB",
+      "returncode": 0,
+      "oids": 2,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "SNMP-USM-DH-OBJECTS-MIB",
+      "returncode": 0,
+      "oids": 24,
+      "types": 9,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "SNMP-USM-HMAC-SHA2-MIB",
+      "returncode": 0,
+      "oids": 5,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "SNMP-VIEW-BASED-ACM-MIB",
+      "returncode": 0,
+      "oids": 38,
+      "types": 22,
+      "indices": 4,
+      "differences": [],
+      "diagnostic": "assets/mibs/SNMP-VIEW-BASED-ACM-MIB.txt:632: index element `vacmViewTreeFamilySubtree' of row `vacmViewTreeFamilyEntry' should but cannot have a size restriction"
+    },
+    {
+      "module": "SNMPv2-CONF",
+      "returncode": 0,
+      "oids": 0,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": "assets/mibs/SNMPv2-CONF.txt:4: identifier `ObjectSyntax' cannot be imported from module `SNMPv2-SMI'\nsmidump: module `assets/mibs/SNMPv2-CONF.txt' contains errors, expect flawed output"
+    },
+    {
+      "module": "SNMPv2-MIB",
+      "returncode": 0,
+      "oids": 67,
+      "types": 45,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "SNMPv2-SMI",
+      "returncode": 0,
+      "oids": 15,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": "assets/mibs/SNMPv2-SMI.txt:182: range limit exceeds underlying basetype\nassets/mibs/SNMPv2-SMI.txt:182: range limits must be `lower-bound .. upper-bound'\nassets/mibs/SNMPv2-SMI.txt:187: range limit exceeds underlying basetype\nassets/mibs/SNMPv2-SMI.txt:187: range limits must be `lower-bound .. upper-bound'\nassets/mibs/SNMPv2-SMI.txt:193: range limit exceeds underlying basetype\nassets/mibs/SNMPv2-SMI.txt:193: range limits must be `lower-bound .. upper-bound'\nassets/mibs/SNMPv2-SMI.txt:198: range limit exceeds underlying basetype\nassets/mibs/SNMPv2-SMI.txt:198: range limits must be `lower-bound .. upper-bound'\nassets/mibs/SNMPv2-SMI.txt:208: range limits must be `lower-bound .. upper-bound'\nsmidump: module `assets/mibs/SNMPv2-SMI.txt' contains errors, expect flawed output"
+    },
+    {
+      "module": "SNMPv2-TC",
+      "returncode": 0,
+      "oids": 0,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "SNMPv2-TM",
+      "returncode": 0,
+      "oids": 8,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "TCP-MIB",
+      "returncode": 0,
+      "oids": 51,
+      "types": 33,
+      "indices": 3,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "TOKEN-RING-RMON-MIB",
+      "returncode": 0,
+      "oids": 182,
+      "types": 161,
+      "indices": 10,
+      "differences": [],
+      "diagnostic": "assets/mibs/TOKEN-RING-RMON-MIB.txt:721: index element `tokenRingMLHistorySampleIndex' of row `tokenRingMLHistoryEntry' must have a range restriction\nassets/mibs/TOKEN-RING-RMON-MIB.txt:1065: index element `tokenRingPHistorySampleIndex' of row `tokenRingPHistoryEntry' must have a range restriction\nassets/mibs/TOKEN-RING-RMON-MIB.txt:1476: index element `ringStationIfIndex' of row `ringStationEntry' must have a range restriction\nassets/mibs/TOKEN-RING-RMON-MIB.txt:1739: index element `ringStationOrderIfIndex' of row `ringStationOrderEntry' must have a range restriction\nassets/mibs/TOKEN-RING-RMON-MIB.txt:1752: index element `ringStationOrderOrderIndex' of row `ringStationOrderEntry' must have a range restriction\nassets/mibs/TOKEN-RING-RMON-MIB.txt:1811: index element `ringStationConfigControlIfIndex' of row `ringStationConfigControlEntry' must have a range restriction\nassets/mibs/TOKEN-RING-RMON-MIB.txt:1903: index element `ringStationConfigIfIndex' of row `ringStationConfigEntry' must have a range restriction\nassets/mibs/TOKEN-RING-RMON-MIB.txt:2035: index element `sourceRoutingStatsIfIndex' of row `sourceRoutingStatsEntry' must have a range restriction\nsmidump: module `assets/mibs/TOKEN-RING-RMON-MIB.txt' contains errors, expect flawed output"
+    },
+    {
+      "module": "TRANSPORT-ADDRESS-MIB",
+      "returncode": 0,
+      "oids": 18,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "TUNNEL-MIB",
+      "returncode": 0,
+      "oids": 42,
+      "types": 25,
+      "indices": 3,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "UCD-DEMO-MIB",
+      "returncode": 0,
+      "oids": 7,
+      "types": 4,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "UCD-DISKIO-MIB",
+      "returncode": 0,
+      "oids": 15,
+      "types": 12,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "UCD-DLMOD-MIB",
+      "returncode": 0,
+      "oids": 9,
+      "types": 6,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "UCD-IPFILTER-MIB",
+      "returncode": 0,
+      "oids": 23,
+      "types": 14,
+      "indices": 4,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "UCD-IPFWACC-MIB",
+      "returncode": 0,
+      "oids": 29,
+      "types": 26,
+      "indices": 1,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "UCD-SNMP-MIB",
+      "returncode": 0,
+      "oids": 179,
+      "types": 137,
+      "indices": 7,
+      "differences": [],
+      "diagnostic": "assets/mibs/UCD-SNMP-MIB.txt:1246: index element `mrIndex' of row `mrEntry' should but cannot have a size restriction"
+    },
+    {
+      "module": "UDP-MIB",
+      "returncode": 0,
+      "oids": 31,
+      "types": 16,
+      "indices": 2,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "UPS-MIB",
+      "returncode": 0,
+      "oids": 144,
+      "types": 59,
+      "indices": 4,
+      "differences": [],
+      "diagnostic": "assets/mibs/UPS-MIB.txt:32: revision for last update is missing\nassets/mibs/UPS-MIB.txt:1287: object `upsAlarmId' of notification `upsTrapAlarmEntryAdded' must not be `not-accessible'\nassets/mibs/UPS-MIB.txt:1297: object `upsAlarmId' of notification `upsTrapAlarmEntryRemoved' must not be `not-accessible'\nassets/mibs/UPS-MIB.txt:1352: named number `normal(2)' illegal in sub-type\nassets/mibs/UPS-MIB.txt:1352: named number `battery(4)' illegal in sub-type\nassets/mibs/UPS-MIB.txt:1430: named number `normal(2)' illegal in sub-type\nassets/mibs/UPS-MIB.txt:1430: named number `battery(4)' illegal in sub-type\nassets/mibs/UPS-MIB.txt:1518: named number `normal(2)' illegal in sub-type\nassets/mibs/UPS-MIB.txt:1518: named number `battery(4)' illegal in sub-type\nsmidump: module `assets/mibs/UPS-MIB.txt' contains errors, expect flawed output"
+    },
+    {
+      "module": "UUID-TC-MIB",
+      "returncode": 0,
+      "oids": 1,
+      "types": 0,
+      "indices": 0,
+      "differences": [],
+      "diagnostic": ""
+    },
+    {
+      "module": "VRRP-MIB",
+      "returncode": 0,
+      "oids": 54,
+      "types": 36,
+      "indices": 2,
+      "differences": [],
+      "diagnostic": ""
+    }
+  ]
+}

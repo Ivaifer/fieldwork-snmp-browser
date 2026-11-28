@@ -1,0 +1,11 @@
+.venv/
+.tools/
+build/
+dist/
+release/
+qt-sources/
+__pycache__/
+*.py[cod]
+FieldworkData/
+.qa/
+
