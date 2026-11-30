@@ -1,0 +1,4 @@
+99 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+99 INFO: Python: 3.14.6
+117 INFO: Platform: Windows-11-10.0.26100-SP0
+117 INFO: Python environment: D:\codex_projects\snmp-browser-windows-snmp-browser-windows\.venv

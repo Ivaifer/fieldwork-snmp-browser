@@ -1,4 +1,4 @@
-"""Atomic portable state protected for the current Windows account."""
+"""Atomic state protected for the current OS account."""
 from .i18n import t
 import base64
 import ctypes as ct
@@ -7,6 +7,8 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import sys
+from .platform_support import linux_crypt, linux_key, LINUX_MAGIC
 
 MAGIC = b"FWS1"
 STATE_SCHEMA=2
@@ -15,6 +17,13 @@ class Blob(ct.Structure):
 
 
 def dpapi(raw, protect):
+    # Keep the public entry point and Windows wire format for existing files.
+    if sys.platform == "linux":
+        return linux_crypt(raw, protect)
+    if sys.platform != "win32":
+        raise OSError("Unsupported operating system")
+    if not protect and raw.startswith(LINUX_MAGIC):
+        raise ValueError(t("error.protection_platform"))
     crypt = ct.WinDLL("crypt32", use_last_error=True)
     kernel = ct.WinDLL("kernel32", use_last_error=True)
     func = crypt.CryptProtectData if protect else crypt.CryptUnprotectData
@@ -84,6 +93,10 @@ class StateStore:
         return data
 
     def save(self, data):
+        if sys.platform == "linux":
+            self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
+            self.root.chmod(0o700)
+            linux_key(create=not self.path.exists())
         atomic_write(self.path, MAGIC + dpapi(json.dumps({**data,"schema_version":STATE_SCHEMA}, ensure_ascii=False).encode("utf-8"), True))
 
 

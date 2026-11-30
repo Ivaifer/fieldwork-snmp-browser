@@ -1,4 +1,5 @@
 .venv/
+.venv-linux/
 .tools/
 build/
 dist/
@@ -11,3 +12,4 @@ FieldworkData/
 
 assets/build-info.json
 assets/Fieldwork.version
+assets/fieldwork.png

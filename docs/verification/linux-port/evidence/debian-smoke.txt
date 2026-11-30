@@ -1,0 +1,3 @@
+debian: installed package
+PASS: packaged Linux GUI, ru, SNMPv3 authPriv BULK WALK, 7 OIDs, offline MIB import, encrypted state
+PASS: package removed and encrypted workspace checksum preserved

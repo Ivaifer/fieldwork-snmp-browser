@@ -1,0 +1,15 @@
+test_real_secret_service_roundtrip (tests.test_platform_support.LinuxIntegrationTests.test_real_secret_service_roundtrip) ... skipped 'Real Secret Service integration requires Linux'
+test_linux_language_precedence (tests.test_platform_support.PlatformTests.test_linux_language_precedence) ... ok
+test_linux_state_and_export_are_authenticated (tests.test_platform_support.PlatformTests.test_linux_state_and_export_are_authenticated) ... ok
+test_platform_files_rejected (tests.test_platform_support.PlatformTests.test_platform_files_rejected) ... ok
+test_secret_service_lifecycle (tests.test_platform_support.PlatformTests.test_secret_service_lifecycle) ... ok
+test_unavailable_backend_does_not_replace_good_state (tests.test_platform_support.PlatformTests.test_unavailable_backend_does_not_replace_good_state) ... ok
+test_xdg_and_windows_workspace (tests.test_platform_support.PlatformTests.test_xdg_and_windows_workspace) ... ok
+test_common_dependency_pins_match_windows (tests.test_linux_packaging.LinuxPackagingTests.test_common_dependency_pins_match_windows) ... ok
+test_reject_non_linux_executable_and_missing_assets (tests.test_linux_packaging.LinuxPackagingTests.test_reject_non_linux_executable_and_missing_assets) ... ok
+test_reject_workspace_in_bundle (tests.test_linux_packaging.LinuxPackagingTests.test_reject_workspace_in_bundle) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.059s
+
+OK (skipped=1)

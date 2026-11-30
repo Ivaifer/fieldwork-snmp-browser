@@ -1,4 +1,4 @@
-"""Launch a separate SNMP4J JVM bound exclusively to Windows loopback."""
+"""Launch a separate SNMP4J JVM bound exclusively to loopback."""
 import os
 from pathlib import Path
 import queue
@@ -15,7 +15,7 @@ RECEIVER_ID = "80001370050908070605"
 
 def java_tool(name):
     if os.environ.get("JAVA_HOME"):
-        exe = Path(os.environ["JAVA_HOME"]) / "bin" / (name + ".exe")
+        exe = Path(os.environ["JAVA_HOME"]) / "bin" / (name + (".exe" if os.name == "nt" else ""))
         if exe.is_file():
             return str(exe)
     found = shutil.which(name)
@@ -29,7 +29,7 @@ def java_tool(name):
 
 def compile_peer():
     if not JAR.exists():
-        raise RuntimeError("Run tools/Get-TestPeer.ps1 to fetch SNMP4J first.")
+        raise RuntimeError("Run python tools/get_test_peer.py to fetch SNMP4J first.")
     source=ROOT/"tests/LoopbackAgent.java"
     compiled=JAR.parent/"LoopbackAgent.class"
     if compiled.exists() and compiled.stat().st_mtime_ns >= max(source.stat().st_mtime_ns,JAR.stat().st_mtime_ns):

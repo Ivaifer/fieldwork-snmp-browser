@@ -2,6 +2,8 @@
 import ctypes
 import json
 import locale
+import os
+import sys
 from pathlib import Path
 import re
 
@@ -12,11 +14,20 @@ qt_translator = None
 
 
 def system_language():
-    try:
-        tag = locale.windows_locale[ctypes.windll.kernel32.GetUserDefaultUILanguage()]
-    except (AttributeError,KeyError,OSError):
-        tag = locale.getlocale()[0] or "en"
-    code = tag.replace("-","_").split("_")[0].lower()
+    if sys.platform == "win32":
+        try:
+            tag = locale.windows_locale[ctypes.windll.kernel32.GetUserDefaultUILanguage()]
+        except (AttributeError,KeyError,OSError):
+            tag = locale.getlocale()[0] or "en"
+    else:
+        tag = next((os.environ[name] for name in ("LC_ALL", "LC_MESSAGES", "LANG") if os.environ.get(name)),
+                   locale.getlocale()[0] or "en")
+        if tag not in ("C", "POSIX", "C.UTF-8", "C.utf8") and os.environ.get("LANGUAGE"):
+            for preferred in os.environ["LANGUAGE"].split(":"):
+                code = preferred.replace("-", "_").split("_")[0].split(".")[0].lower()
+                if code in CATALOGS:
+                    return code
+    code = tag.replace("-","_").split("_")[0].split(".")[0].lower()
     return code if code in CATALOGS else "en"
 
 

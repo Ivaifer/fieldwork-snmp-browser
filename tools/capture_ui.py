@@ -1,6 +1,7 @@
 """Capture the rendered Qt widgets using actual SNMP4J responses."""
 import os
-os.environ["QT_QPA_PLATFORM"]="windows"
+if os.name == "nt":
+    os.environ.setdefault("QT_QPA_PLATFORM","windows")
 import sys
 import tempfile
 from pathlib import Path

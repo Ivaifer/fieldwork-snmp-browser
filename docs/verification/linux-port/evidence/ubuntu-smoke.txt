@@ -1,0 +1,9 @@
+Fieldwork-0.1.1-linux-x64.tar.gz: OK
+fieldwork_0.1.1_amd64.deb: OK
+Ubuntu: onedir
+PASS: packaged Linux GUI, ru, SNMPv3 authPriv BULK WALK, 7 OIDs, offline MIB import, encrypted state
+Ubuntu: extracted archive
+PASS: packaged Linux GUI, ru, SNMPv3 authPriv BULK WALK, 7 OIDs, offline MIB import, encrypted state
+ubuntu: installed package
+PASS: packaged Linux GUI, ru, SNMPv3 authPriv BULK WALK, 7 OIDs, offline MIB import, encrypted state
+PASS: package removed and encrypted workspace checksum preserved

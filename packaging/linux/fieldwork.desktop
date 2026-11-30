@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Fieldwork SNMP Browser
+Name[ru]=Fieldwork — браузер SNMP
+Comment=Browse MIBs, query SNMP devices and receive notifications
+Exec=/opt/fieldwork/Fieldwork
+Icon=fieldwork
+Terminal=false
+Categories=Network;Utility;
+StartupNotify=true

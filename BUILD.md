@@ -1,5 +1,8 @@
 # Сборка Fieldwork для Windows x64
 
+Сборка для Ubuntu/Debian выполняется в Linux: `bash build-linux.sh`.
+Зависимости, выходные артефакты и статус проверки описаны в [Linux guide](docs/LINUX.md).
+
 Для этой сборки использовались Windows x64 (build 26100), CPython 3.14.6 x64 и PowerShell. Все версии Python-пакетов зафиксированы в `requirements-lock.txt`. Для запуска готовой версии достаточно распаковать portable ZIP.
 
 ## Быстрая сборка

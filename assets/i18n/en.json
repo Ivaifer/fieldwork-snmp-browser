@@ -147,7 +147,7 @@
   "dialog.export_profiles": "Export profiles",
   "dialog.import_profiles": "Import profiles",
   "dialog.credentials": "Include protected credentials?",
-  "dialog.credentials_text": "Include credentials encrypted for this Windows account? Choose No for a portable, credential-free export.",
+  "dialog.credentials_text": "Include credentials encrypted for the current OS account? Choose No to move profiles without secrets to another system.",
   "dialog.export_log": "Export diagnostic log",
   "dialog.export_raw": "Export raw packets (may contain community strings)",
   "dialog.users": "Receiver USM users",
@@ -510,5 +510,8 @@
   "mib.hint_issue.size": "OCTET STRING length does not match SIZE",
   "mib.hint_issue.input": "DISPLAY-HINT input exceeds 65535 octets",
   "mib.check.native": "{object}: constraint exceeds the base {type} limits",
-  "mib.reason.strict": "Strict SMI grammar rejected the source"
+  "mib.reason.strict": "Strict SMI grammar rejected the source",
+  "error.secret_service": "Cannot access the system Secret Service. Start or unlock your desktop keyring (GNOME Keyring, KWallet or KeePassXC) and retry. If the Fieldwork key was deleted, restore it from your keyring backup. No plaintext data was saved.",
+  "error.protection_platform": "This protected file belongs to another operating system. Export profiles without secrets on the original system and enter credentials again.",
+  "error.protected_data": "Cannot decrypt this file: it is damaged or belongs to a different account key."
 }

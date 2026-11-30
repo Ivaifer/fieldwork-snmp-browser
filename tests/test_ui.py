@@ -1,5 +1,6 @@
 """Qt controls exercise the production request path against a separate SNMP4J process."""
 import os
+import sys
 os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
 import json
 from pathlib import Path
@@ -26,7 +27,7 @@ def application():
     global APP
     if APP is None:
         APP=QApplication.instance() or QApplication([])
-        if APP.platformName()=="offscreen":
+        if APP.platformName()=="offscreen" and os.name == "nt":
             for name in ("segoeui.ttf","segoeuib.ttf","seguisb.ttf","consola.ttf","consolab.ttf"):
                 QFontDatabase.addApplicationFont(str(Path(os.environ["WINDIR"])/"Fonts"/name))
         APP.setStyle("Fusion")
@@ -318,10 +319,11 @@ class UiTests(unittest.TestCase):
         for key,text in i18n.CATALOGS["en"].items():
             fields=lambda s:{v for _,v,_,_ in string.Formatter().parse(s) if v}
             self.assertEqual(fields(text),fields(i18n.CATALOGS["ru"][key]),key)
-        with patch("ctypes.windll.kernel32.GetUserDefaultUILanguage",return_value=0x0419):
-            self.assertEqual(i18n.system_language(),"ru")
-        with patch("ctypes.windll.kernel32.GetUserDefaultUILanguage",return_value=0x0411):
-            self.assertEqual(i18n.system_language(),"en")
+        if sys.platform == "win32":
+            with patch("ctypes.windll.kernel32.GetUserDefaultUILanguage",return_value=0x0419):
+                self.assertEqual(i18n.system_language(),"ru")
+            with patch("ctypes.windll.kernel32.GetUserDefaultUILanguage",return_value=0x0411):
+                self.assertEqual(i18n.system_language(),"en")
         with tempfile.TemporaryDirectory() as directory:
             store=StateStore(directory)
             with patch("fieldwork.window.system_language",return_value="ru"):

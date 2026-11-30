@@ -1,0 +1,78 @@
+name: Platform checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python -m pip install -r requirements-lock.txt
+      - run: python tools/get_test_peer.py
+      - run: python -m unittest discover -v
+      - run: python tools/prepare_build.py
+      - run: python -m PyInstaller --noconfirm --log-level WARN --distpath build/staging Fieldwork.spec
+  ubuntu:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: System dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnome-keyring dbus-x11 xvfb xauth xdotool patchelf libegl1 libgl1 libopengl0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0
+      - run: python -m pip install -r requirements-linux-lock.txt
+      - name: Test, build, install and remove as ordinary user
+        shell: bash
+        run: |
+          export HOME="$RUNNER_TEMP/fieldwork-home"
+          mkdir -p "$HOME"
+          dbus-run-session -- bash tools/linux_ci_session.sh build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fieldwork-linux-amd64
+          path: |
+            release/*linux-x64.tar.gz
+            release/*_amd64.deb
+            release/*linux.txt
+  debian:
+    needs: ubuntu
+    runs-on: ubuntu-24.04
+    container: debian:13
+    steps:
+      - name: Install runtime and test prerequisites
+        run: |
+          apt-get update
+          apt-get install -y ca-certificates git python3 python3-venv python3-pip default-jdk gnome-keyring dbus-x11 xvfb xauth xdotool sudo
+          useradd --create-home --shell /bin/bash qa
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: fieldwork-linux-amd64
+          path: release
+      - name: Install package and prepare tests
+        run: |
+          apt-get install -y ./release/fieldwork_*_amd64.deb
+          python3 -m venv .venv-ci
+          .venv-ci/bin/python -m pip install -r requirements-linux-lock.txt
+          chown -R qa:qa "$GITHUB_WORKSPACE"
+      - name: Run Debian tests and installed GUI as ordinary user
+        run: |
+          su qa -c "cd '$GITHUB_WORKSPACE' && export PATH='$GITHUB_WORKSPACE/.venv-ci/bin:/usr/bin:/bin' && dbus-run-session -- bash -c 'bash tools/linux_ci_session.sh && xvfb-run -a python tools/smoke_linux.py /usr/bin/fieldwork'"
+          apt-get remove -y fieldwork

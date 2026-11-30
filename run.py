@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QApplication,QMessageBox
 from fieldwork.storage import StateStore
 from fieldwork.window import Window
 from fieldwork import __version__
+from fieldwork.platform_support import workspace_directory, linux_key
 
 
 def main():
@@ -22,12 +23,16 @@ def main():
     app.setApplicationVersion(__version__)
     app.setStyle("Fusion")
     root=(Path(sys.executable) if getattr(sys,"frozen",False) else Path(__file__)).resolve().parent
-    store=StateStore(args.data_dir or root/"FieldworkData")
+    store=StateStore(args.data_dir or workspace_directory(root))
     try:
         store.root.mkdir(parents=True,exist_ok=True)
+        if sys.platform == "linux":
+            store.root.chmod(0o700)
         lock=QLockFile(str(store.root/"workspace.lock"))
         if not lock.tryLock(0):
             raise OSError(t('error.workspace_lock'))
+        if sys.platform == "linux":
+            linux_key(create=not store.path.exists())
         state=store.load()
     except (OSError,ValueError) as exc:
         QMessageBox.critical(None,t("app.name"),str(explain(exc)))

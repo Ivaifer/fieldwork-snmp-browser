@@ -58,20 +58,35 @@ if __name__=="__main__":
     b=Peer(identity="80001370050A0B0C0D0E")
     try:
         if args.ui:
-            import ctypes
-            from ctypes import wintypes
             import tempfile
-            os.environ["QT_QPA_PLATFORM"]="windows"
+            if os.name == "nt":
+                os.environ.setdefault("QT_QPA_PLATFORM", "windows")
             from tests.test_ui import application
             from fieldwork.storage import StateStore
             from fieldwork.window import Window
             from PySide6.QtCore import Qt
-            class Memory(ctypes.Structure):
-                _fields_=[("cb",wintypes.DWORD),("faults",wintypes.DWORD)]+[(n,ctypes.c_size_t) for n in (
-                    "peak","working","quota_peak_paged","quota_paged","quota_peak_nonpaged","quota_nonpaged","pagefile","peak_pagefile","private")]
-            kernel=ctypes.WinDLL("kernel32");kernel.GetCurrentProcess.restype=wintypes.HANDLE
-            query=ctypes.WinDLL("psapi").GetProcessMemoryInfo
-            query.argtypes=[wintypes.HANDLE,ctypes.POINTER(Memory),wintypes.DWORD]
+            if os.name == "nt":
+                import ctypes
+                from ctypes import wintypes
+                class Memory(ctypes.Structure):
+                    _fields_=[("cb",wintypes.DWORD),("faults",wintypes.DWORD)]+[(n,ctypes.c_size_t) for n in (
+                        "peak","working","quota_peak_paged","quota_paged","quota_peak_nonpaged","quota_nonpaged","pagefile","peak_pagefile","private")]
+                kernel=ctypes.WinDLL("kernel32");kernel.GetCurrentProcess.restype=wintypes.HANDLE
+                query=ctypes.WinDLL("psapi").GetProcessMemoryInfo
+                query.argtypes=[wintypes.HANDLE,ctypes.POINTER(Memory),wintypes.DWORD]
+                def memory_sample():
+                    info=Memory();info.cb=ctypes.sizeof(info)
+                    if not query(kernel.GetCurrentProcess(),ctypes.byref(info),info.cb):raise ctypes.WinError()
+                    return {"working_bytes":info.working,"private_bytes":info.private}
+            else:
+                def memory_sample():
+                    fields={}
+                    for record in Path("/proc/self/smaps_rollup").read_text().splitlines():
+                        if ":" in record:
+                            key,value=record.split(":",1)
+                            fields[key]=int(value.split()[0])*1024
+                    return {"working_bytes":fields["Rss"],
+                            "private_bytes":fields["Private_Clean"]+fields["Private_Dirty"]}
             app=application();samples=[]
             with tempfile.TemporaryDirectory() as tmp:
                 window=Window(StateStore(tmp),{"language":"en"})
@@ -83,9 +98,7 @@ if __name__=="__main__":
                     while not future.done():
                         app.processEvents();now=time.monotonic();maximum_gap=max(maximum_gap,now-last);last=now
                         if now-sample_at>=2:
-                            info=Memory();info.cb=ctypes.sizeof(info)
-                            if not query(kernel.GetCurrentProcess(),ctypes.byref(info),info.cb):raise ctypes.WinError()
-                            samples.append({"seconds":round(now-start,2),"working_bytes":info.working,"private_bytes":info.private})
+                            samples.append({"seconds":round(now-start,2),**memory_sample()})
                             sample_at=now
                         time.sleep(.02)
                     result=future.result()

@@ -90,8 +90,8 @@ def main():
     binary_zip = RELEASE / f"Fieldwork-{__version__}-windows-x64.zip"
     publish(binary_zip, "Fieldwork", [*program, *common])
     source = [(ROOT / name, Path(name)) for name in
-              ("run.py", "Fieldwork.spec", "build.ps1", "requirements-lock.txt", ".gitignore", ".gitattributes")]
-    for folder in ("fieldwork", "assets", "tests", "tools", "vendor"):
+              ("run.py", "Fieldwork.spec", "build.ps1", "build-linux.sh", "requirements-lock.txt", "requirements-linux-lock.txt", ".gitignore", ".gitattributes")]
+    for folder in ("fieldwork", "assets", "tests", "tools", "vendor", "packaging", ".github"):
         source.extend((p, p.relative_to(ROOT)) for p in tree(ROOT / folder))
     qt_source_dir = RELEASE / "qt-sources"
     if not qt_source_dir.is_dir():
