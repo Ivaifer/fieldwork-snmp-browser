@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QPushButton
 
 from fieldwork import i18n
 from fieldwork.storage import StateStore
@@ -47,7 +48,7 @@ class MibUiTests(unittest.TestCase):
         self.parent.write_text(PARENT,encoding="utf-8")
         self.child.write_text(CHILD,encoding="utf-8")
         self.other.write_text(CHILD.replace("FWS-CHILD","FWS-OTHER").replace("testThing","otherThing").replace("testFlags","otherFlags"),encoding="utf-8")
-        self.w.load_mibs([str(self.child),str(self.other)])
+        self.w.load_mibs([str(self.parent),str(self.child),str(self.other)])
         wait(lambda:self.w.mib_job is None,20)
         self.assertIn("FWS-CHILD",self.w.catalog.modules)
         self.assertIn("FWS-OTHER",self.w.catalog.modules)
@@ -141,6 +142,39 @@ class MibUiTests(unittest.TestCase):
         self.w.change_language("en")
         self.select_name("FWS-CHILD")
         self.assertEqual(m.grid.current()["State"],"Loaded manually")
+
+    def test_file_picker_loads_dependencies_without_opening_disk_image(self):
+        child=self.root/"child.custom"
+        child.write_text(CHILD,encoding="utf-8")
+        (self.root/"FWS-ROOT").write_text(PARENT,encoding="utf-8")
+        unrelated=self.root/"disk.qcow2"
+        unrelated.write_bytes(b"QFI\xfb")
+        unneeded=self.root/"unneeded.mib"
+        unneeded.write_text(PARENT.replace("FWS-ROOT","UNNEEDED-MIB"),encoding="utf-8")
+        open_file=Path.open
+        opened=[]
+        def track_open(path,*args,**kwargs):
+            opened.append(path)
+            return open_file(path,*args,**kwargs)
+        with patch.object(Path,"open",track_open), patch(
+                "fieldwork.mib_manager.QFileDialog.getOpenFileNames",return_value=([str(child)],"")):
+            self.manager.import_files.click()
+            wait(lambda:self.w.mib_job is None,20)
+        self.assertIn("FWS-CHILD",self.w.catalog.modules)
+        self.assertIn("FWS-ROOT",self.w.catalog.modules)
+        self.assertNotIn(unrelated,opened)
+        self.assertNotIn(unneeded,opened)
+
+    def test_footer_stays_visible_at_high_scale_in_short_dialog(self):
+        self.w.change_language("ru")
+        self.w.state.update(scale="200%",font_size=24)
+        self.w.apply_theme()
+        self.manager.resize(800,350)
+        application().processEvents()
+        for button in (self.manager.load,self.manager.unload,self.manager.remove,self.manager.actions,
+                       next(button for button in self.manager.findChildren(QPushButton)
+                            if button.text()==i18n.t("action.close"))):
+            self.assertEqual(button.visibleRegion().boundingRect(),button.rect(),button.text())
 
     def test_cancel_background_index_keeps_active_catalog(self):
         folder=self.root/"many"

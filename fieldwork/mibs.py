@@ -10,11 +10,12 @@ from .domain import dotted, oid_parts
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 MIB_DIR = ASSETS / "mibs"
+MIB_SUFFIXES = {"", ".mib", ".txt", ".asn", ".asn1", ".my", ".smi"}
 
 
 def candidates(directory, recursive=False):
     iterator = directory.rglob("*") if recursive else directory.glob("*")
-    return sorted(p for p in iterator if p.is_file())
+    return sorted(p for p in iterator if p.suffix.lower() in MIB_SUFFIXES and p.is_file())
 
 
 def source_text(path):

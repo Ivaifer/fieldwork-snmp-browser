@@ -1,14 +1,14 @@
-from .i18n import t, bind, render
+from .i18n import t, bind, header, render
 from dataclasses import asdict
 import json
 from pathlib import Path
 
 from PySide6.QtCore import Qt,QByteArray
 from PySide6.QtWidgets import (
-    QDialog, QFileDialog, QInputDialog, QMessageBox, QPlainTextEdit, QSplitter, QTabWidget,
+    QCheckBox, QDialog, QFileDialog, QInputDialog, QMessageBox, QPlainTextEdit, QSplitter, QTabWidget,
     QVBoxLayout, QWidget
 )
-from .browser import restore_split,state_of
+from .browser import OPTIONAL_RESULT_COLS,restore_split,state_of
 from .diagnostics import write_pcap
 from .presentation import packet_text
 from .domain import Device
@@ -155,6 +155,13 @@ class SettingsPage(QWidget):
         note=label('hint.raw',"hint")
         note.setWordWrap(True)
         lay.addWidget(card(column(label('label.packet_diagnostics',"section"),self.raw,note)))
+        self.result_columns={}
+        for name in OPTIONAL_RESULT_COLS:
+            visible=bind(QCheckBox(),"setText",header(name))
+            visible.setChecked(name not in main.state.get("hidden_result_columns",[]))
+            visible.toggled.connect(self.change_result_columns)
+            self.result_columns[name]=visible
+        lay.addWidget(card(column(label("label.result_columns","section"),row(*self.result_columns.values(),None))))
         self.walk_limit=spin(1,1000000,main.state.get("walk_limit",100000))
         self.walk_seconds=spin(1,86400,main.state.get("walk_seconds",900))
         self.mib_validation=combo(("mib.mode.strict","mib.mode.compatibility"))
@@ -175,6 +182,13 @@ class SettingsPage(QWidget):
         self.main.capture=enabled
         if not enabled:
             self.main.purge_raw()
+
+    def change_result_columns(self):
+        self.main.state["hidden_result_columns"]=[name for name,control in self.result_columns.items()
+                                                 if not control.isChecked()]
+        for session in self.main.sessions:
+            session.apply_result_columns()
+        self.main.save_timer.start()
 
     def apply(self):
         self.main.state.update(theme=("Light","Dark")[self.theme.currentIndex()],font_size=self.size.value(),scale=self.scale.currentText())

@@ -165,7 +165,14 @@ class DeviceForm(QWidget):
         self.priv_password = line(secret=True)
         self.context = line(placeholder='hint.default')
         self.context_engine = line(placeholder='hint.automatic', mono=True)
-        self.community_box = field('label.community', self.community)
+        reveal=btn("action.show_community")
+        reveal.setCheckable(True)
+        def set_community_visible(visible):
+            self.community.setEchoMode(QLineEdit.EchoMode.Normal if visible else QLineEdit.EchoMode.Password)
+            bind(reveal,"setText",t("action.hide_community" if visible else "action.show_community"))
+        reveal.toggled.connect(set_community_visible)
+        self.community_box = field('label.community',row((self.community,1),reveal))
+        bind(self.community,"setAccessibleName",t("label.community"))
         top = row((field('label.host',self.host),4), (field('label.port',self.port),1),
                   (field('label.version',self.version),1), (self.community_box,3), (field('label.timeout',self.timeout),1),
                   (field('label.retries',self.retries),1))

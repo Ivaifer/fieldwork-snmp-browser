@@ -8,7 +8,7 @@ import time
 from PySide6.QtCore import Qt, QTimer, QByteArray
 from PySide6.QtWidgets import (
     QApplication, QInputDialog, QMenu, QPlainTextEdit, QSplitter, QStackedWidget, QTextBrowser, QTreeWidget,
-    QTreeWidgetItem, QVBoxLayout, QWidget
+    QHeaderView, QStyle, QTreeWidgetItem, QVBoxLayout, QWidget
 )
 from .domain import Device, OPS, SYS_DESCR, dotted, now
 from .network import Client,RequestError,OperationResult
@@ -19,6 +19,7 @@ from .widgets import (check,DeviceForm, Grid, btn, card, column, combo, edit_bin
                       line, row, spin, tr)
 
 RESULT_COLS = ("Number","Timestamp","Device","OID","Name","Type","Value","Response Time","Status","Complete","Reason")
+OPTIONAL_RESULT_COLS = ("Response Time","Status","Complete","Reason")
 TABLE_DEFAULT = "1.3.6.1.2.1.2.2"
 
 
@@ -41,13 +42,19 @@ class MibTree(QWidget):
         self.search.setClearButtonEnabled(True)
         self.mode = combo(("choice.hierarchy","choice.module"))
         self.tree = QTreeWidget()
+        self.tree.setColumnCount(2)
+        self.tree.header().setStretchLastSection(False)
+        self.tree.header().setSectionResizeMode(0,QHeaderView.ResizeMode.Stretch)
+        self.tree.header().setSectionResizeMode(1,QHeaderView.ResizeMode.Fixed)
+        self.tree.setColumnWidth(1,32)
         self.tree.setHeaderHidden(True)
         self.tree.setUniformRowHeights(True)
         self.tree.setIndentation(17)
         self.tree.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.tree.customContextMenuRequested.connect(self.context)
         self.tree.currentItemChanged.connect(self.selection)
-        self.tree.itemDoubleClicked.connect(lambda item,_:self.use(item))
+        self.tree.itemDoubleClicked.connect(guarded(self,self.double_click))
+        self.tree.itemClicked.connect(guarded(self,self.click))
         self.find_timer=QTimer(self,singleShot=True,interval=180)
         self.search.textChanged.connect(lambda _:self.find_timer.start())
         self.find_timer.timeout.connect(self.rebuild)
@@ -66,11 +73,28 @@ class MibTree(QWidget):
         self.tree.setUpdatesEnabled(False)
         self.tree.clear()
         q=self.search.text().strip().casefold()
+        table_icon=self.style().standardIcon(QStyle.StandardPixmap.SP_FileDialogDetailedView)
+        tables={}
         def make(parent,text,node=None):
             item=QTreeWidgetItem(parent,[text])
             if node:
                 item.setData(0,Qt.ItemDataRole.UserRole,node)
                 item.setToolTip(0,f"{node.full_name}\n{node.info['oid']}  ·  {node.kind}")
+                if node.kind in ("table","row","column"):
+                    levels={"table":0,"row":1,"column":2}[node.kind]
+                    root=node.oid[:len(node.oid)-levels]
+                    key=(node.module,root)
+                    if key not in tables:
+                        try:
+                            catalog.table(root,node.module)
+                        except ValueError:
+                            tables[key]=False
+                        else:
+                            tables[key]=True
+                    if tables[key]:
+                        item.setIcon(1,table_icon)
+                        item.setToolTip(1,t("action.open_table"))
+                        item.setData(1,Qt.ItemDataRole.AccessibleTextRole,str(t("action.open_table")))
             return item
         try:
             if q:
@@ -125,6 +149,31 @@ class MibTree(QWidget):
         if operation:
             self.session.execute(operation)
 
+    def click(self,item,column):
+        if column==1 and not item.icon(1).isNull() and not self.session.task:
+            self.use(item,"TABLE VIEW")
+
+    def double_click(self,item,column):
+        node=item.data(0,Qt.ItemDataRole.UserRole)
+        if column!=0 or node is None:
+            return
+        access=(node.info.get("maxaccess") or "").lower().replace("-","")
+        if access in ("notaccessible","accessiblefornotify","writeonly"):
+            self.use(item)
+        elif node.kind=="scalar" and not self.session.task:
+            self.use(item,"GET")
+        elif node.kind=="column" and not self.session.task:
+            try:
+                target=self.session.main.catalog.resolve(self.session.oid.text())
+            except ValueError:
+                target=()
+            if target[:len(node.oid)]==node.oid and len(target)>len(node.oid):
+                self.session.execute("GET")
+            else:
+                self.use(item)
+        else:
+            self.use(item)
+
     def context(self,pos):
         item=self.tree.itemAt(pos)
         if not item or not (node:=item.data(0,Qt.ItemDataRole.UserRole)):
@@ -133,7 +182,7 @@ class MibTree(QWidget):
         for op in ("GET","GETNEXT","WALK","SET","TABLE VIEW"):
             action=menu.addAction(op,lambda checked=False,x=op:guarded(self,lambda:self.use(item,x))())
             if op=="TABLE VIEW":
-                action.setEnabled(node.kind in ("table","row","column"))
+                action.setEnabled(not item.icon(1).isNull())
         menu.addSeparator()
         instance=node.info["oid"] + (".0" if node.kind=="scalar" else "")
         menu.addAction(t("bookmarks.add"),lambda:self.session.bookmark(instance))
@@ -258,7 +307,17 @@ class Session(QWidget):
         restore_split(self.vertical,s,"vertical",[425,180])
         if s.get("columns"):
             self.results.view.horizontalHeader().restoreState(QByteArray.fromBase64(s["columns"].encode()))
+        self.apply_result_columns()
         self.refresh_profiles()
+
+    def apply_result_columns(self):
+        hidden=self.main.state.get("hidden_result_columns",[])
+        for name in OPTIONAL_RESULT_COLS:
+            self.results.view.setColumnHidden(RESULT_COLS.index(name),name in hidden)
+        if self.table_schema:
+            count=len(self.table.model.columns)
+            for offset,name in enumerate(("Complete","Reason"),count-2):
+                self.table.view.setColumnHidden(offset,name in hidden)
 
     def bookmark(self, value=None):
         oid=dotted(self.main.catalog.resolve(value or self.oid.text()))
@@ -485,6 +544,7 @@ class Session(QWidget):
                 self.table.widths(190,*[150 for _ in names],145,240)
                 if saved:=self.table_headers.get(schema):
                     self.table.view.horizontalHeader().restoreState(QByteArray.fromBase64(saved.encode()))
+                self.apply_result_columns()
         if self.client and self.client.device!=device:
             self.main.bridge.loop.call_soon_threadsafe(self.client.close)
             self.client=None

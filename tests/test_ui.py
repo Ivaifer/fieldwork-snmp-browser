@@ -13,7 +13,8 @@ from unittest.mock import patch
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFontDatabase
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication,QLabel,QPushButton, QWidget
+from PySide6.QtWidgets import QApplication,QLabel,QLineEdit,QPushButton, QWidget
+from fieldwork.browser import OPTIONAL_RESULT_COLS, RESULT_COLS
 from fieldwork import i18n
 from fieldwork.domain import Device
 from fieldwork.storage import StateStore
@@ -143,6 +144,62 @@ class UiTests(unittest.TestCase):
         s.go.click()
         wait(lambda:s.task is None)
         self.assertEqual(s.results.model.rows[-1]["Name"],"")
+
+    def test_browser_tree_actions_and_column_preferences(self):
+        w=self.w
+        s=w.session()
+        s.form.port.setValue(self.peer.port)
+        tree=s.tree.tree
+        scalar=tree.currentItem()
+        self.assertEqual(scalar.text(0),"sysDescr")
+        scalar_pos=tree.visualRect(tree.indexFromItem(scalar,0)).center()
+        QTest.mouseClick(tree.viewport(),Qt.MouseButton.LeftButton,pos=scalar_pos)
+        QTest.mouseDClick(tree.viewport(),Qt.MouseButton.LeftButton,pos=scalar_pos)
+        self.assertIsNotNone(s.task)
+        wait(lambda:s.task is None)
+        self.assertIn("SNMP4J",s.results.model.rows[-1]["_bind"].value)
+        self.assertTrue(scalar.icon(1).isNull())
+
+        s.tree.search.setText("IF-MIB::ifTable")
+        wait(lambda:bool(tree.findItems("IF-MIB::ifTable",Qt.MatchFlag.MatchExactly)))
+        table=tree.findItems("IF-MIB::ifTable",Qt.MatchFlag.MatchExactly)[0]
+        self.assertFalse(table.icon(1).isNull())
+        icon_pos=tree.visualRect(tree.indexFromItem(table,1)).center()
+        QTest.mouseClick(tree.viewport(),Qt.MouseButton.LeftButton,pos=icon_pos)
+        wait(lambda:s.task is None)
+        self.assertEqual(s.views.currentIndex(),1)
+        self.assertEqual(len(s.table.model.rows),4)
+
+        w.navigate(5)
+        for name in OPTIONAL_RESULT_COLS:
+            w.settings.result_columns[name].click()
+            self.assertTrue(s.results.view.isColumnHidden(RESULT_COLS.index(name)))
+        self.assertTrue(s.table.view.isColumnHidden(len(s.table.model.columns)-1))
+        w.save()
+        restored=Window(self.store,self.store.load())
+        try:
+            restored_session=restored.session()
+            for name in OPTIONAL_RESULT_COLS:
+                self.assertFalse(restored.settings.result_columns[name].isChecked())
+                self.assertTrue(restored_session.results.view.isColumnHidden(RESULT_COLS.index(name)))
+        finally:
+            restored.close()
+
+    def test_community_visibility_and_snmpv3_labels(self):
+        w=self.w
+        form=w.session().form
+        community=form.community.text()
+        reveal=form.community_box.findChild(QPushButton)
+        self.assertEqual(form.community.echoMode(),QLineEdit.EchoMode.Password)
+        reveal.click()
+        self.assertEqual(form.community.displayText(),community)
+        reveal.click()
+        self.assertEqual(form.community.echoMode(),QLineEdit.EchoMode.Password)
+        form.version.setCurrentText("v3")
+        form.level.setCurrentIndex(2)
+        w.change_language("ru")
+        self.assertEqual(form.auth_password.accessibleName(),"Auth Password")
+        self.assertEqual(form.priv_password.accessibleName(),"Priv Password")
 
     def test_oid_bookmarks_menu_and_encrypted_restart(self):
         s=self.w.session()

@@ -94,10 +94,11 @@ class MibManager(QDialog):
         self.action_menu=menu
         content=column(row(self.import_files,self.import_folder,self.recursive,None,self.reload,self.stop),validation_row,
                        row((self.search,2),(self.filter,1)),(self.split,1),self.progress,
-                       row(self.base,None,self.selected_count),
-                       row(self.actions,None,self.load,self.unload,self.remove,btn("action.close",self.accept)))
+                       row(self.base,None,self.selected_count))
         layout=QVBoxLayout(self)
-        layout.addWidget(scrolled(content))
+        layout.addWidget(scrolled(content),1)
+        layout.addWidget(row(self.load,self.unload,self.remove,None))
+        layout.addWidget(row(self.actions,None,btn("action.close",self.accept)))
         self.resize(1180,650)
         restore_split(self.split,main.state,"mib_split",[420,155])
         if saved:=main.state.get("mib_header"):

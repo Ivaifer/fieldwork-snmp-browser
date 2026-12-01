@@ -245,7 +245,7 @@ class ModuleLibrary:
         return result
 
     def scan(self, paths=(), recursive=True, standards=True):
-        from .mibs import candidates
+        from .mibs import MIB_SUFFIXES, candidates
         self.records=defaultdict(list)
         self.selected={}
         explicit=[]
@@ -290,12 +290,63 @@ class ModuleLibrary:
             for record in found:
                 requested_hashes[record.name].add(record.digest)
         self.state["removed"]=sorted(set(self.state.get("removed",[]))-set(requested))
-        for p in dict.fromkeys(folders):
-            if not p.is_dir():
-                continue
-            deep=str(p) in self.state["search"] or any(Path(v).resolve()==p and Path(v).is_dir() for v in paths) and recursive
-            for f in candidates(p,deep):
-                index(f,"search")
+        # A file import searches sibling sources only for unresolved imports.
+        # Probe supported formats by header before paying for a full parse.
+        removed=set(self.state["removed"])
+        def missing_imports():
+            return {dependency for name,versions in self.records.items() if name not in removed
+                    for record in versions if record.origin!="builtin" or name in self.state["roots"] or name in requested
+                    for dependency in record.imports
+                    if dependency not in self.records and dependency not in removed}
+
+        pending=missing_imports()
+        folders=list(dict.fromkeys(folders))
+        while pending:
+            for name in sorted(pending):
+                for folder in folders:
+                    for suffix in sorted(MIB_SUFFIXES):
+                        path=folder/(name+suffix)
+                        if path.is_file() and any(record.name==name for record in index(path,"search")):
+                            break
+                    if name in self.records:
+                        break
+            remaining=missing_imports()
+            if remaining==pending:
+                break
+            pending=remaining
+        if pending:
+            sources={}
+            for folder in folders:
+                deep=str(folder) in self.state["search"]
+                for path in candidates(folder,deep):
+                    self.checkpoint()
+                    if str(path.resolve()) in seen or path in sources:
+                        continue
+                    try:
+                        with path.open("rb") as stream:
+                            prefix=stream.read(65536)
+                    except OSError:
+                        continue
+                    if b"\0" in prefix:
+                        continue
+                    clean=METADATA.sub(" ",prefix.decode("latin-1"))
+                    if names:=set(HEADER.findall(clean)):
+                        sources[path]=names
+                    if pending & sources.get(path,set()):
+                        index(path,"search")
+                        pending=missing_imports()
+                        if not pending:
+                            break
+                if not pending:
+                    break
+            while pending:
+                matching=[path for path,names in sources.items()
+                          if pending & names and str(path.resolve()) not in seen]
+                if not matching:
+                    break
+                for path in matching:
+                    index(path,"search")
+                pending=missing_imports()
         priority={"builtin":0,"user":1,"search":2}
         for name,versions in self.records.items():
             if name in self.state.get("removed",[]):
