@@ -1,4 +1,5 @@
 """Publish a verified release, using GCM credentials only in process memory."""
+import argparse
 import hashlib
 import json
 import os
@@ -14,6 +15,9 @@ BASE = f"https://api.github.com/repos/{OWNER}/{REPO}"
 
 
 def run():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--linux", action="store_true", help="Include the verified Linux release assets.")
+    args = parser.parse_args()
     info = json.loads((ROOT / "release/build-info.json").read_text("utf-8"))
     version = info["version"]
     tag = "v" + version
@@ -22,6 +26,9 @@ def run():
     assert not subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT)
     names = [f"Fieldwork-{version}-{kind}.zip" for kind in ("windows-x64", "source", "verification")]
     names += [f"SHA256SUMS-{version}.txt", "build-info.json"]
+    if args.linux:
+        names += [f"Fieldwork-{version}-linux-x64.tar.gz", f"fieldwork_{version}_amd64.deb",
+                  f"SHA256SUMS-{version}-linux.txt"]
     local = {}
     for name in names:
         path = ROOT / "release" / name
@@ -89,7 +96,8 @@ def run():
         output = {"release": public["html_url"], "commit": head,
             "assets": [{key: asset.get(key) for key in ("name", "size", "digest", "browser_download_url")}
                 for asset in public["assets"]]}
-        (ROOT / ".qa/github-publication-0.1.1.json").write_text(json.dumps(output, indent=2), encoding="utf-8")
+        (ROOT / ".qa").mkdir(exist_ok=True)
+        (ROOT / f".qa/github-publication-{version}.json").write_text(json.dumps(output, indent=2), encoding="utf-8")
         print(json.dumps(output), flush=True)
 
 
