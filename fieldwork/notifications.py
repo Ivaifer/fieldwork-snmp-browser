@@ -7,7 +7,7 @@ from threading import Lock
 from PySide6.QtCore import Qt,QTimer
 from PySide6.QtNetwork import QNetworkInterface
 from PySide6.QtWidgets import (
-    QDialog, QInputDialog, QLineEdit, QMessageBox, QPlainTextEdit, QSplitter, QVBoxLayout, QWidget
+    QComboBox, QDialog, QInputDialog, QLineEdit, QMessageBox, QPlainTextEdit, QSplitter, QVBoxLayout, QWidget
 )
 from .browser import restore_split,state_of
 from .domain import COLD_START,Device,LEVELS,AUTH,PRIV,dotted,engine_bytes,now
@@ -269,6 +269,8 @@ class ReceiverPage(QWidget):
         ips=sorted({a.toString() for a in QNetworkInterface.allAddresses()})
         self.address=combo(list(dict.fromkeys(["0.0.0.0","127.0.0.1","::",*ips])))
         self.address.setEditable(True)
+        self.address.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.address.setMinimumContentsLength(8)
         self.address.setCurrentText(data.get("address","0.0.0.0"))
         self.port=spin(1,65535,data.get("port",162))
         self.community=line(data.get("community","public"),secret=True)
@@ -283,6 +285,8 @@ class ReceiverPage(QWidget):
         self.status.setWordWrap(True)
         self.stats=label("","hint")
         self.last_received=label("","hint")
+        self.stats.setWordWrap(True)
+        self.last_received.setWordWrap(True)
         self.grid=Grid(("Timestamp","Source","Version","Type","User / community","Security level","Trap OID","Name","Status"))
         self.grid.widths(205,180,90,95,165,150,230,230,145)
         self.reveal=check("label.show_community")
@@ -304,11 +308,13 @@ class ReceiverPage(QWidget):
         restore_split(self.split,data,"split",[430,200])
         lay=QVBoxLayout(self)
         lay.setContentsMargins(0,0,0,0)
-        lay.addWidget(label('label.receiver',"heading"))
+        self.heading=label("label.receiver","heading")
+        self.heading.setWordWrap(True)
+        lay.addWidget(row((self.heading,1),self.usm))
         self.settings=row((field('label.listen',self.address),3),(field('label.port',self.port),1),
                           (field('label.community',row((self.community,1),self.community_visibility)),2))
-        lay.addWidget(card(column(self.settings,row(self.start,self.stop,(self.status,1),self.usm))))
-        lay.addWidget(row(self.stats,None,self.reveal,btn('action.export',self.grid.export)))
+        lay.addWidget(card(column(self.settings,row(self.start,self.stop,(self.status,1)))))
+        lay.addWidget(row((self.stats,1),self.reveal,btn('action.export',self.grid.export)))
         lay.addWidget(self.last_received)
         lay.addWidget(row(*[(w,1) for w in self.filters]))
         lay.addWidget(self.split,1)
