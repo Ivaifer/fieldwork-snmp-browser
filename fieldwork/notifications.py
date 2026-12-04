@@ -15,7 +15,7 @@ from .presentation import detail_lines
 from .network import Client,Receiver,ReceiverUser
 from .widgets import (
     check, BindEditor, DeviceForm, Grid, btn, card, column, combo, field, guarded, label, line,
-    row, secret_toggle, spin, tr, warn
+    row, secret_field, secret_toggle, spin, tr, warn, wrapping_row
 )
 
 
@@ -106,7 +106,7 @@ class SenderPage(QWidget):
         if self.task:
             return
         data=self.snapshot()
-        dev=self.form.device().validate()
+        dev=self.form.validated_device()
         cat=self.main.catalog
         oid=cat.resolve(data["oid"])
         vals=[(cat.resolve(o),k,v) for o,k,v in data["values"]]
@@ -157,10 +157,19 @@ class ReceiverUsersDialog(QDialog):
         self.auth, self.priv = combo(AUTH), combo(PRIV)
         self.auth_password, self.priv_password = line(secret=True), line(secret=True)
         self.remote = line(placeholder="hint.remote",mono=True)
-        auth_fields = row(field("label.auth",self.auth),field("label.auth_pass",self.auth_password))
-        priv_fields = row(field("label.priv",self.priv),field("label.priv_pass",self.priv_password))
-        self.level.currentIndexChanged.connect(lambda index: (
-            auth_fields.setVisible(index>0), priv_fields.setVisible(index==2)))
+        bind(self.remote,"setToolTip",t("hint.remote"))
+        auth_pass,self.auth_reveal=secret_field("label.auth_pass",self.auth_password)
+        priv_pass,self.priv_reveal=secret_field("label.priv_pass",self.priv_password)
+        auth_fields = wrapping_row(field("label.auth",self.auth),(auth_pass,1))
+        priv_fields = wrapping_row(field("label.priv",self.priv),(priv_pass,1))
+        def adjust_level(index):
+            auth_fields.setVisible(index>0)
+            priv_fields.setVisible(index==2)
+            if index==0:
+                self.auth_reveal.setChecked(False)
+            if index!=2:
+                self.priv_reveal.setChecked(False)
+        self.level.currentIndexChanged.connect(adjust_level)
         auth_fields.hide()
         priv_fields.hide()
         identity = line(receiver.main.identity("receiver"),mono=True)
@@ -169,10 +178,10 @@ class ReceiverUsersDialog(QDialog):
         self.close_button = btn("action.done",self.accept)
         layout = QVBoxLayout(self)
         for widget in (field("label.local_engine",identity),self.grid,
-                       row(field("label.user",self.user),field("label.level",self.level)),
+                       wrapping_row((field("label.user",self.user),1),field("label.level",self.level)),
                        auth_fields,priv_fields,field("label.auth_engine",self.remote),
-                       row(self.save_user,btn("action.remove_selected",guarded(self,self.remove_selected)),
-                           None,self.close_button)):
+                       wrapping_row(self.save_user,btn("action.remove_selected",guarded(self,self.remove_selected)),
+                                    self.close_button)):
             layout.addWidget(widget)
         self.edited = None
         self.clean = self.draft()
@@ -185,6 +194,8 @@ class ReceiverUsersDialog(QDialog):
 
     def load_form(self, profile=None):
         device = Device(**profile["device"]) if profile else Device(version="v3")
+        self.auth_reveal.setChecked(False)
+        self.priv_reveal.setChecked(False)
         self.user.setText(device.username)
         self.level.setCurrentIndex(self.level.findData(device.level))
         self.auth.setCurrentIndex(self.auth.findData(device.auth))
@@ -310,13 +321,13 @@ class ReceiverPage(QWidget):
         lay.setContentsMargins(0,0,0,0)
         self.heading=label("label.receiver","heading")
         self.heading.setWordWrap(True)
-        lay.addWidget(row((self.heading,1),self.usm))
-        self.settings=row((field('label.listen',self.address),3),(field('label.port',self.port),1),
-                          (field('label.community',row((self.community,1),self.community_visibility)),2))
-        lay.addWidget(card(column(self.settings,row(self.start,self.stop,(self.status,1)))))
-        lay.addWidget(row((self.stats,1),self.reveal,btn('action.export',self.grid.export)))
+        lay.addWidget(wrapping_row((self.heading,1),self.usm))
+        self.settings=wrapping_row((field('label.listen',self.address),3),(field('label.port',self.port),1),
+                                   (field('label.community',row((self.community,1),self.community_visibility)),2))
+        lay.addWidget(card(column(self.settings,wrapping_row(row(self.start,self.stop),(self.status,1)))))
+        lay.addWidget(wrapping_row((self.stats,1),self.reveal,btn('action.export',self.grid.export)))
         lay.addWidget(self.last_received)
-        lay.addWidget(row(*[(w,1) for w in self.filters]))
+        lay.addWidget(wrapping_row(*[(w,1) for w in self.filters]))
         lay.addWidget(self.split,1)
         self.receiver=None
         self.listen_job=None

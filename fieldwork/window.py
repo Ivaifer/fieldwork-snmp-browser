@@ -7,7 +7,7 @@ import secrets
 import threading
 from copy import deepcopy
 
-from PySide6.QtCore import Qt,QByteArray,QTimer
+from PySide6.QtCore import Qt,QByteArray,QSignalBlocker,QTimer
 from PySide6.QtGui import QKeySequence,QShortcut
 from PySide6.QtWidgets import (
     QApplication, QLabel, QMainWindow, QStackedWidget, QTabBar, QVBoxLayout, QWidget
@@ -19,12 +19,13 @@ from .mibs import Catalog
 from .mib_library import ModuleLibrary
 from .notifications import ReceiverPage,SenderPage
 from .runtime import Bridge
+from .setup import HelpDialog
 from .style import apply_style,mark
 from . import i18n
 from . import __version__
 from .i18n import set_language,system_language,refresh_widget
 from .widgets import BindEditor, Grid, scrolled
-from .widgets import btn,column,guarded,label,row,tr,warn
+from .widgets import btn,column,combo,guarded,label,row,tr,warn,wrapping_row
 
 
 ENGINE_STATUS={"Discovered":"status.engine","Engine ID changed":"status.engine_changed","Engine boots changed":"status.boots_changed","Duplicate engine ID":"status.duplicate"}
@@ -115,10 +116,16 @@ class Window(QMainWindow):
         self.nav_keys=("nav.browser","nav.table","nav.receiver","nav.sender","nav.history","nav.settings")
         for title in self.nav_keys:
             self.nav.addTab(tr(title))
+        self.nav_compact=combo(self.nav_keys)
+        bind(self.nav_compact,"setAccessibleName",t("label.main_navigation"))
+        self.nav_compact.activated.connect(self.navigate)
         brand=QLabel()
         brand.setPixmap(self.windowIcon().pixmap(39,39))
         self.indicator=label('status.listener_off',"hint")
-        header=row(brand,label('app.brand',"brand"),label('app.product',"wordmark"),None,self.indicator)
+        self.indicator.setWordWrap(True)
+        self.indicator.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter)
+        header=wrapping_row(brand,label('app.brand',"brand"),label('app.product',"wordmark"),
+                            (self.indicator,1),btn("action.help",self.show_help))
         self.stack=QStackedWidget()
         self.session_stack=QStackedWidget()
         self.session_bar=QTabBar()
@@ -128,8 +135,7 @@ class Window(QMainWindow):
         self.session_bar.tabCloseRequested.connect(self.close_session)
         self.session_bar.currentChanged.connect(self.activate_session)
         self.profile_stack=QStackedWidget()
-        self.profile_stack.setMaximumWidth(235)
-        toolbar=row((self.session_bar,2),btn('nav.new',self.new_session),None,self.profile_stack,
+        toolbar=wrapping_row((self.session_bar,2),btn('nav.new',self.new_session),(self.profile_stack,1),
                     btn('action.save_profile',lambda:self.settings.save_current()))
         self.session_host=column(toolbar,(self.session_stack,1))
         self.stack.addWidget(scrolled(self.session_host))
@@ -142,7 +148,7 @@ class Window(QMainWindow):
                           "engines":self.diag.engines,"profiles":self.settings.profile_grid}
         for name,grid in self.fixed_grids.items():
             if saved:=state.get("grid_headers",{}).get(name):
-                grid.view.horizontalHeader().restoreState(QByteArray.fromBase64(saved.encode()))
+                grid.restore_header(saved)
         for page in (self.receiver,self.sender,self.diag,self.settings):
             self.stack.addWidget(scrolled(page))
         center=QWidget()
@@ -151,6 +157,7 @@ class Window(QMainWindow):
         lay.setSpacing(8)
         lay.addWidget(header)
         lay.addWidget(self.nav)
+        lay.addWidget(self.nav_compact)
         lay.addWidget(self.stack,1)
         self.setCentralWidget(center)
         for data in state.get("sessions",[]) or [{}]:
@@ -172,7 +179,7 @@ class Window(QMainWindow):
         self.save_timer=QTimer(self,singleShot=True,interval=450)
         self.save_timer.timeout.connect(lambda:self.save(quiet=True))
         for key,fn in (("F5",self.execute_current),("Ctrl+Return",self.execute_current),("Escape",self.stop_current),
-                       ("F8",lambda:self.session().open_poll(self.session().oid.text())),("Ctrl+D",lambda:self.session().bookmark()),("Ctrl+L",self.manage_mibs),("Ctrl+F",self.find_current),("Ctrl+T",self.new_session)):
+                       ("F1",self.show_help),("F8",lambda:self.session().open_poll(self.session().oid.text())),("Ctrl+D",lambda:self.session().bookmark()),("Ctrl+L",self.manage_mibs),("Ctrl+F",self.find_current),("Ctrl+T",self.new_session)):
             QShortcut(QKeySequence(key),self,activated=guarded(self,fn))
         if self.sources or state.get("mib_library"):
             QTimer.singleShot(0,lambda:self.load_mibs([]))
@@ -264,6 +271,7 @@ class Window(QMainWindow):
             self.nav.setCurrentIndex(index)
             return
         self.stack.setCurrentIndex(max(0,index-1))
+        self.nav_compact.setCurrentIndex(index)
         if index<2 and self.sessions:
             self.session().switch_view(index==1)
 
@@ -298,6 +306,7 @@ class Window(QMainWindow):
             refresh_widget(w)
         for i,key in enumerate(self.nav_keys):
             self.nav.setTabText(i,t(key))
+        self.update_navigation()
         for i,key in enumerate(("tab.requests","tab.packets","tab.engines")):
             self.diag.pages.setTabText(i,t(key))
         for grid in self.findChildren(Grid):
@@ -328,8 +337,27 @@ class Window(QMainWindow):
 
     def apply_theme(self):
         apply_style(self)
+        for session in self.sessions:
+            session.fit_oid_field()
         for grid in self.findChildren(Grid):
             grid.fit_headers()
+        self.update_navigation()
+
+    def show_help(self):
+        dialog=HelpDialog(self)
+        dialog.exec()
+        dialog.deleteLater()
+
+    def update_navigation(self):
+        available=self.centralWidget().contentsRect().width()-32
+        compact=sum(self.nav.tabSizeHint(i).width() for i in range(self.nav.count()))>available
+        self.nav.setVisible(not compact)
+        self.nav_compact.setVisible(compact)
+
+    def resizeEvent(self,event):
+        super().resizeEvent(event)
+        if self.centralWidget() is not None:
+            self.update_navigation()
 
     def remember(self,device):
         d=asdict(device)
@@ -373,7 +401,7 @@ class Window(QMainWindow):
                 if any(r["Status"]=="Duplicate engine ID" for r in rows):
                     self.statusBar().showMessage(tr('status.duplicate_hint'),12000)
                 self.engine_book.dirty=False
-        self.indicator.setText(self.receiver.status.text() if self.receiver.receiver else tr('status.listener_off'))
+        self.indicator.setText(self.receiver.status.text())
 
     def purge_raw(self):
         with self.trace_lock:
@@ -397,8 +425,11 @@ class Window(QMainWindow):
 
     def catalog_changed(self):
         self.settings.mib_validation.setCurrentIndex(int(self.library.state["validation"]=="compatibility"))
+        with QSignalBlocker(self.settings.mib_mode):
+            self.settings.mib_mode.setCurrentIndex(int(self.standard_mibs))
         for s in self.sessions:
             s.tree.rebuild()
+            s.update_table_hint()
             for r in s.results.model.rows:
                 r["Name"]=self.catalog.label(r["_bind"].oid,r.get("_module"))
             s.repaint_results()
@@ -415,7 +446,7 @@ class Window(QMainWindow):
         self.load_mibs([])
         return True
 
-    def load_mibs(self,paths,recursive=True,load_names=(),rescan=False):
+    def load_mibs(self,paths,recursive=True,load_names=(),rescan=False,standards=None):
         if self.closing:
             return
         if self.mib_job:
@@ -430,7 +461,7 @@ class Window(QMainWindow):
         cancel=self.mib_cancel
         previous=self.catalog.doc
         root=self.store.root/"mibs"
-        standards=self.standard_mibs
+        standards=self.standard_mibs if standards is None else standards
         def progress(stage,name,count):
             self.bridge.post(self.mib_step,cancel,stage,name,count)
         def compile_job():
@@ -447,6 +478,8 @@ class Window(QMainWindow):
             self.mib_job=None
             if self.closing:
                 return
+            self.settings.mib_mode.setEnabled(True)
+            self.settings.mib_mode.setCurrentIndex(int(self.standard_mibs))
             if cancel.is_set():
                 self.statusBar().showMessage(tr("status.stopped"))
                 if self.manager:
@@ -459,6 +492,7 @@ class Window(QMainWindow):
                     self.manager.busy(False)
                 return
             self.library,self.catalog=value
+            self.standard_mibs=standards
             self.excluded=set(self.library.state["excluded"])
             self.sources={original:cached for cached,original in self.library.state["files"].items()}
             self.catalog_changed()
@@ -469,6 +503,7 @@ class Window(QMainWindow):
             if self.manager:
                 self.manager.busy(False)
         self.mib_job=self.bridge.submit(asyncio.to_thread(compile_job),finish)
+        self.settings.mib_mode.setEnabled(False)
         if self.manager:
             self.manager.busy(True)
 
@@ -530,7 +565,7 @@ class Window(QMainWindow):
             mib_library=self.library.state,
             receiver=self.receiver.snapshot(),sender=self.sender.snapshot(),active=self.session_bar.currentIndex(),
             trace_split=state_of(self.diag.split),
-            grid_headers={name:state_of(grid.view.horizontalHeader()) for name,grid in self.fixed_grids.items()},
+            grid_headers={name:grid.save_header() for name,grid in self.fixed_grids.items()},
             sessions=[{**s.snapshot(),"title":self.session_bar.tabText(i)} for i,s in enumerate(self.sessions)])
         try:
             self.store.save(self.state)

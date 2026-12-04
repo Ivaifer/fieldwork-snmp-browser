@@ -1,10 +1,10 @@
-# Fieldwork SNMP Browser 0.1.4
+# Fieldwork SNMP Browser 0.1.5
 
 Portable SNMP browser for Windows x64 with SNMPv1/v2c/v3, offline MIB management, Trap/Inform tools and English/Russian UI.
 
 Linux-порт для Ubuntu 24.04 / Debian 13 x86_64: [установка, сборка и статус проверки](docs/LINUX.md). Пакеты собраны на Ubuntu 24.04. Запуск после установки `.deb` проверен на Ubuntu 24.04 и Debian 13. Существующий опубликованный Windows-релиз не содержит этих изменений.
 
-Скачать Linux: [.deb для amd64](https://github.com/Ivaifer/fieldwork-snmp-browser/releases/download/v0.1.4/fieldwork_0.1.4_amd64.deb) · [переносимый tar.gz](https://github.com/Ivaifer/fieldwork-snmp-browser/releases/download/v0.1.4/Fieldwork-0.1.4-linux-x64.tar.gz) · [SHA-256](https://github.com/Ivaifer/fieldwork-snmp-browser/releases/download/v0.1.4/SHA256SUMS-0.1.4-linux.txt).
+Скачать Linux: [.deb для amd64](https://github.com/Ivaifer/fieldwork-snmp-browser/releases/download/v0.1.5/fieldwork_0.1.5_amd64.deb) · [переносимый tar.gz](https://github.com/Ivaifer/fieldwork-snmp-browser/releases/download/v0.1.5/Fieldwork-0.1.5-linux-x64.tar.gz) · [SHA-256](https://github.com/Ivaifer/fieldwork-snmp-browser/releases/download/v0.1.5/SHA256SUMS-0.1.5-linux.txt).
 
 [Download portable build](https://github.com/Ivaifer/fieldwork-snmp-browser/releases/latest) · [Build instructions](BUILD.md) · [Testing report](TESTING.md)
 
@@ -16,8 +16,8 @@ Linux-порт для Ubuntu 24.04 / Debian 13 x86_64: [установка, сб
 
 ## Запуск и первый GET
 
-1. Распакуйте **весь** архив `Fieldwork-0.1.4-windows-x64.zip` в доступную для записи папку. Запустите `Fieldwork/Fieldwork.exe`. Папка `_internal` должна находиться рядом с EXE.
-2. На вкладке **Браузер MIB / MIB Browser** введите адрес своего устройства, порт и версию SNMP. Для v1/v2c укажите community, для v3 заполните открывшиеся поля пользователя USM.
+1. Распакуйте **весь** архив `Fieldwork-0.1.5-windows-x64.zip` в доступную для записи папку. Запустите `Fieldwork/Fieldwork.exe`. Папка `_internal` должна находиться рядом с EXE.
+2. При первом запуске выберите оформление и режим загрузки MIB. По умолчанию MIB загружаются **по мере необходимости** при импорте файла. На вкладке **Браузер MIB / MIB Browser** введите адрес, порт и версию SNMP. Для v1/v2c укажите Community, для v3 откройте **«Безопасность SNMPv3»**.
 3. Оставьте исходный OID `1.3.6.1.2.1.1.1.0`, выберите **GET** и нажмите **Выполнить / Execute** или **F5**. В столбце значения появится ответ `sysDescr.0`. Для следующего запроса достаточно изменить OID и нажать Enter в его поле.
 4. Для обхода системной группы введите `1.3.6.1.2.1.1` и выберите **WALK** или **BULK WALK**. Строки и счётчик обновляются во время обхода. **Esc** останавливает запрос.
 
@@ -29,7 +29,7 @@ Linux-порт для Ubuntu 24.04 / Debian 13 x86_64: [установка, сб
 
 При первом запуске Fieldwork читает системный язык интерфейса. Русский и английский выбираются автоматически, для остальных языков используется английский. **Настройки → Язык** или **Settings → Language** переключает открытое приложение сразу. Текущий WALK продолжается. Имена объектов, описания MIB, содержимое VarBind и оригинальные сообщения протокола остаются в исходном виде.
 
-В настройках можно изменить тему, шрифт и масштаб. Исходный размер шрифта — 16 DIP. Перемещайте разделители мышью. Заголовки таблиц можно перетаскивать, их ширину можно менять. Правый клик по заголовку открывает выбор видимых столбцов. Для параллельной работы с другим устройством используйте **+ Подключение** или **Ctrl+T**.
+В настройках можно изменить тему, размер шрифта, масштаб и режим загрузки MIB. Исходный размер шрифта — 16 DIP. Кнопка **«Справка»** и **F1** открывают быстрый старт и пояснения к настройкам. Перемещайте разделители мышью. Заголовки таблиц можно перетаскивать, их ширину можно менять. Правый клик по заголовку открывает выбор видимых столбцов. Для параллельной работы с другим устройством используйте **+ Подключение** или **Ctrl+T**.
 
 ## Запросы и результаты
 
@@ -121,6 +121,10 @@ Linux-порт для Ubuntu 24.04 / Debian 13 x86_64: [установка, сб
 
 [Сборка из исходников](BUILD.md) · [Испытания](TESTING.md) · [Ограничения](LIMITATIONS.md) · [Библиотеки и лицензии](THIRD-PARTY.md) · [Английский интерфейс](docs/screenshots/browser-en.png)
 
+
+## Изменения 0.1.5
+
+Первый запуск с выбором оформления и режима MIB, сворачиваемая настройка SNMPv3, показ паролей, читаемые чекбоксы и встроенная справка. [Заметки к выпуску](docs/verification/v0.1.5/RELEASE_NOTES.md).
 
 ## Изменения 0.1.4
 

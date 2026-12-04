@@ -13,12 +13,14 @@ from unittest.mock import patch
 from PySide6.QtCore import Qt,QTimer
 from PySide6.QtGui import QFontDatabase
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication,QLabel,QLineEdit,QMessageBox,QPushButton, QWidget
+from PySide6.QtWidgets import QApplication,QLabel,QLineEdit,QMessageBox,QPushButton,QStyle,QStyleOptionButton,QWidget
 from fieldwork.browser import OPTIONAL_RESULT_COLS, RESULT_COLS
 from fieldwork import i18n
 from fieldwork.domain import Device
 from fieldwork.notifications import ReceiverUsersDialog
+from fieldwork.setup import FirstRunDialog,load_startup_state
 from fieldwork.storage import StateStore
+from fieldwork.widgets import Grid
 from fieldwork.window import Window
 from tests.peer import IDENTITY,Peer,compile_peer
 
@@ -535,6 +537,98 @@ class UiTests(unittest.TestCase):
                     self.assertLessEqual(abs(button.geometry().center().y()-receiver.heading.geometry().center().y()),1)
                     self.assertGreater(button.geometry().left(),receiver.heading.geometry().right())
                     self.assertEqual(button.visibleRegion().boundingRect(),button.rect())
+
+    def test_onboarding_defaults_to_mibs_on_demand(self):
+        store=StateStore(Path(self.tmp.name)/"new-workspace")
+        with patch.object(FirstRunDialog,"exec",lambda dialog:dialog.reject()):
+            state=load_startup_state(store)
+        self.assertFalse(state["standard_mibs"])
+        with patch.object(FirstRunDialog,"exec",side_effect=AssertionError("Repeated first-run dialog")):
+            self.assertFalse(load_startup_state(store)["standard_mibs"])
+        def choose_all(dialog):
+            dialog.theme.setCurrentIndex(1)
+            dialog.size.setValue(20)
+            dialog.scale.setCurrentText("150%")
+            dialog.mib_mode.setCurrentIndex(1)
+            dialog.accept()
+        configured=StateStore(Path(self.tmp.name)/"configured-workspace")
+        with patch.object(FirstRunDialog,"exec",choose_all):
+            state_with_choices=load_startup_state(configured)
+        self.assertEqual(state_with_choices,{"theme":"Dark","font_size":20,"scale":"150%","standard_mibs":True})
+        fresh=Window(store,state)
+        try:
+            self.assertFalse(fresh.catalog.modules)
+            self.assertEqual(fresh.catalog.resolve("1.3.6.1.2.1.1.1.0")[-2:],(1,0))
+            fresh.settings.change_mib_mode(1)
+            wait(lambda:fresh.mib_job is None,25)
+            self.assertTrue(fresh.standard_mibs)
+            self.assertIn("IF-MIB",fresh.catalog.modules)
+            fresh.settings.change_mib_mode(0)
+            wait(lambda:fresh.mib_job is None,25)
+            self.assertFalse(fresh.catalog.modules)
+        finally:
+            fresh.close()
+
+    def test_snmpv3_security_disclosure_validates_and_masks_passwords(self):
+        form=self.w.session().form
+        form.version.setCurrentText("v3")
+        self.assertTrue(form.security_toggle.isChecked())
+        form.set_device(Device(version="v3",username="test-user",level="authPriv",
+                               auth_password="known-auth",priv_password="known-priv"))
+        self.assertFalse(form.security_toggle.isChecked())
+        self.assertIn("test-user",form.security_summary.text())
+        self.assertNotIn("known-auth",form.security_summary.text())
+        form.security_toggle.click()
+        form.auth_reveal.click()
+        self.assertEqual(form.auth_password.displayText(),"known-auth")
+        self.assertEqual(form.priv_password.echoMode(),QLineEdit.EchoMode.Password)
+        form.security_toggle.click()
+        self.assertEqual(form.auth_password.echoMode(),QLineEdit.EchoMode.Password)
+        form.priv_password.clear()
+        with self.assertRaises(ValueError):
+            form.validated_device()
+        self.assertTrue(form.security_toggle.isChecked())
+        self.assertTrue(form.priv_password.hasFocus())
+
+    def test_large_scale_layout_and_column_width_round_trip(self):
+        w=self.w
+        w.change_language("ru")
+        w.resize(1100,720)
+        grid=w.session().results
+        form=w.session().form
+        form.set_device(Device(version="v3",username="test-user",level="authPriv",
+                               auth_password="known-auth",priv_password="known-priv"))
+        form.expand_security(True)
+        column=RESULT_COLS.index("Response Time")
+        hidden_column=RESULT_COLS.index("Reason")
+        grid.view.setColumnWidth(column,155)
+        grid.view.setColumnWidth(hidden_column,247)
+        w.state["scale"]="200%"
+        w.apply_theme()
+        application().processEvents()
+        self.assertTrue(w.nav_compact.isVisible())
+        for page in (0,5):
+            w.navigate(page)
+            application().processEvents()
+            scroll=w.stack.currentWidget()
+            self.assertEqual(scroll.horizontalScrollBar().maximum(),0)
+        check=w.settings.raw
+        option=QStyleOptionButton()
+        option.initFrom(check)
+        self.assertGreater(check.style().subElementRect(QStyle.SubElement.SE_CheckBoxIndicator,option,check).width(),20)
+        self.assertGreater(grid.view.columnWidth(column),155)
+        grid.view.setColumnHidden(hidden_column,True)
+        saved=grid.save_header()
+        w.state["scale"]="100%"
+        w.apply_theme()
+        self.assertEqual(grid.view.columnWidth(column),155)
+        restored=Grid(RESULT_COLS)
+        restored.restore_header(saved)
+        self.assertEqual(restored.view.columnWidth(column),155)
+        self.assertTrue(restored.view.isColumnHidden(hidden_column))
+        restored.view.setColumnHidden(hidden_column,False)
+        self.assertEqual(restored.view.columnWidth(hidden_column),247)
+        self.assertEqual(grid.visible_columns()[:3],[RESULT_COLS.index(name) for name in ("Name","OID","Value")])
 
     def test_receiver_user_unsaved_changes(self):
         receiver=self.w.receiver

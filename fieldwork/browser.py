@@ -8,7 +8,7 @@ import time
 from PySide6.QtCore import Qt, QTimer, QByteArray
 from PySide6.QtWidgets import (
     QApplication, QInputDialog, QMenu, QPlainTextEdit, QSplitter, QStackedWidget, QTextBrowser, QTreeWidget,
-    QHeaderView, QStyle, QTreeWidgetItem, QVBoxLayout, QWidget
+    QComboBox, QHeaderView, QStyle, QTreeWidgetItem, QVBoxLayout, QWidget
 )
 from .domain import Device, OPS, SYS_DESCR, dotted, now
 from .network import Client,RequestError,OperationResult
@@ -16,7 +16,7 @@ from .observations import SNAPSHOT_BYTES, SNAPSHOT_LIMIT, Snapshot
 from .polling import PollDialog
 from .i18n import CATALOGS
 from .widgets import (check,DeviceForm, Grid, btn, card, column, combo, edit_bindings, field, guarded, label,
-                      line, row, spin, tr)
+                      line, row, spin, tr, wrapping_row)
 
 RESULT_COLS = ("Number","Timestamp","Device","OID","Name","Type","Value","Response Time","Status","Complete","Reason")
 OPTIONAL_RESULT_COLS = ("Response Time","Status","Complete","Reason")
@@ -61,15 +61,19 @@ class MibTree(QWidget):
         self.mode.currentIndexChanged.connect(self.rebuild)
         lay=QVBoxLayout(self)
         lay.setContentsMargins(0,0,0,0)
-        lay.addWidget(row(label('label.browser',"section"),None,btn('action.manage',session.main.manage_mibs)))
+        lay.addWidget(wrapping_row((label('label.browser',"section"),1),btn('action.manage',session.main.manage_mibs)))
         lay.addWidget(self.search)
         lay.addWidget(self.mode)
         lay.addWidget(self.tree,1)
+        self.empty_hint=label("hint.mib_empty_library","hint")
+        self.empty_hint.setWordWrap(True)
+        lay.addWidget(self.empty_hint)
         self.count=label("","hint")
         lay.addWidget(self.count)
 
     def rebuild(self):
         catalog=self.session.main.catalog
+        self.empty_hint.setVisible(not catalog.modules)
         self.tree.setUpdatesEnabled(False)
         self.tree.clear()
         q=self.search.text().strip().casefold()
@@ -199,8 +203,9 @@ class Session(QWidget):
         self.tracker=None
         self.poll_settings=s.get("poll_settings",{})
         self.retired=False
-        self.form=DeviceForm(Device(**s.get("device",{})))
+        self.form=DeviceForm(Device(**s.get("device",{})),s.get("security_expanded"))
         self.oid=line(s.get("oid",SYS_DESCR),'hint.oid',mono=True)
+        self.fit_oid_field()
         self.op=combo(OPS)
         self.non=spin(0,65535,s.get("non",0))
         self.rep=spin(0,512,s.get("rep",25))
@@ -213,9 +218,10 @@ class Session(QWidget):
         self.nbox=field('label.non',self.non)
         self.rbox=field('label.rep',self.rep)
         self.opbox=field('label.op',self.op)
-        command=row((field('label.oid',self.oid),5),(self.opbox,2),self.nbox,self.rbox,self.go,self.halt)
+        command=wrapping_row((field('label.oid',self.oid),5),(self.opbox,2),self.nbox,self.rbox,row(self.go,self.halt))
         self.profiles=combo([])
-        self.profiles.setMinimumContentsLength(14)
+        self.profiles.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.profiles.setMinimumContentsLength(19)
         self.profiles.activated.connect(self.choose_profile)
         self.form.version.currentTextChanged.connect(self.options)
         self.op.currentTextChanged.connect(self.options)
@@ -250,8 +256,9 @@ class Session(QWidget):
         self.tools_menu.aboutToShow.connect(self.build_tools)
         self.tools_button.setMenu(self.tools_menu)
         self.results.context_actions=self.result_actions
-        result_pane=column(row(label('label.results',"section"),self.counter,None,self.tools_button,btn('action.export',self.results.export),
-                               btn('action.clear',self.clear)),row((self.filter,1),self.symbol,self.hex),(self.results,1))
+        result_pane=column(wrapping_row((label('label.results',"section"),1),self.counter,self.tools_button,
+                               btn('action.export',self.results.export),btn('action.clear',self.clear)),
+                           wrapping_row((self.filter,1),self.symbol,self.hex),(self.results,1))
         self.horizontal=QSplitter(Qt.Orientation.Horizontal)
         self.horizontal.addWidget(self.tree)
         self.horizontal.addWidget(result_pane)
@@ -268,6 +275,7 @@ class Session(QWidget):
         self.table_schema=""
         self.table_title=label('label.snmp_table',"section")
         self.table_count=label("","hint")
+        self.table_count.setWordWrap(True)
         self.auto=check("label.auto")
         self.interval=spin(1,86400,s.get("interval",10))
         bind(self.interval,"setSuffix",t("unit.seconds"))
@@ -277,7 +285,7 @@ class Session(QWidget):
         self.interval.valueChanged.connect(self.auto_changed)
         self.table_oid=s.get("table_oid",TABLE_DEFAULT)
         self.browser_oid=self.oid.text()
-        self.table_page=column(row(self.table_title,self.table_count,None,self.auto,self.interval,
+        self.table_page=column(wrapping_row((self.table_title,1),self.table_count,self.auto,self.interval,
                                    btn('action.refresh',guarded(self,lambda:self.execute("TABLE VIEW"))),btn('action.export',self.table.export)),
                                (self.table,1))
         self.views=QStackedWidget()
@@ -302,11 +310,16 @@ class Session(QWidget):
         self.clock.timeout.connect(self.progress)
         self.options()
         self.tree.rebuild()
+        self.update_table_hint()
         restore_split(self.horizontal,s,"horizontal",[310,1040])
         restore_split(self.lower,s,"lower",[685,660])
         restore_split(self.vertical,s,"vertical",[425,180])
         if s.get("columns"):
-            self.results.view.horizontalHeader().restoreState(QByteArray.fromBase64(s["columns"].encode()))
+            self.results.restore_header(s["columns"])
+        result_header=self.results.view.horizontalHeader()
+        if not s.get("result_order_initialized") and all(result_header.logicalIndex(i)==i for i in range(result_header.count())):
+            for position,name in enumerate(("Name","OID","Value")):
+                result_header.moveSection(result_header.visualIndex(RESULT_COLS.index(name)),position)
         self.apply_result_columns()
         self.refresh_profiles()
 
@@ -318,6 +331,17 @@ class Session(QWidget):
             count=len(self.table.model.columns)
             for offset,name in enumerate(("Complete","Reason"),count-2):
                 self.table.view.setColumnHidden(offset,name in hidden)
+
+    def fit_oid_field(self):
+        metrics=self.oid.fontMetrics()
+        self.oid.setMinimumWidth(metrics.horizontalAdvance(SYS_DESCR)+metrics.height()+12)
+
+    def update_table_hint(self):
+        if not self.table_schema:
+            if self.main.catalog.modules:
+                bind(self.table_count,"setText","")
+            else:
+                bind(self.table_count,"setText",t("hint.table_requires_mib"))
 
     def bookmark(self, value=None):
         oid=dotted(self.main.catalog.resolve(value or self.oid.text()))
@@ -508,7 +532,7 @@ class Session(QWidget):
             self.main.navigate(1)
             self.oid.setText(target)
         self.op.setCurrentText(op)
-        device=self.form.device().validate()
+        device=self.form.validated_device()
         cat=self.main.catalog
         roots=[cat.resolve(part) for part in target.split(",")]
         self.query_modules=[(root,part.strip().split("::",1)[0] if "::" in part else None)
@@ -543,7 +567,7 @@ class Session(QWidget):
                 self.table.model.replace([],["Index",*names,"Complete","Reason"])
                 self.table.widths(190,*[150 for _ in names],145,240)
                 if saved:=self.table_headers.get(schema):
-                    self.table.view.horizontalHeader().restoreState(QByteArray.fromBase64(saved.encode()))
+                    self.table.restore_header(saved)
                 self.apply_result_columns()
         if self.client and self.client.device!=device:
             self.main.bridge.loop.call_soon_threadsafe(self.client.close)
@@ -681,7 +705,7 @@ class Session(QWidget):
 
     def save_table_header(self):
         if self.table_schema:
-            self.table_headers[self.table_schema]=state_of(self.table.view.horizontalHeader())
+            self.table_headers[self.table_schema]=self.table.save_header()
 
     def snapshot(self):
         self.save_table_header()
@@ -691,5 +715,6 @@ class Session(QWidget):
                 "rep":self.rep.value(),"non":self.non.value(),"symbol":self.symbol.isChecked(),"hex":self.hex.isChecked(),
                 "table_oid":self.oid.text() if self.views.currentIndex() else self.table_oid,"interval":self.interval.value(),
                 "horizontal":state_of(self.horizontal),"lower":state_of(self.lower),"vertical":state_of(self.vertical),
-                "columns":state_of(self.results.view.horizontalHeader()),"bindings":self.set_values}
+                "columns":self.results.save_header(),"result_order_initialized":True,"bindings":self.set_values,
+                "security_expanded":self.form.security_toggle.isChecked()}
 

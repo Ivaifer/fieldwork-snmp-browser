@@ -13,7 +13,8 @@ from .diagnostics import write_pcap
 from .presentation import packet_text
 from .domain import Device
 from .storage import export_profiles,import_profiles
-from .widgets import check, Grid, btn, card, column, combo, field, guarded, label, line, row, spin, tr
+from .widgets import check, Grid, btn, card, column, combo, field, guarded, label, line, row, spin, tr, wrapping_row
+from .setup import MIB_MODES, appearance_controls, appearance_values
 
 
 from .mib_manager import MibManager
@@ -128,12 +129,7 @@ class SettingsPage(QWidget):
     def __init__(self,main):
         super().__init__()
         self.main=main
-        self.theme=combo(("choice.light","choice.dark"))
-        self.theme.setCurrentIndex(int(main.state.get("theme")=="Dark"))
-        self.size=spin(12,24,main.state.get("font_size",16))
-        self.size.setSuffix(" DIP")
-        self.scale=combo(("85%","100%","110%","125%","150%","175%","200%"))
-        self.scale.setCurrentText(main.state.get("scale","100%"))
+        self.theme,self.size,self.scale=appearance_controls(main.state)
         self.raw=check("label.raw")
         self.raw.setChecked(False)
         self.raw.toggled.connect(self.capture_change)
@@ -150,8 +146,9 @@ class SettingsPage(QWidget):
         lay=QVBoxLayout(self)
         lay.setContentsMargins(0,0,0,0)
         lay.addWidget(label('nav.settings',"heading"))
-        lay.addWidget(card(column(label('label.appearance',"section"),row(field('label.language',self.language),field('label.theme',self.theme),field('label.font',self.size),
-            field('label.scale',self.scale),None,btn('action.apply_style',self.apply)))))
+        lay.addWidget(card(column(label('label.appearance',"section"),
+            wrapping_row(field('label.language',self.language),field('label.theme',self.theme),field('label.font',self.size),
+                         field('label.scale',self.scale),btn('action.apply_style',self.apply)))))
         note=label('hint.raw',"hint")
         note.setWordWrap(True)
         lay.addWidget(card(column(label('label.packet_diagnostics',"section"),self.raw,note)))
@@ -161,21 +158,28 @@ class SettingsPage(QWidget):
             visible.setChecked(name not in main.state.get("hidden_result_columns",[]))
             visible.toggled.connect(self.change_result_columns)
             self.result_columns[name]=visible
-        lay.addWidget(card(column(label("label.result_columns","section"),row(*self.result_columns.values(),None))))
+        lay.addWidget(card(column(label("label.result_columns","section"),wrapping_row(*self.result_columns.values()))))
         self.walk_limit=spin(1,1000000,main.state.get("walk_limit",100000))
         self.walk_seconds=spin(1,86400,main.state.get("walk_seconds",900))
         self.mib_validation=combo(("mib.mode.strict","mib.mode.compatibility"))
         self.mib_validation.setCurrentIndex(int(main.library.state["validation"]=="compatibility"))
         self.mib_validation.activated.connect(lambda i:main.set_mib_validation(("strict","compatibility")[i]))
+        self.mib_mode=combo(MIB_MODES)
+        self.mib_mode.setCurrentIndex(int(main.standard_mibs))
+        self.mib_mode.activated.connect(self.change_mib_mode)
         self.walk_limit.valueChanged.connect(lambda value:main.state.update(walk_limit=value))
         self.walk_seconds.valueChanged.connect(lambda value:main.state.update(walk_seconds=value))
-        lay.addWidget(card(column(label("walk.limits","section"),row(field("walk.max_oids",self.walk_limit),
-            field("walk.max_seconds",self.walk_seconds),field("mib.validation",self.mib_validation),None))))
-        lay.addWidget(row(label('label.profiles',"section"),None,self.recent,btn('action.save_current',self.save_current),
+        lay.addWidget(card(column(label("walk.limits","section"),wrapping_row(field("walk.max_oids",self.walk_limit),
+            field("walk.max_seconds",self.walk_seconds)))))
+        mib_hint=label("setup.mib_hint","hint")
+        mib_hint.setWordWrap(True)
+        lay.addWidget(card(column(label("label.browser","section"),
+            wrapping_row(field("mib.mode",self.mib_mode),field("mib.validation",self.mib_validation)),mib_hint)))
+        lay.addWidget(wrapping_row((label('label.profiles',"section"),1),self.recent,btn('action.save_current',self.save_current),
                           btn('action.open_tab',self.open_profile)))
         lay.addWidget(self.profile_grid,1)
-        lay.addWidget(row(btn('action.favorite',self.favorite),btn('action.duplicate',self.duplicate),btn('action.remove',self.remove),
-                          None,btn('action.import',guarded(self,self.import_file)),btn('action.export',guarded(self,self.export_file))))
+        lay.addWidget(wrapping_row(btn('action.favorite',self.favorite),btn('action.duplicate',self.duplicate),btn('action.remove',self.remove),
+                                   btn('action.import',guarded(self,self.import_file)),btn('action.export',guarded(self,self.export_file))))
         self.refresh()
 
     def capture_change(self,enabled):
@@ -191,9 +195,15 @@ class SettingsPage(QWidget):
         self.main.save_timer.start()
 
     def apply(self):
-        self.main.state.update(theme=("Light","Dark")[self.theme.currentIndex()],font_size=self.size.value(),scale=self.scale.currentText())
+        self.main.state.update(appearance_values(self.theme,self.size,self.scale))
         self.main.apply_theme()
         self.main.save()
+
+    def change_mib_mode(self, index):
+        if bool(index)!=self.main.standard_mibs:
+            self.main.load_mibs([],standards=bool(index))
+        if not self.main.mib_job:
+            self.mib_mode.setCurrentIndex(int(self.main.standard_mibs))
 
     def refresh(self):
         self.profile_grid.model.replace([{"Name":i["name"],"Device":i["device"]["host"],"Port":i["device"]["port"],

@@ -102,8 +102,7 @@ class MibManager(QDialog):
         self.resize(1180,650)
         restore_split(self.split,main.state,"mib_split",[420,155])
         if saved:=main.state.get("mib_header"):
-            from PySide6.QtCore import QByteArray
-            self.grid.view.horizontalHeader().restoreState(QByteArray.fromBase64(saved.encode()))
+            self.grid.restore_header(saved)
         self.grid.fit_headers()
         self.refresh()
         self.busy(bool(main.mib_job))
@@ -346,5 +345,5 @@ class MibManager(QDialog):
 
     def done(self,result):
         self.main.state["mib_split"]=state_of(self.split)
-        self.main.state["mib_header"]=state_of(self.grid.view.horizontalHeader())
+        self.main.state["mib_header"]=self.grid.save_header()
         super().done(result)

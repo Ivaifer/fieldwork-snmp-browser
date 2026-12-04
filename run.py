@@ -10,6 +10,7 @@ from fieldwork.storage import StateStore
 from fieldwork.window import Window
 from fieldwork import __version__
 from fieldwork.platform_support import workspace_directory, linux_key
+from fieldwork.setup import load_startup_state
 
 
 def main():
@@ -33,7 +34,7 @@ def main():
             raise OSError(t('error.workspace_lock'))
         if sys.platform == "linux":
             linux_key(create=not store.path.exists())
-        state=store.load()
+        state=load_startup_state(store)
     except (OSError,ValueError) as exc:
         QMessageBox.critical(None,t("app.name"),str(explain(exc)))
         return 1
