@@ -7,7 +7,7 @@ from threading import Lock
 from PySide6.QtCore import Qt,QTimer
 from PySide6.QtNetwork import QNetworkInterface
 from PySide6.QtWidgets import (
-    QDialog, QInputDialog, QLineEdit, QPlainTextEdit, QSplitter, QVBoxLayout, QWidget
+    QDialog, QInputDialog, QLineEdit, QMessageBox, QPlainTextEdit, QSplitter, QVBoxLayout, QWidget
 )
 from .browser import restore_split,state_of
 from .domain import COLD_START,Device,LEVELS,AUTH,PRIV,dotted,engine_bytes,now
@@ -15,7 +15,7 @@ from .presentation import detail_lines
 from .network import Client,Receiver,ReceiverUser
 from .widgets import (
     check, BindEditor, DeviceForm, Grid, btn, card, column, combo, field, guarded, label, line,
-    row, spin, tr
+    row, secret_toggle, spin, tr, warn
 )
 
 
@@ -144,6 +144,124 @@ class SenderPage(QWidget):
             self.task.cancel()
 
 
+class ReceiverUsersDialog(QDialog):
+    def __init__(self, receiver):
+        super().__init__(receiver)
+        self.receiver = receiver
+        bind(self,"setWindowTitle",t("dialog.users"))
+        self.grid = Grid(("Username","Security level","Authoritative engine"))
+        self.grid.widths(175,180,300)
+        self.grid.view.doubleClicked.connect(guarded(self,self.edit_selected))
+        self.user = line()
+        self.level = combo(LEVELS)
+        self.auth, self.priv = combo(AUTH), combo(PRIV)
+        self.auth_password, self.priv_password = line(secret=True), line(secret=True)
+        self.remote = line(placeholder="hint.remote",mono=True)
+        auth_fields = row(field("label.auth",self.auth),field("label.auth_pass",self.auth_password))
+        priv_fields = row(field("label.priv",self.priv),field("label.priv_pass",self.priv_password))
+        self.level.currentIndexChanged.connect(lambda index: (
+            auth_fields.setVisible(index>0), priv_fields.setVisible(index==2)))
+        auth_fields.hide()
+        priv_fields.hide()
+        identity = line(receiver.main.identity("receiver"),mono=True)
+        identity.setReadOnly(True)
+        self.save_user = btn("action.add_user",guarded(self,self.store_user))
+        self.close_button = btn("action.done",self.accept)
+        layout = QVBoxLayout(self)
+        for widget in (field("label.local_engine",identity),self.grid,
+                       row(field("label.user",self.user),field("label.level",self.level)),
+                       auth_fields,priv_fields,field("label.auth_engine",self.remote),
+                       row(self.save_user,btn("action.remove_selected",guarded(self,self.remove_selected)),
+                           None,self.close_button)):
+            layout.addWidget(widget)
+        self.edited = None
+        self.clean = self.draft()
+        self.refresh()
+        self.resize(690,550)
+
+    def draft(self):
+        return (self.user.text(),self.level.currentData(),self.auth.currentData(),self.auth_password.text(),
+                self.priv.currentData(),self.priv_password.text(),self.remote.text())
+
+    def load_form(self, profile=None):
+        device = Device(**profile["device"]) if profile else Device(version="v3")
+        self.user.setText(device.username)
+        self.level.setCurrentIndex(self.level.findData(device.level))
+        self.auth.setCurrentIndex(self.auth.findData(device.auth))
+        self.auth_password.setText(device.auth_password)
+        self.priv.setCurrentIndex(self.priv.findData(device.privacy))
+        self.priv_password.setText(device.priv_password)
+        self.remote.setText(profile.get("peer","") if profile else "")
+        self.edited = profile
+        self.clean = self.draft()
+
+    def refresh(self):
+        self.grid.model.replace([{"Username":p["device"]["username"],"Security level":p["device"]["level"],
+            "Authoritative engine":p.get("peer") or t("status.any_trap_engine"),"_item":p} for p in self.receiver.users])
+
+    def commit(self, profiles):
+        previous = self.receiver.users
+        self.receiver.users = profiles
+        try:
+            self.receiver.main.save(required=True)
+        except OSError:
+            self.receiver.users = previous
+            raise
+        self.refresh()
+
+    def store_user(self):
+        user,level,auth,auth_password,priv,priv_password,remote = self.draft()
+        device = Device(version="v3",username=user,level=level,auth=auth,auth_password=auth_password,
+                        privacy=priv,priv_password=priv_password).validate()
+        raw = engine_bytes(remote)
+        peer = bytes(raw).hex().upper() if raw is not None else ""
+        if peer == "0000000000":
+            raise ValueError(t("error.reserved_sender_engine"))
+        profiles = [p for p in self.receiver.users if p is not self.edited and
+                    (p["device"]["username"],p.get("peer","")) != (user,peer)]
+        profile = {"device":asdict(device),"peer":peer}
+        self.commit([*profiles,profile])
+        self.load_form()
+
+    def remove_selected(self):
+        if record := self.grid.current():
+            profile = record["_item"]
+            if profile is self.edited and not self.confirm_draft():
+                return
+            self.commit([p for p in self.receiver.users if p is not profile])
+            if profile is self.edited:
+                self.load_form()
+
+    def edit_selected(self, *_):
+        if (record := self.grid.current()) and self.confirm_draft():
+            profile = record["_item"]
+            if any(saved is profile for saved in self.receiver.users):
+                self.load_form(profile)
+
+    def confirm_draft(self):
+        if self.draft() == self.clean:
+            return True
+        box = QMessageBox(QMessageBox.Icon.Warning,t("dialog.users"),t("dialog.unsaved_usm_user"),parent=self)
+        save = box.addButton(t("action.save"),QMessageBox.ButtonRole.AcceptRole)
+        discard = box.addButton(t("action.discard_user"),QMessageBox.ButtonRole.DestructiveRole)
+        cancel = box.addButton(t("action.cancel"),QMessageBox.ButtonRole.RejectRole)
+        box.setDefaultButton(save)
+        box.setEscapeButton(cancel)
+        box.exec()
+        if box.clickedButton() is save:
+            try:
+                self.store_user()
+            except (ValueError,OSError) as exc:
+                warn(self,exc)
+                return False
+            return True
+        return box.clickedButton() is discard
+
+    def done(self, result):
+        if self.confirm_draft():
+            super().done(result)
+
+
 class ReceiverPage(QWidget):
     def __init__(self,main,data):
         super().__init__()
@@ -154,13 +272,17 @@ class ReceiverPage(QWidget):
         self.address.setCurrentText(data.get("address","0.0.0.0"))
         self.port=spin(1,65535,data.get("port",162))
         self.community=line(data.get("community","public"),secret=True)
+        self.community_visibility=secret_toggle(self.community)
+        bind(self.community,"setAccessibleName",t("label.community"))
         self.users=list(data.get("users",[]))
         self.usm=btn('action.users',self.edit_users)
         self.start=btn('action.start_listener',guarded(self,self.listen),"primary")
         self.stop=btn('action.stop',self.shutdown)
         self.stop.setEnabled(False)
-        self.status=label('status.stopped',"hint")
+        self.status=label("status.listener_off","section")
+        self.status.setWordWrap(True)
         self.stats=label("","hint")
+        self.last_received=label("","hint")
         self.grid=Grid(("Timestamp","Source","Version","Type","User / community","Security level","Trap OID","Name","Status"))
         self.grid.widths(205,180,90,95,165,150,230,230,145)
         self.reveal=check("label.show_community")
@@ -182,18 +304,21 @@ class ReceiverPage(QWidget):
         restore_split(self.split,data,"split",[430,200])
         lay=QVBoxLayout(self)
         lay.setContentsMargins(0,0,0,0)
-        lay.addWidget(row(label('label.receiver',"heading"),None,self.status))
+        lay.addWidget(label('label.receiver',"heading"))
         self.settings=row((field('label.listen',self.address),3),(field('label.port',self.port),1),
-                          (field('label.community',self.community),2),self.usm,self.start,self.stop)
-        lay.addWidget(card(self.settings))
+                          (field('label.community',row((self.community,1),self.community_visibility)),2),self.usm)
+        lay.addWidget(card(column(self.settings,row(self.start,self.stop,(self.status,1)))))
         lay.addWidget(row(self.stats,None,self.reveal,btn('action.export',self.grid.export)))
+        lay.addWidget(self.last_received)
         lay.addWidget(row(*[(w,1) for w in self.filters]))
         lay.addWidget(self.split,1)
         self.receiver=None
+        self.listen_job=None
         self.pending=deque(maxlen=5000)
         self.records=deque(maxlen=5000)
         self.lock=Lock()
         self.totals=[0,0,0]
+        self.latest=""
         self.timer=QTimer(self,interval=160)
         self.timer.timeout.connect(self.drain)
         self.timer.start()
@@ -204,55 +329,16 @@ class ReceiverPage(QWidget):
                 "users":self.users,"split":state_of(self.split)}
 
     def edit_users(self):
-        dialog=QDialog(self)
-        dialog.setWindowTitle(tr('dialog.users'))
-        lay=QVBoxLayout(dialog)
-        grid=Grid(("Username","Security level","Authoritative engine"))
-        grid.widths(175,180,300)
-        def refresh():
-            grid.model.replace([{"Username":p["device"]["username"],"Security level":p["device"]["level"],
-                                "Authoritative engine":p["peer"] or t("status.local_inform"),"_item":p} for p in self.users])
-        refresh()
-        user=line()
-        level=combo(LEVELS)
-        auth,priv=combo(AUTH),combo(PRIV)
-        ap,pp=line(secret=True),line(secret=True)
-        remote=line(placeholder='hint.remote',mono=True)
-        ab,pb=row(field('label.auth',auth),field('label.auth_pass',ap)),row(field('label.priv',priv),field('label.priv_pass',pp))
-        level.currentIndexChanged.connect(lambda i:(ab.setVisible(i>0),pb.setVisible(i==2)))
-        ab.hide()
-        pb.hide()
-        def add():
-            dev=Device(version="v3",username=user.text(),level=level.currentText(),auth=auth.currentData(),
-                       auth_password=ap.text(),privacy=priv.currentData(),priv_password=pp.text()).validate()
-            raw=engine_bytes(remote.text())
-            peer=bytes(raw).hex().upper() if raw is not None else ""
-            self.users[:]=[p for p in self.users if (p["device"]["username"],p["peer"])!=(dev.username,peer)]
-            self.users.append({"device":asdict(dev),"peer":peer})
-            refresh()
-        def remove():
-            if r:=grid.current():
-                self.users.remove(r["_item"])
-                refresh()
-        lay.addWidget(label('label.local_engine',"fieldLabel"))
-        identity=line(self.main.identity("receiver"),mono=True)
-        identity.setReadOnly(True)
-        lay.addWidget(identity)
-        lay.addWidget(grid)
-        lay.addWidget(row(field('label.user',user),field('label.level',level)))
-        lay.addWidget(ab)
-        lay.addWidget(pb)
-        lay.addWidget(field('label.auth_engine',remote))
-        lay.addWidget(row(btn('action.add_user',guarded(dialog,add)),btn('action.remove_selected',remove),None,btn('action.done',dialog.accept)))
-        dialog.resize(690,550)
+        dialog=ReceiverUsersDialog(self)
         dialog.exec()
-        self.main.save()
+        dialog.deleteLater()
 
     def notice(self,record):
         with self.lock:
             self.pending.append(record)
             self.totals[0]+=1
             self.totals[2]+=int(record["acknowledged"] is True)
+            self.latest=record["timestamp"]
 
     def trace(self,frame):
         if frame.get("issue") and frame["direction"]=="RX":
@@ -264,32 +350,40 @@ class ReceiverPage(QWidget):
         if self.receiver:
             return
         identity,boots=self.main.reserve_engine("receiver")
-        self.receiver=Receiver(self.address.currentText(),self.port.value(),self.community.text(),
-            [ReceiverUser(Device(**p["device"]),p["peer"]) for p in self.users],identity,self.notice,self.trace,
+        receiver=Receiver(self.address.currentText(),self.port.value(),self.community.text(),
+            [ReceiverUser(Device(**p["device"]),p.get("peer","")) for p in self.users],identity,self.notice,self.trace,
             lambda:self.main.capture,boots)
+        self.receiver=receiver
         self.controls(False)
         bind(self.status,"setText",t("status.starting"))
         def done(addr,error):
+            if self.receiver is not receiver:
+                return
+            self.listen_job=None
             if error:
                 self.receiver=None
                 self.controls(True)
-                bind(self.status,"setText",error)
+                bind(self.status,"setText",t("status.listener_failed",error=error))
             else:
-                bind(self.status,"setText",t("status.listen",host=addr[0],port=addr[1]))
+                host=f"[{addr[0]}]" if ":" in addr[0] else addr[0]
+                bind(self.status,"setText",t("status.listen",host=host,port=addr[1]))
                 self.stop.setEnabled(True)
-        self.main.bridge.submit(self.receiver.listen(),done)
+        self.listen_job=self.main.bridge.submit(receiver.listen(),done)
 
     def controls(self,enabled):
         for w in (self.address,self.port,self.community,self.start,self.usm):
             w.setEnabled(enabled)
 
     def shutdown(self):
+        if self.listen_job:
+            self.listen_job.cancel()
+            self.listen_job=None
         if self.receiver:
             self.main.bridge.loop.call_soon_threadsafe(self.receiver.close)
             self.receiver=None
         self.stop.setEnabled(False)
         self.controls(True)
-        bind(self.status,"setText",t("status.stopped"))
+        bind(self.status,"setText",t("status.listener_off"))
 
     def displayed(self,r):
         ip,ver,kind,oid,content=self.filters
@@ -310,7 +404,9 @@ class ReceiverPage(QWidget):
             batch=list(self.pending)
             self.pending.clear()
             total,error,ack=self.totals
+            latest=self.latest
         bind(self.stats,"setText",t("status.counters",total=total,ack=ack,errors=error))
+        bind(self.last_received,"setText",t("status.last_notice",time=latest or "—"))
         if batch:
             self.records.extend(batch)
             self.grid.model.append([v for r in batch if (v:=self.displayed(r))],5000)

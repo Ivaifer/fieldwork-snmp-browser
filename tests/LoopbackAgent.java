@@ -131,7 +131,9 @@ public class LoopbackAgent implements CommandResponder {
         PDU pdu;
         if(version.equals("v3")) {
             var user = new UserTarget<UdpAddress>();
-            user.setSecurityName(new OctetString("priv1")); user.setSecurityLevel(SecurityLevel.AUTH_PRIV);
+            String username=args.length>4?args[4]:"priv1";
+            user.setSecurityName(new OctetString(username));
+            user.setSecurityLevel(username.startsWith("auth")?SecurityLevel.AUTH_NOPRIV:SecurityLevel.AUTH_PRIV);
             user.setVersion(SnmpConstants.version3); target=user; pdu=new ScopedPDU();
         } else {
             var comm=new CommunityTarget<UdpAddress>(address,new OctetString("public")); target=comm;

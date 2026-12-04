@@ -1,10 +1,10 @@
-# Fieldwork SNMP Browser 0.1.2
+# Fieldwork SNMP Browser 0.1.3
 
 Portable SNMP browser for Windows x64 with SNMPv1/v2c/v3, offline MIB management, Trap/Inform tools and English/Russian UI.
 
 Linux-порт для Ubuntu 24.04 / Debian 13 x86_64: [установка, сборка и статус проверки](docs/LINUX.md). Пакеты собраны на Ubuntu 24.04. Запуск после установки `.deb` проверен на Ubuntu 24.04 и Debian 13. Существующий опубликованный Windows-релиз не содержит этих изменений.
 
-Скачать Linux: [.deb для amd64](https://github.com/Ivaifer/fieldwork-snmp-browser/releases/download/v0.1.2/fieldwork_0.1.2_amd64.deb) · [переносимый tar.gz](https://github.com/Ivaifer/fieldwork-snmp-browser/releases/download/v0.1.2/Fieldwork-0.1.2-linux-x64.tar.gz) · [SHA-256](https://github.com/Ivaifer/fieldwork-snmp-browser/releases/download/v0.1.2/SHA256SUMS-0.1.2-linux.txt).
+Скачать Linux: [.deb для amd64](https://github.com/Ivaifer/fieldwork-snmp-browser/releases/download/v0.1.3/fieldwork_0.1.3_amd64.deb) · [переносимый tar.gz](https://github.com/Ivaifer/fieldwork-snmp-browser/releases/download/v0.1.3/Fieldwork-0.1.3-linux-x64.tar.gz) · [SHA-256](https://github.com/Ivaifer/fieldwork-snmp-browser/releases/download/v0.1.3/SHA256SUMS-0.1.3-linux.txt).
 
 [Download portable build](https://github.com/Ivaifer/fieldwork-snmp-browser/releases/latest) · [Build instructions](BUILD.md) · [Testing report](TESTING.md)
 
@@ -16,7 +16,7 @@ Linux-порт для Ubuntu 24.04 / Debian 13 x86_64: [установка, сб
 
 ## Запуск и первый GET
 
-1. Распакуйте **весь** архив `Fieldwork-0.1.2-windows-x64.zip` в доступную для записи папку. Запустите `Fieldwork/Fieldwork.exe`. Папка `_internal` должна находиться рядом с EXE.
+1. Распакуйте **весь** архив `Fieldwork-0.1.3-windows-x64.zip` в доступную для записи папку. Запустите `Fieldwork/Fieldwork.exe`. Папка `_internal` должна находиться рядом с EXE.
 2. На вкладке **Браузер MIB / MIB Browser** введите адрес своего устройства, порт и версию SNMP. Для v1/v2c укажите community, для v3 заполните открывшиеся поля пользователя USM.
 3. Оставьте исходный OID `1.3.6.1.2.1.1.1.0`, выберите **GET** и нажмите **Выполнить / Execute** или **F5**. В столбце значения появится ответ `sysDescr.0`. Для следующего запроса достаточно изменить OID и нажать Enter в его поле.
 4. Для обхода системной группы введите `1.3.6.1.2.1.1` и выберите **WALK** или **BULK WALK**. Строки и счётчик обновляются во время обхода. **Esc** останавливает запрос.
@@ -82,7 +82,7 @@ Linux-порт для Ubuntu 24.04 / Debian 13 x86_64: [установка, сб
 ## Trap и Inform
 
 - **Приём**. Выберите локальный IP или адрес всех интерфейсов, задайте порт (по умолчанию 162) и нажмите «Начать приём». Занятый порт или ограничение брандмауэра может помешать доставке. Для локальной проверки можно выбрать свободный порт, например 1162, и такой же порт у отправителя.
-- **USM для приёма**. В «Пользователи USM…» задайте username, security level и соответствующие алгоритмы и пароли. Для **v3 Trap** заполните Engine ID отправляющего устройства. Для **v3 Inform** оставьте поле удалённого Engine ID пустым. Локальный Engine ID приёмника показан в этом же окне. Для одного пользователя можно создать обе записи.
+- **Пользователи SNMPv3**. Задайте имя пользователя, уровень безопасности и необходимые алгоритмы и пароли. С пустым Engine ID профиль принимает **v3 Trap** от любого Engine ID с подходящими учётными данными и отвечает на **v3 Inform**. Если для того же имени есть запись с конкретным Engine ID, для трапов этого отправителя она имеет приоритет. Локальный Engine ID приёмника показан в том же окне. Двойной щелчок по строке открывает профиль для редактирования.
 - **Отправка**. Задайте адрес назначения, тип, Notification OID, sysUpTime и VarBind. Для v1 доступны agent address и enterprise OID. Для v3 Trap окно показывает собственный Engine ID отправителя, который можно зарегистрировать у другого менеджера. Укажите число отправок и интервал. Шаблон сохраняет параметры текущей формы.
 - **Подтверждения**. Для Trap результат означает передачу датаграммы локальному транспорту. Для Inform отправитель ожидает Response PDU, учитывает timeout/retries и показывает время подтверждения. Получатель ведёт отдельные счётчики приёма, ошибок и отправленных подтверждений.
 
@@ -121,6 +121,10 @@ Linux-порт для Ubuntu 24.04 / Debian 13 x86_64: [установка, сб
 
 [Сборка из исходников](BUILD.md) · [Испытания](TESTING.md) · [Ограничения](LIMITATIONS.md) · [Библиотеки и лицензии](THIRD-PARTY.md) · [Английский интерфейс](docs/screenshots/browser-en.png)
 
+
+## Изменения 0.1.3
+
+Приём SNMPv3 TRAP с необязательным Engine ID отправителя, переключатель видимости Community, индикация приёмника и предупреждение о несохранённом пользователе. [Заметки к выпуску](docs/verification/v0.1.3/RELEASE_NOTES.md).
 
 ## Изменения 0.1.2
 

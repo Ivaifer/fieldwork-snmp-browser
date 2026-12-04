@@ -10,16 +10,17 @@ import time
 import unittest
 from unittest.mock import patch
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt,QTimer
 from PySide6.QtGui import QFontDatabase
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication,QLabel,QLineEdit,QPushButton, QWidget
+from PySide6.QtWidgets import QApplication,QLabel,QLineEdit,QMessageBox,QPushButton, QWidget
 from fieldwork.browser import OPTIONAL_RESULT_COLS, RESULT_COLS
 from fieldwork import i18n
 from fieldwork.domain import Device
+from fieldwork.notifications import ReceiverUsersDialog
 from fieldwork.storage import StateStore
 from fieldwork.window import Window
-from tests.peer import Peer,compile_peer
+from tests.peer import IDENTITY,Peer,compile_peer
 
 APP=None
 
@@ -454,4 +455,111 @@ class UiTests(unittest.TestCase):
         self.assertEqual(r.grid.model.rowCount(),2)
         r.stop.click()
         self.assertTrue(r.start.isEnabled())
+
+    def test_receiver_v3_users_without_engine_ids(self):
+        import socket
+        receiver=self.w.receiver
+        self.w.change_language("ru")
+        self.w.navigate(2)
+        self.assertEqual(receiver.usm.text(),"Пользователи SNMPv3")
+        dialog=ReceiverUsersDialog(receiver)
+        try:
+            for name,auth,level,password in (("auth3","SHA-256",1,"auth-test-only"),
+                    ("priv1","SHA-256",2,"auth-test-only"),("auth2","SHA-224",1,"wrong-password")):
+                dialog.user.setText(name)
+                dialog.level.setCurrentIndex(level)
+                dialog.auth.setCurrentIndex(dialog.auth.findData(auth))
+                dialog.auth_password.setText(password)
+                dialog.priv_password.setText("priv-test-only" if level==2 else "")
+                self.assertEqual(dialog.remote.text(),"")
+                dialog.save_user.click()
+            self.assertEqual([p["peer"] for p in self.store.load()["receiver"]["users"]],["","",""])
+        finally:
+            dialog.close()
+        with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as probe:
+            probe.bind(("127.0.0.1",0))
+            port=probe.getsockname()[1]
+            receiver.address.setCurrentText("127.0.0.1")
+            receiver.port.setValue(port)
+            receiver.start.click()
+            wait(lambda:receiver.start.isEnabled())
+            self.assertIn("Не удалось запустить приём",receiver.status.text())
+        receiver.start.click()
+        wait(lambda:receiver.stop.isEnabled())
+        self.assertIn(f"Приём включён · 127.0.0.1:{port}",receiver.status.text())
+        self.assertEqual(receiver.community.echoMode(),QLineEdit.EchoMode.Password)
+        self.assertTrue(receiver.community_visibility.isEnabled())
+        receiver.community_visibility.click()
+        self.assertEqual(receiver.community.displayText(),"public")
+        receiver.community_visibility.click()
+        self.assertEqual(receiver.community.echoMode(),QLineEdit.EchoMode.Password)
+        for count,(kind,user,level) in enumerate((("Trap","auth3","authNoPriv"),
+                ("Trap","priv1","authPriv"),("Inform","priv1","authPriv")),1):
+            self.peer.send("v3",kind,port,user)
+            wait(lambda:len(receiver.records)==count)
+            self.assertEqual((receiver.records[-1]["kind"],receiver.records[-1]["level"]),(kind,level))
+            self.assertEqual(self.peer.wait("SENT"),"SENT ACK" if kind=="Inform" else "SENT TRAP")
+        self.peer.send("v3","Trap",port,"auth2")
+        self.assertEqual(self.peer.wait("SENT"),"SENT TRAP")
+        wait(lambda:receiver.totals[1]>0)
+        self.assertEqual(receiver.totals,[3,1,1])
+        self.assertIn(receiver.records[-1]["timestamp"],receiver.last_received.text())
+        self.assertNotIn(("auth2",IDENTITY),receiver.receiver.dynamic_users)
+        other_engine="80001370050A0B0C0D0E"
+        other=Peer(identity=other_engine)
+        try:
+            other.send("v3","Trap",port,"priv1")
+            wait(lambda:len(receiver.records)==4)
+            self.assertEqual(receiver.records[-1]["engine_id"],other_engine)
+            self.assertEqual(other.wait("SENT"),"SENT TRAP")
+        finally:
+            other.close()
+        receiver.stop.click()
+        self.assertEqual(receiver.status.text(),"Приём остановлен")
+
+    def test_receiver_user_unsaved_changes(self):
+        receiver=self.w.receiver
+        dialog=ReceiverUsersDialog(receiver)
+        dialog.show()
+        def choose(text):
+            def click():
+                box=QApplication.activeModalWidget()
+                next(button for button in box.buttons() if button.text()==i18n.t(text)).click()
+            QTimer.singleShot(0,click)
+        dialog.user.setText("reader")
+        choose("action.cancel")
+        dialog.close_button.click()
+        self.assertTrue(dialog.isVisible())
+        self.assertEqual(dialog.user.text(),"reader")
+        self.assertFalse(receiver.users)
+        choose("action.discard_user")
+        QTest.keyClick(dialog,Qt.Key.Key_Escape)
+        self.assertFalse(dialog.isVisible())
+        self.assertFalse(receiver.users)
+
+        dialog=ReceiverUsersDialog(receiver)
+        dialog.show()
+        dialog.user.setText("reader")
+        dialog.level.setCurrentIndex(1)
+        choose("action.save")
+        with patch("fieldwork.notifications.warn") as warning:
+            dialog.close()
+            warning.assert_called_once()
+        self.assertTrue(dialog.isVisible())
+        self.assertEqual(dialog.user.text(),"reader")
+        dialog.auth_password.setText("auth-test-only")
+        choose("action.save")
+        dialog.close()
+        self.assertFalse(dialog.isVisible())
+        self.assertEqual(self.store.load()["receiver"]["users"][0]["device"]["username"],"reader")
+
+        dialog=ReceiverUsersDialog(receiver)
+        dialog.show()
+        dialog.grid.view.setCurrentIndex(dialog.grid.proxy.index(0,0))
+        dialog.edit_selected()
+        dialog.user.setText("renamed")
+        dialog.save_user.click()
+        dialog.close()
+        self.assertFalse(dialog.isVisible())
+        self.assertEqual([p["device"]["username"] for p in receiver.users],["renamed"])
 

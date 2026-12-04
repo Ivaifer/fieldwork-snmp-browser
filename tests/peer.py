@@ -78,8 +78,8 @@ class Peer:
         self.proc.stdin.flush()
         self.wait("SAMPLE")
 
-    def send(self, version, kind, port):
-        self.proc.stdin.write(f"send {version} {kind} {port}\n")
+    def send(self, version, kind, port, username=""):
+        self.proc.stdin.write(f"send {version} {kind} {port} {username}\n")
         self.proc.stdin.flush()
 
     def close(self):

@@ -2,6 +2,8 @@
 from .i18n import t
 import asyncio
 import copy
+from collections import OrderedDict
+from contextlib import contextmanager, nullcontext
 import ipaddress
 from dataclasses import dataclass
 import socket
@@ -68,7 +70,8 @@ class ObservedTransport:
         before = [int(node.syntax) for node in self.usm_stats]
         try:
             if self._callback_function is not None:
-                self._callback_function(self, address, data)
+                with self.prepare_packet(frame):
+                    self._callback_function(self, address, data)
         except Exception as exc:
             frame["issue"] = f"SNMP processing failed ({type(exc).__name__})."
         finally:
@@ -94,7 +97,7 @@ class Udp6(ObservedTransport, udp6.Udp6AsyncioTransport):
     pass
 
 
-async def bind_engine(engine, family, address, monitor, listening=False):
+async def bind_engine(engine, family, address, monitor, listening=False, prepare_packet=nullcontext):
     cls, domain = (Udp6, udp6.DOMAIN_NAME) if family == socket.AF_INET6 else (Udp4, udp.DOMAIN_NAME)
     sock = socket.socket(family, socket.SOCK_DGRAM)
     transport = cls()
@@ -106,6 +109,7 @@ async def bind_engine(engine, family, address, monitor, listening=False):
         transport.local = sock.getsockname()
         transport.listening = listening
         transport.monitor = monitor
+        transport.prepare_packet = prepare_packet
         transport.usm_stats = engine.get_mib_builder().import_symbols("__SNMP-USER-BASED-SM-MIB",
             "usmStatsUnsupportedSecLevels", "usmStatsNotInTimeWindows", "usmStatsUnknownUserNames",
             "usmStatsUnknownEngineIDs", "usmStatsWrongDigests", "usmStatsDecryptionErrors")
@@ -376,19 +380,25 @@ class CheckedReceiver(ntfrcv.NotificationReceiver):
         frame = self.owner.monitor.incoming
         if int(model) == 3:
             is_inform = pdu.tagSet == v2c.InformRequestPDU.tagSet
-            allowed = (bytes(name).decode("utf-8", "replace"), LEVELS[int(level)-1],
-                       "" if is_inform else frame.get("engine_id", ""))
-            if allowed not in self.owner.allowed or (is_inform and frame.get("engine_id") != self.owner.identity):
+            username = bytes(name).decode("utf-8", "replace")
+            engine_id = frame.get("engine_id", "")
+            default_level = self.owner.allowed.get((username, ""))
+            expected = default_level if is_inform else self.owner.allowed.get((username, engine_id), default_level)
+            if expected != LEVELS[int(level)-1] or (is_inform and engine_id != self.owner.identity):
                 frame["issue"] = "Unconfigured authoritative engine, username or security level."
                 return
         return super().process_pdu(engine, model, security_model, name, level, context_id, context, version, pdu, size, reference)
 
 
 class Receiver:
+    MAX_DYNAMIC_USERS = 256
+
     def __init__(self, host, port, community, users, identity, on_notice, trace=lambda _: None, capture=lambda: False, boots=None):
         self.host, self.port, self.community = host, port, community
         self.users, self.identity, self.boots = users, bytes(engine_bytes(identity)).hex().upper(), boots
-        self.on_notice, self.engine, self.allowed = on_notice, None, set()
+        self.on_notice, self.engine, self.allowed = on_notice, None, {}
+        self.templates = {}
+        self.dynamic_users = OrderedDict()
         def redact(text):
             for profile in users:
                 text = profile.device.redact(text)
@@ -406,24 +416,64 @@ class Receiver:
                 config.add_v1_system(self.engine, "receiver-community", self.community)
             registered = {}
             for profile in self.users:
-                device = profile.device.validate()
+                device = profile.device
                 user = device.credentials()
                 eid = engine_bytes(profile.peer_engine)
                 engine_id = bytes(eid).hex().upper() if eid is not None else ""
+                if engine_id == "0000000000":
+                    raise ValueError(t("error.reserved_sender_engine"))
                 key = (device.username, engine_id)
                 protocols = (user.authentication_protocol, user.authentication_key, user.privacy_protocol, user.privacy_key)
                 if key in registered and registered[key] != protocols:
                     raise ValueError(t('error.conflict'))
                 registered[key] = protocols
-                config.add_v3_user(self.engine, device.username, *protocols, securityEngineId=eid)
-                self.allowed.add((device.username, device.level, engine_id))
+                self.allowed[key] = device.level
+            for (username, engine_id), protocols in registered.items():
+                if engine_id == self.identity and (username, "") in registered:
+                    if protocols != registered[username, ""]:
+                        raise ValueError(t("error.conflict"))
+                    continue
+                config.add_v3_user(self.engine, username, *protocols, securityEngineId=engine_bytes(engine_id))
+                if not engine_id:
+                    auth, auth_key, priv, priv_key = protocols
+                    self.templates[username] = (
+                        auth, config.AUTH_SERVICES[auth].hash_passphrase(smi.OctetString(auth_key or b"")),
+                        priv, config.PRIV_SERVICES[priv].hash_passphrase(auth, smi.OctetString(priv_key or b"")),
+                    )
             addr = (await asyncio.get_running_loop().getaddrinfo(self.host, self.port, type=socket.SOCK_DGRAM))[0]
             self.handler = CheckedReceiver(self)
-            self.socket = await bind_engine(self.engine, addr[0], addr[4], self.monitor, True)
+            self.socket = await bind_engine(self.engine, addr[0], addr[4], self.monitor, True, self.prepare_packet)
             return self.socket.local
         except BaseException:
             self.close()
             raise
+
+    @contextmanager
+    def prepare_packet(self, frame):
+        # USM validates the datagram after this hook. Localize credentials for
+        # the claimed sender, then keep the row only for an accepted Trap.
+        username, engine_id = frame.get("username"), frame.get("engine_id", "")
+        key = (username, engine_id)
+        if (frame.get("issue") or username not in self.templates or key in self.allowed or
+                engine_id in ("", self.identity, "0000000000") or not 10 <= len(engine_id) <= 64 or
+                frame.get("level") != self.allowed[username, ""]):
+            yield
+            return
+        new = key not in self.dynamic_users
+        if new:
+            config.add_v3_user(self.engine, username, *self.templates[username], securityEngineId=engine_bytes(engine_id),
+                               authKeyType=config.USM_KEY_TYPE_MASTER, privKeyType=config.USM_KEY_TYPE_MASTER)
+        try:
+            yield
+        finally:
+            if self.monitor.accepted and frame.get("pdu") == "SNMPv2TrapPDU" and not frame.get("issue"):
+                self.dynamic_users[key] = None
+                self.dynamic_users.move_to_end(key)
+                if len(self.dynamic_users) > self.MAX_DYNAMIC_USERS:
+                    old_user, old_engine = self.dynamic_users.popitem(last=False)[0]
+                    config.delete_v3_user(self.engine, old_user, engine_bytes(old_engine))
+            elif new:
+                config.delete_v3_user(self.engine, username, engine_bytes(engine_id))
 
     def received(self, engine, reference, context_id, context_name, pairs, cb_ctx):
         frame = self.monitor.incoming
@@ -442,4 +492,7 @@ class Receiver:
         if self.engine:
             self.engine.close_dispatcher()
             self.engine = None
+        self.allowed.clear()
+        self.templates.clear()
+        self.dynamic_users.clear()
 
