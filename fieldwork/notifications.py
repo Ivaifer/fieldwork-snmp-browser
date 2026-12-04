@@ -306,8 +306,8 @@ class ReceiverPage(QWidget):
         lay.setContentsMargins(0,0,0,0)
         lay.addWidget(label('label.receiver',"heading"))
         self.settings=row((field('label.listen',self.address),3),(field('label.port',self.port),1),
-                          (field('label.community',row((self.community,1),self.community_visibility)),2),self.usm)
-        lay.addWidget(card(column(self.settings,row(self.start,self.stop,(self.status,1)))))
+                          (field('label.community',row((self.community,1),self.community_visibility)),2))
+        lay.addWidget(card(column(self.settings,row(self.start,self.stop,(self.status,1),self.usm))))
         lay.addWidget(row(self.stats,None,self.reveal,btn('action.export',self.grid.export)))
         lay.addWidget(self.last_received)
         lay.addWidget(row(*[(w,1) for w in self.filters]))

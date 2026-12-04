@@ -517,6 +517,24 @@ class UiTests(unittest.TestCase):
         receiver.stop.click()
         self.assertEqual(receiver.status.text(),"Приём остановлен")
 
+    def test_receiver_users_button_aligned_with_listener_actions(self):
+        w=self.w
+        receiver=w.receiver
+        w.navigate(2)
+        for language in ("en","ru"):
+            w.change_language(language)
+            for scale in ("100%","200%"):
+                with self.subTest(language=language,scale=scale):
+                    w.state["scale"]=scale
+                    w.apply_theme()
+                    w.resize(1280,800)
+                    application().processEvents()
+                    button=receiver.usm
+                    self.assertIs(button.parentWidget(),receiver.start.parentWidget())
+                    self.assertLessEqual(abs(button.geometry().center().y()-receiver.start.geometry().center().y()),1)
+                    self.assertGreater(button.geometry().left(),receiver.status.geometry().right())
+                    self.assertEqual(button.visibleRegion().boundingRect(),button.rect())
+
     def test_receiver_user_unsaved_changes(self):
         receiver=self.w.receiver
         dialog=ReceiverUsersDialog(receiver)
